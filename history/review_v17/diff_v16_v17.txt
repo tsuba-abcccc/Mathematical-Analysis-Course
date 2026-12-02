@@ -1,0 +1,332 @@
+4849a4850,4856
+> \begin{example}\label{ex:c2-h6-2}
+> \textnormal{(指定作业: 习题2.6第2题)} 设 $c$ 为常数. 证明方程 $x^3-3x+c=0$ 在 $(0,1)$ 内没有两个不同的实根.
+> \end{example}
+> \begin{cnproof}
+> 令 $f(x)=x^3-3x+c$, 则 $f'(x)=3(x^2-1)$ 在 $(0,1)$ 内恒为负, 没有零点. 由例\ref{ex:c2-6-1} 前的说明, $f$ 在 $(0,1)$ 内至多有一个零点, 即方程在 $(0,1)$ 内没有两个不同的实根.
+> \end{cnproof}
+> 与例\ref{ex:c2-6-1} 不同, 这里没有证明根存在, 因为根是否存在与 $c$ 有关. 例如 $c=1$ 时 $f(0)=1>0$, $f(1)=-1<0$, 由零点定理, 方程在 $(0,1)$ 内恰有一个实根; $c=0$ 时方程的根是 $0$ 与 $\pm\sqrt3$, 都不在 $(0,1)$ 内.
+5005a5013,5022
+> \begin{example}\label{ex:c2-h6-5}
+> \textnormal{(指定作业: 习题2.6第5题)} 设 $f$ 在 $\mathbb R$ 上可导, $f(0)=0$, 并且 $|f'(x)|<1$. 证明: 当 $x\ne0$ 时, $|f(x)|<|x|$.
+> \end{example}
+> \begin{cnproof}
+> 设 $x\ne0$. $f$ 在以 $0$ 与 $x$ 为端点的闭区间上连续, 在开区间内可导. 由拉格朗日中值定理, 存在介于 $0$ 与 $x$ 之间的 $\xi$, 使
+> \[
+> f(x)=f(x)-f(0)=f'(\xi)x.
+> \]
+> 于是 $|f(x)|=|f'(\xi)|\,|x|$. 由 $|f'(\xi)|<1$ 及 $|x|>0$ 得 $|f(x)|<|x|$.
+> \end{cnproof}
+5007c5024
+< \textnormal{(选自教材习题2.6第6题(2)(6))} 用拉格朗日中值定理证明:
+---
+> \textnormal{(选自教材习题2.6第6题(2)(3)(6), 其中 (3)(6) 为指定作业)} 用拉格朗日中值定理证明:
+5010a5028,5029
+> (3) 当 $x>1$ 时, $e^x>ex$;
+> 
+5013c5032
+< \par\indent\textbf{分析:} 两题中都有一个函数在两点的值之差. (2) 中是 $\tan t$ 在 $[\beta,\alpha]$ 上的增量. (6) 中方括号内是 $(n-1)^{1-p}-n^{1-p}$, 即 $t^{1-p}$ 在 $n-1$ 与 $n$ 处的值之差, 这个函数的导数中含 $t^{-p}$, 与左端的 $\displaystyle\frac1{n^p}$ 形式相同. 由拉格朗日中值定理, 这两个差都可以用函数在某一点 $\xi$ 处的导数和区间长度表示, 再由 $\xi$ 的范围和导函数的单调性得出这个导数值的范围.
+---
+> \par\indent\textbf{分析:} 三题都可以化成一个函数在两点的值之差. (2) 中是 $\tan t$ 在 $[\beta,\alpha]$ 上的增量. (3) 两边同减去 $e$, 化为 $e^x-e>e(x-1)$, 左端是 $e^t$ 在 $[1,x]$ 上的增量, 右端的因子 $e$ 是 $e^t$ 的导数在左端点 $1$ 处的值. (6) 中方括号内是 $(n-1)^{1-p}-n^{1-p}$, 即 $t^{1-p}$ 在 $n-1$ 与 $n$ 处的值之差, 这个函数的导数中含 $t^{-p}$, 与左端的 $\displaystyle\frac1{n^p}$ 形式相同. 由拉格朗日中值定理, 这些差都可以用函数在某一点 $\xi$ 处的导数和区间长度表示, 再由 $\xi$ 的范围和导函数的单调性得出这个导数值的范围.
+5016a5036,5037
+> (3) 设 $x>1$. $e^t$ 在 $[1,x]$ 上连续、可导, 由拉格朗日中值定理, $e^x-e=e^\xi(x-1)$, $1<\xi<x$. 由 $e^\xi>e$ 及 $x-1>0$ 得 $e^x-e>e(x-1)$, 即 $e^x>ex$.
+> 
+5024c5045
+< \textnormal{(选自教材习题2.6第7题)} 设 $f\in C[a,b]$, 在 $(a,b)$ 内可导, $0<a<b$. 证明存在 $\xi\in(a,b)$, 使
+---
+> \textnormal{(指定作业: 习题2.6第7题)} 设 $f\in C[a,b]$, 在 $(a,b)$ 内可导, $0<a<b$. 证明存在 $\xi\in(a,b)$, 使
+5056c5077
+< \textnormal{(选自教材习题2.6第9题)} 设 $f\in C[a,b]$, 在 $(a,b)$ 内二阶可导, 连接点 $A(a,f(a))$ 与 $B(b,f(b))$ 的直线与曲线 $y=f(x)$ 还交于点 $C(c,f(c))$, $a<c<b$. 证明方程 $f''(x)=0$ 在 $(a,b)$ 内至少有一个实根.
+---
+> \textnormal{(指定作业: 习题2.6第9题)} 设 $f\in C[a,b]$, 在 $(a,b)$ 内二阶可导, 连接点 $A(a,f(a))$ 与 $B(b,f(b))$ 的直线与曲线 $y=f(x)$ 还交于点 $C(c,f(c))$, $a<c<b$. 证明方程 $f''(x)=0$ 在 $(a,b)$ 内至少有一个实根.
+5063c5084
+< \textnormal{(选自教材习题2.6第11题)} 设 $f,g$ 在 $\mathbb R$ 上可导. 证明: 在 $f$ 的任意两个零点之间, 方程 $f'(x)+g'(x)f(x)=0$ 至少有一个实根.
+---
+> \textnormal{(指定作业: 习题2.6第11题)} 设 $f,g$ 在 $\mathbb R$ 上可导. 证明: 在 $f$ 的任意两个零点之间, 方程 $f'(x)+g'(x)f(x)=0$ 至少有一个实根.
+5072a5094,5103
+> \begin{example}\label{ex:c2-h6-14}
+> \textnormal{(指定作业: 习题2.6第14题)} 设 $f$ 在 $(a,+\infty)$ 内可导, 并且 $\displaystyle\lim_{x\to a^+}f(x)=\lim_{x\to+\infty}f(x)=A$, $A$ 为实数. 证明在 $(a,+\infty)$ 内至少存在一点 $\xi$, 使 $f'(\xi)=0$.
+> \end{example}
+> \par\indent\textbf{分析:} 区间的两端没有函数值, 只有极限, 罗尔定理不能直接用. 要用罗尔定理, 需要在 $(a,+\infty)$ 内找到两点 $x_1<x_2$, 使 $f(x_1)=f(x_2)$. $f$ 恒等于 $A$ 时结论成立. 否则有一点 $x_0$ 使 $f(x_0)\ne A$, 设 $f(x_0)>A$. $f(x)$ 只是趋于 $A$, 不一定能取到 $A$, 所以改取一个介于 $A$ 与 $f(x_0)$ 之间的数 $c$. 因为 $x$ 趋于 $a$ 与趋于 $+\infty$ 时 $f(x)$ 都趋于 $A$, 所以在 $x_0$ 的左边和右边各有函数值小于 $c$ 的点. 再由介值定理, 在 $x_0$ 的左、右两侧各有一点使函数值等于 $c$, 这就是要找的两点.
+> \begin{cnproof}
+> 若 $f(x)=A$ 对一切 $x>a$ 成立, 则 $f'(x)=0$, 任取 $\xi>a$ 即可. 否则存在 $x_0>a$, 使 $f(x_0)\ne A$. 设 $f(x_0)>A$ ($f(x_0)<A$ 时同样证明). 取 $\displaystyle c=\frac{A+f(x_0)}2$, 则 $A<c<f(x_0)$. 由 $\displaystyle\lim_{x\to a^+}f(x)=A$, 对 $\varepsilon=c-A>0$, 存在 $\delta>0$, 使 $a<x<a+\delta$ 时 $|f(x)-A|<c-A$, 从而 $f(x)<c$; 在 $(a,a+\delta)$ 与 $(a,x_0)$ 的公共部分中取一点 $x'$, 则 $f(x')<c$. 同理, 由 $\displaystyle\lim_{x\to+\infty}f(x)=A$, 存在 $x''>x_0$, 使 $f(x'')<c$.
+> 
+> $f$ 可导, 因而连续. 在 $[x',x_0]$ 上 $f(x')<c<f(x_0)$, 由介值定理, 存在 $x_1\in(x',x_0)$, 使 $f(x_1)=c$; 在 $[x_0,x'']$ 上 $f(x'')<c<f(x_0)$, 同样存在 $x_2\in(x_0,x'')$, 使 $f(x_2)=c$. 于是 $x_1<x_0<x_2$, $f(x_1)=f(x_2)$, $f$ 在 $[x_1,x_2]$ 上满足罗尔定理的条件, 所以存在 $\xi\in(x_1,x_2)\subseteq(a,+\infty)$, 使 $f'(\xi)=0$.
+> \end{cnproof}
+> 题中设 $A$ 为实数. 两个极限都是 $+\infty$ 时结论也成立. 这时取 $c>f(x_0)$, 由极限的定义, 在 $x_0$ 的左边和右边各有函数值大于 $c$ 的点, 再用介值定理和罗尔定理, 证法相同; 两个极限都是 $-\infty$ 时同样证明.
+5150c5181
+< \textnormal{(选自教材习题2.6第16题(2)(3)(4)(5))} 证明下列不等式:
+---
+> \textnormal{(选自教材习题2.6第16题(1)(2)(3)(4)(5), 其中 (1)(2)(4)(5) 为指定作业)} 证明下列不等式:
+5152a5184
+> \text{(1)}\ 1+x\ln\left(x+\sqrt{1+x^2}\right)>\sqrt{1+x^2}\quad(x>0);\\
+5158c5190
+< \par\indent\textbf{分析:} (2)(3) 都化为 $F(x)>0$, 其中 $F(0)=0$, 只需证明 $F'>0$. (2) 中 $F'(x)=\cos x+\sec^2x-2$ 的符号不能一眼看出; 令 $c=\cos x\in(0,1)$, 则 $\displaystyle F'(x)=c+\frac1{c^2}-2=\frac{c^3-2c^2+1}{c^2}$, 分子在 $c=1$ 时为零, 可以分解出因子 $c-1$. (3) 中 $F'(x)=\sec^2x-1-x^2=\tan^2x-x^2$, 由 1.6 节例\ref{ex:6-5} 中的不等式 $x<\tan x$ ($\displaystyle0<x<\frac\pi2$) 即得 $F'>0$. (4) 中 $F(x)=2^x-x^2$, $F(4)=0$, 而 $F'(x)=2^x\ln2-2x$ 的符号仍看不出. 再求一次导数得 $F''(x)=2^x(\ln2)^2-2$, 它在 $x\ge4$ 时为正, 于是 $F'$ 严格增加, 只需 $F'(4)>0$. (5) 若直接作差, $\displaystyle\sin x-\frac2\pi x$ 的导数 $\displaystyle\cos x-\frac2\pi$ 在 $\displaystyle\left(0,\frac\pi2\right)$ 内由正变负, 要分两段讨论. 改写成 $\displaystyle\frac{\sin x}x>\frac2\pi$ 后, 左端是原点与点 $(x,\sin x)$ 连线的斜率, 右端是它在 $\displaystyle x=\frac\pi2$ 处的值, 所以只需证明 $\displaystyle\frac{\sin x}x$ 在 $\displaystyle\left(0,\frac\pi2\right]$ 上严格减少. 几何上, (5) 是说在 $\displaystyle\left(0,\frac\pi2\right)$ 内正弦曲线位于连接 $(0,0)$ 与 $\displaystyle\left(\frac\pi2,1\right)$ 的弦的上方.
+---
+> \par\indent\textbf{分析:} (1)(2)(3) 都化为 $F(x)>0$, 其中 $F(0)=0$, 只需证明 $F'>0$. (1) 中 $F$ 含乘积 $x\ln\left(x+\sqrt{1+x^2}\right)$. 求 $F'$ 时, 这个乘积的导数中有一项 $\displaystyle\frac x{\sqrt{1+x^2}}$, 正好与 $\sqrt{1+x^2}$ 的导数抵消, 只剩下 $\ln\left(x+\sqrt{1+x^2}\right)$, 它在 $x>0$ 时为正. (2) 中 $F'(x)=\cos x+\sec^2x-2$ 的符号不能一眼看出; 令 $c=\cos x\in(0,1)$, 则 $\displaystyle F'(x)=c+\frac1{c^2}-2=\frac{c^3-2c^2+1}{c^2}$, 分子在 $c=1$ 时为零, 可以分解出因子 $c-1$. (3) 中 $F'(x)=\sec^2x-1-x^2=\tan^2x-x^2$, 由 1.6 节例\ref{ex:6-5} 中的不等式 $x<\tan x$ ($\displaystyle0<x<\frac\pi2$) 即得 $F'>0$. (4) 中 $F(x)=2^x-x^2$, $F(4)=0$, 而 $F'(x)=2^x\ln2-2x$ 的符号仍看不出. 再求一次导数得 $F''(x)=2^x(\ln2)^2-2$, 它在 $x\ge4$ 时为正, 于是 $F'$ 严格增加, 只需 $F'(4)>0$. (5) 若直接作差, $\displaystyle\sin x-\frac2\pi x$ 的导数 $\displaystyle\cos x-\frac2\pi$ 在 $\displaystyle\left(0,\frac\pi2\right)$ 内由正变负, 要分两段讨论. 改写成 $\displaystyle\frac{\sin x}x>\frac2\pi$ 后, 左端是原点与点 $(x,\sin x)$ 连线的斜率, 右端是它在 $\displaystyle x=\frac\pi2$ 处的值, 所以只需证明 $\displaystyle\frac{\sin x}x$ 在 $\displaystyle\left(0,\frac\pi2\right]$ 上严格减少. 几何上, (5) 是说在 $\displaystyle\left(0,\frac\pi2\right)$ 内正弦曲线位于连接 $(0,0)$ 与 $\displaystyle\left(\frac\pi2,1\right)$ 的弦的上方.
+5159a5192,5201
+> (1) 令
+> \[
+> F(x)=1+x\ln\left(x+\sqrt{1+x^2}\right)-\sqrt{1+x^2},
+> \]
+> 则 $F(0)=0$. 由 2.2 节例\ref{ex:c2-2-13}, $\displaystyle\left[\ln\left(x+\sqrt{1+x^2}\right)\right]'=\frac1{\sqrt{1+x^2}}$, 所以
+> \[
+> F'(x)=\ln\left(x+\sqrt{1+x^2}\right)+\frac x{\sqrt{1+x^2}}-\frac x{\sqrt{1+x^2}}=\ln\left(x+\sqrt{1+x^2}\right).
+> \]
+> 当 $x>0$ 时 $x+\sqrt{1+x^2}>1$, 所以 $F'(x)>0$. 由定理\ref{thm:c2-6-mono}, $F$ 在 $[0,+\infty)$ 上严格增加, $F(x)>F(0)=0$.
+> 
+5475a5518,5563
+> \begin{example}\label{ex:c2-h7-1b}
+> \textnormal{(指定作业: 习题2.7第1题(1)(6)(10)(12)(15)(17), (1) 的分子教材误印为 $-e^{x^2}-1$)} 求下列极限:
+> \[
+> \begin{gathered}
+> \text{(1)}\ \lim_{x\to0}\frac{e^{x^2}-1}{\cos x-1};\qquad\text{(6)}\ \lim_{x\to\infty}x\left(e^{\frac1x}-1\right);\qquad\text{(10)}\ \lim_{x\to0^+}x^5\ln^2x;\\
+> \text{(12)}\ \lim_{x\to\left(\frac\pi2\right)^-}(\cos x)^{\frac\pi2-x};\qquad\text{(15)}\ \lim_{x\to0^+}\left(\frac{\sin x}x\right)^{\frac1x};\qquad\text{(17)}\ \lim_{x\to0}\frac{e^2-(1+x)^{\frac2x}}x.
+> \end{gathered}
+> \]
+> \end{example}
+> \begin{cnsolution}
+> (1) $\displaystyle\frac00$ 型. 分子、分母都可以用等价无穷小替换, 比用洛必达法则简单. 由 $e^u-1\sim u$ (1.8 节例\ref{ex:8-5}) 得 $e^{x^2}-1\sim x^2$; 又 $\displaystyle\cos x-1\sim-\frac{x^2}2$. 所以
+> \[
+> \lim_{x\to0}\frac{e^{x^2}-1}{\cos x-1}=\lim_{x\to0}\frac{x^2}{-\frac{x^2}2}=-2.
+> \]
+> 
+> (6) $x\to\infty$ 时 $\displaystyle e^{\frac1x}-1\to0$, 是 $0\cdot\infty$ 型. 令 $\displaystyle t=\frac1x$, 则 $x\to\infty$ 时 $t\to0$ 且 $t\ne0$, 于是
+> \[
+> \lim_{x\to\infty}x\left(e^{\frac1x}-1\right)=\lim_{t\to0}\frac{e^t-1}t=1.
+> \]
+> 
+> (10) $0\cdot\infty$ 型. $x^5\ln^2x=\left(x^{\frac52}\ln x\right)^2$, 由例\ref{ex:c2-7-9} ($\displaystyle\mu=\frac52$), $x^{\frac52}\ln x\to0$ ($x\to0^+$), 所以 $\displaystyle\lim_{x\to0^+}x^5\ln^2x=0$.
+> 
+> (12) 在 $\displaystyle\frac\pi2$ 右侧附近 $\cos x<0$, 幂 $(\cos x)^{\frac\pi2-x}$ 没有定义, 所以只求左极限. $\displaystyle x\to\left(\frac\pi2\right)^-$ 时底数趋于 $0^+$, 指数趋于 $0$, 是 $0^0$ 型. 令 $\displaystyle t=\frac\pi2-x$, 则 $t\to0^+$, $\cos x=\sin t$, 取对数后为 $t\ln\sin t$:
+> \[
+> \lim_{t\to0^+}t\ln\sin t=\lim_{t\to0^+}\frac{\ln\sin t}{\frac1t}\overset{\infty/\infty}{=}\lim_{t\to0^+}\frac{\cot t}{-t^{-2}}=-\lim_{t\to0^+}t^2\cot t=-\lim_{t\to0^+}\left(\frac t{\sin t}\cdot t\cos t\right)=0,
+> \]
+> 所以原极限为 $e^0=1$.
+> 
+> (15) 底数 $\displaystyle\frac{\sin x}x\to1$, 指数 $\displaystyle\frac1x\to+\infty$, 是 $1^\infty$ 型. 取对数后为 $\displaystyle\frac1x\ln\frac{\sin x}x$. 令 $\displaystyle u=\frac{\sin x}x-1$, 则 $u\to0$; 当 $\displaystyle0<x<\frac\pi2$ 时 $\sin x<x$, 所以 $u\ne0$. 由 $\ln(1+u)\sim u$,
+> \[
+> \lim_{x\to0^+}\frac1x\ln\frac{\sin x}x=\lim_{x\to0^+}\frac1x\left(\frac{\sin x}x-1\right)=\lim_{x\to0^+}\frac{\sin x-x}{x^2}\overset{0/0}{=}\lim_{x\to0^+}\frac{\cos x-1}{2x}=\lim_{x\to0^+}\frac{-\frac{x^2}2}{2x}=0,
+> \]
+> 所以原极限为 $e^0=1$.
+> 
+> (17) 由 $(1+x)^{\frac2x}=\left[(1+x)^{\frac1x}\right]^2\to e^2$, 分子趋于 $0$, 是 $\displaystyle\frac00$ 型. 直接用法则要对幂指函数求导, 式子较繁. 与例\ref{ex:c2-7-14} 一样, 先写成指数形式. 当 $-1<x<0$ 或 $x>0$ 时, 令 $\displaystyle u=\frac{\ln(1+x)-x}x$, 则
+> \[
+> (1+x)^{\frac2x}=e^{\frac{2\ln(1+x)}x}=e^{2+2u},\qquad e^2-(1+x)^{\frac2x}=-e^2\left(e^{2u}-1\right).
+> \]
+> 由 $\displaystyle\lim_{x\to0}\frac{\ln(1+x)}x=1$ (1.8 节例\ref{ex:8-4}), $x\to0$ 时 $u\to0$. 再说明 $u\ne0$. 令 $g(x)=x-\ln(1+x)$ ($x>-1$), 则 $g(0)=0$, $\displaystyle g'(x)=\frac x{1+x}$ 在 $(-1,0)$ 内为负, 在 $(0,+\infty)$ 内为正. 由 2.6 节定理\ref{thm:c2-6-mono}, $g$ 在 $(-1,0]$ 上严格减少, 在 $[0,+\infty)$ 上严格增加, 所以 $x\ne0$ 时 $g(x)>0$, $u\ne0$. 由 $e^{2u}-1\sim2u$,
+> \[
+> \begin{aligned}
+> \lim_{x\to0}\frac{e^2-(1+x)^{\frac2x}}x&=-e^2\lim_{x\to0}\frac{e^{2u}-1}x=-2e^2\lim_{x\to0}\frac ux=-2e^2\lim_{x\to0}\frac{\ln(1+x)-x}{x^2}\\
+> &\overset{0/0}{=}-2e^2\lim_{x\to0}\frac{\frac1{1+x}-1}{2x}=-2e^2\lim_{x\to0}\frac{-1}{2(1+x)}=e^2.
+> \end{aligned}
+> \]
+> \end{cnsolution}
+5477c5565
+< \textnormal{(选自教材习题2.7第1题(3)(8)(18))} 求下列极限:
+---
+> \textnormal{(选自教材习题2.7第1题(3)(8)(18), 其中 (8) 为指定作业, (8) 的第二项教材误印为 $\ln x$)} 求下列极限:
+5502a5591,5613
+> \begin{example}\label{ex:c2-h7-3}
+> \textnormal{(指定作业: 习题2.7第3题)} 讨论函数
+> \[
+> f(x)=\begin{cases}\left[\frac1e\left(1+\frac1x\right)^x\right]^{\frac1x},&x>0,\\[2mm]e^{-\frac12},&x\le0\end{cases}
+> \]
+> 在 $x=0$ 处的连续性.
+> \end{example}
+> \begin{cnsolution}
+> 当 $x\le0$ 时 $f(x)=e^{-\frac12}$, 所以 $\displaystyle\lim_{x\to0^-}f(x)=e^{-\frac12}=f(0)$, $f$ 在 $0$ 左连续, 只需求右极限. 当 $x>0$ 时 $f(x)>0$, 取对数得
+> \[
+> \ln f(x)=\frac1x\left[x\ln\left(1+\frac1x\right)-1\right]=\ln\left(1+\frac1x\right)-\frac1x.
+> \]
+> 令 $\displaystyle t=\frac1x$, 则 $x\to0^+$ 时 $t\to+\infty$, $\ln f(x)=\ln(1+t)-t$ 是 $\infty-\infty$ 型. 提出因子 $t$, 化为 $\displaystyle t\left[\frac{\ln(1+t)}t-1\right]$. 由
+> \[
+> \lim_{t\to+\infty}\frac{\ln(1+t)}t\overset{\infty/\infty}{=}\lim_{t\to+\infty}\frac1{1+t}=0
+> \]
+> 得
+> \[
+> \lim_{x\to0^+}\ln f(x)=\lim_{t\to+\infty}t\left[\frac{\ln(1+t)}t-1\right]=-\infty,
+> \]
+> 所以 $\displaystyle\lim_{x\to0^+}f(x)=0\ne f(0)$. $f$ 在 $x=0$ 处左连续而不右连续, 因而不连续, $x=0$ 是跳跃间断点.
+> \end{cnsolution}
+> 这道题另一种常见的写法是, $x>0$ 时 $\displaystyle f(x)=\left[\frac{(1+x)^{\frac1x}}e\right]^{\frac1x}$. 这时 $\displaystyle\ln f(x)=\frac{\ln(1+x)-x}{x^2}$, 由例\ref{ex:c2-7-14} 中的计算, 它在 $x\to0^+$ 时趋于 $\displaystyle-\frac12$, 所以 $\displaystyle\lim_{x\to0^+}f(x)=e^{-\frac12}=f(0)$, $f$ 在 $x=0$ 处连续. 两种写法的结论不同, 是因为 $x\to0^+$ 时 $\displaystyle\left(1+\frac1x\right)^x$ 趋于 $1$, 而 $(1+x)^{\frac1x}$ 趋于 $e$.
+5504c5615
+< \textnormal{(选自教材习题2.7第6题)} 问 $a,b$ 取何值时, $\displaystyle\lim_{x\to0}\left(\frac{\sin3x}{x^3}+\frac a{x^2}+b\right)=0$.
+---
+> \textnormal{(指定作业: 习题2.7第6题)} 问 $a,b$ 取何值时, $\displaystyle\lim_{x\to0}\left(\frac{\sin3x}{x^3}+\frac a{x^2}+b\right)=0$.
+5538a5650,5693
+> \begin{example}\label{ex:c2-h7-8}
+> \textnormal{(指定作业: 习题2.7第8题)} 设
+> \[
+> f(x)=\begin{cases}\frac{g(x)-\cos x}x,&x\ne0,\\a,&x=0,\end{cases}
+> \]
+> 其中 $g$ 具有二阶导数, $g''$ 连续, 并且 $g(0)=1$.
+> 
+> (1) 确定 $a$ 的值, 使 $f$ 在 $x=0$ 处连续;
+> 
+> (2) 求 $f'(x)$;
+> 
+> (3) 讨论 $f'$ 在 $x=0$ 处的连续性.
+> \end{example}
+> \par\indent\textbf{分析:} (1) 要求 $\displaystyle a=\lim_{x\to0}\frac{g(x)-\cos x}x$. 由 $g(0)=1=\cos0$, 分子可以拆成 $\bigl[g(x)-g(0)\bigr]+(1-\cos x)$, 前一部分除以 $x$ 是 $g$ 在 $0$ 处的差商. (2) $x\ne0$ 时用商的求导法则; $x=0$ 处只能用导数的定义, 差商 $\displaystyle\frac{f(x)-a}x$ 化简后是 $\displaystyle\frac00$ 型. (3) 求出 $\displaystyle\lim_{x\to0}f'(x)$, 看它是否等于 $f'(0)$.
+> \begin{cnsolution}
+> (1) $g$ 在 $0$ 可导, 并且 $g(0)=1=\cos0$, 所以
+> \[
+> \lim_{x\to0}\frac{g(x)-\cos x}x=\lim_{x\to0}\left[\frac{g(x)-g(0)}x+\frac{1-\cos x}x\right]=g'(0)+0=g'(0).
+> \]
+> 其中由 $\displaystyle1-\cos x\sim\frac{x^2}2$ 得 $\displaystyle\frac{1-\cos x}x\to0$. $f$ 在 $0$ 连续当且仅当 $a=f(0)$ 等于这个极限, 所以 $a=g'(0)$.
+> 
+> (2) 当 $x\ne0$ 时,
+> \[
+> f'(x)=\frac{x\bigl[g'(x)+\sin x\bigr]-\bigl[g(x)-\cos x\bigr]}{x^2}.
+> \]
+> 当 $x=0$ 时, 由导数的定义,
+> \[
+> \begin{aligned}
+> f'(0)&=\lim_{x\to0}\frac{f(x)-g'(0)}x=\lim_{x\to0}\frac{g(x)-\cos x-g'(0)x}{x^2}\overset{0/0}{=}\lim_{x\to0}\frac{g'(x)+\sin x-g'(0)}{2x}\\
+> &=\frac12\left[\lim_{x\to0}\frac{g'(x)-g'(0)}x+\lim_{x\to0}\frac{\sin x}x\right]=\frac{g''(0)+1}2.
+> \end{aligned}
+> \]
+> 
+> (3) 当 $x\ne0$ 时, $f'(x)$ 的分子 $h(x)=xg'(x)+x\sin x-g(x)+\cos x$ 满足 $h(0)=-g(0)+1=0$, 所以 $\displaystyle\lim_{x\to0}f'(x)$ 是 $\displaystyle\frac00$ 型. 由
+> \[
+> h'(x)=g'(x)+xg''(x)+\sin x+x\cos x-g'(x)-\sin x=x\bigl[g''(x)+\cos x\bigr]
+> \]
+> 及 $g''$ 连续,
+> \[
+> \lim_{x\to0}f'(x)=\lim_{x\to0}\frac{h(x)}{x^2}\overset{0/0}{=}\lim_{x\to0}\frac{x\bigl[g''(x)+\cos x\bigr]}{2x}=\frac{g''(0)+1}2=f'(0),
+> \]
+> 所以 $f'$ 在 $x=0$ 处连续.
+> \end{cnsolution}
+> (2) 中求 $f'(0)$ 只用到 $g''(0)$ 存在, 因为化为 $g'$ 在 $0$ 处的差商以后, 用的是 $g''(0)$ 的定义, 与例\ref{ex:c2-h7-7} 相同. (3) 中求 $f'$ 的极限要用到 $g''(x)$ 在 $x\to0$ 时的极限, 这里才需要 $g''$ 连续.
+5540c5695
+< \textnormal{(选自教材习题2.7第9题)} 设 $f$ 具有二阶导数, 在 $x=0$ 的某个去心邻域内 $f(x)\ne0$, 且 $\displaystyle\lim_{x\to0}\frac{f(x)}x=0$, $f''(0)=4$. 求 $\displaystyle\lim_{x\to0}\left(1+\frac{f(x)}x\right)^{\frac1x}$.
+---
+> \textnormal{(指定作业: 习题2.7第9题)} 设 $f$ 具有二阶导数, 在 $x=0$ 的某个去心邻域内 $f(x)\ne0$, 且 $\displaystyle\lim_{x\to0}\frac{f(x)}x=0$, $f''(0)=4$. 求 $\displaystyle\lim_{x\to0}\left(1+\frac{f(x)}x\right)^{\frac1x}$.
+5854c6009
+< \textnormal{(选自教材习题2.8第2题(2)(3))} 求下列函数的麦克劳林公式 (带拉格朗日型余项): (2) $\displaystyle f(x)=\frac1{\sqrt{1-2x}}$; (3) $f(x)=xe^x$.
+---
+> \textnormal{(指定作业: 习题2.8第2题(1)(2)(3))} 求下列函数的麦克劳林公式 (带拉格朗日型余项): (1) $\displaystyle f(x)=\frac1{1-x}$; (2) $\displaystyle f(x)=\frac1{\sqrt{1-2x}}$; (3) $f(x)=xe^x$.
+5856a6012,6021
+> (1) $f$ 的定义域是 $(-\infty,1)\cup(1,+\infty)$. $f(x)=(1-x)^{-1}$, 由 $\bigl[(1-x)^{-m}\bigr]'=m(1-x)^{-m-1}$ 逐次求导, 得
+> \[
+> f'(x)=(1-x)^{-2},\quad f''(x)=2(1-x)^{-3},\quad\ldots,\quad f^{(k)}(x)=k!\,(1-x)^{-(k+1)},
+> \]
+> 所以 $f^{(k)}(0)=k!$, 泰勒系数 $\displaystyle\frac{f^{(k)}(0)}{k!}$ 都是 $1$, 余项为 $\displaystyle\frac{f^{(n+1)}(\theta x)}{(n+1)!}x^{n+1}=\frac{x^{n+1}}{(1-\theta x)^{n+2}}$. 以 $0$ 与 $x$ 为端点的区间不能含 $x=1$, 所以要求 $x<1$. 由定理\ref{thm:c2-8-lagrange}, 当 $x<1$ 时
+> \[
+> \frac1{1-x}=1+x+x^2+\cdots+x^n+\frac{x^{n+1}}{(1-\theta x)^{n+2}}\qquad(0<\theta<1),
+> \]
+> 在例\ref{ex:c2-8-4} 后 $\displaystyle\frac1{1+x}$ 的公式里把 $x$ 换成 $-x$, 得到的也是这个公式.
+> 
+5882c6047
+< \textnormal{(选自教材习题2.8第1题(1)(3))} 将下列函数在指定点处展开成泰勒公式 (带拉格朗日型余项): (1) $f(x)=x^5-x^2+2x-1$, 在 $x=1$; (3) $\displaystyle f(x)=\frac1x$, 在 $x=-1$.
+---
+> \textnormal{(选自教材习题2.8第1题(1)(3), 其中 (3) 为指定作业)} 将下列函数在指定点处展开成泰勒公式 (带拉格朗日型余项): (1) $f(x)=x^5-x^2+2x-1$, 在 $x=1$; (3) $\displaystyle f(x)=\frac1x$, 在 $x=-1$.
+6015c6180
+< \textnormal{(选自教材习题2.8第4题(1)(2)(3))} 利用泰勒公式求下列极限:
+---
+> \textnormal{(选自教材习题2.8第4题(1)(2)(3), 其中 (1)(2) 为指定作业)} 利用泰勒公式求下列极限:
+6151c6316
+< \textnormal{(选自教材习题2.8第7题)} 已知 $f(x)$ 具有三阶导数, 且 $\displaystyle\lim_{x\to0}\frac{f(x)}{x^2}=0$, $f(1)=0$, 试证在 $(0,1)$ 内至少存在一点 $\xi$, 使 $f'''(\xi)=0$.
+---
+> \textnormal{(指定作业: 习题2.8第7题)} 已知 $f(x)$ 具有三阶导数, 且 $\displaystyle\lim_{x\to0}\frac{f(x)}{x^2}=0$, $f(1)=0$, 试证在 $(0,1)$ 内至少存在一点 $\xi$, 使 $f'''(\xi)=0$.
+6276a6442,6454
+> \begin{example}\label{ex:c2-h9-4}
+> \textnormal{(指定作业: 习题2.9第4题)} 求函数
+> \[
+> f(x)=\begin{cases}x,&x\le0,\\x\ln x,&x>0\end{cases}
+> \]
+> 的极值.
+> \end{example}
+> \begin{cnsolution}
+> 当 $x<0$ 时 $f'(x)=1>0$; 当 $x>0$ 时 $f'(x)=\ln x+1$, 唯一的驻点是 $\displaystyle x=\frac1e$. 再看分段点 $x=0$. 由 2.7 节例\ref{ex:c2-7-9} ($\mu=1$), $\displaystyle\lim_{x\to0^+}x\ln x=0$, 又 $\displaystyle\lim_{x\to0^-}x=0=f(0)$, 所以 $f$ 在 $0$ 连续, 满足定理\ref{thm:c2-9-first} 的条件. 当 $x>0$ 时 $\displaystyle\frac{f(x)-f(0)}x=\ln x\to-\infty$ ($x\to0^+$), 所以 $f$ 在 $0$ 不可导.
+> 
+> 在 $(-\infty,0)$ 内 $f'>0$, 在 $\displaystyle\left(0,\frac1e\right)$ 内 $f'<0$, 在 $\displaystyle\left(\frac1e,+\infty\right)$ 内 $f'>0$. 由定理\ref{thm:c2-9-first}, $x=0$ 是极大点, 极大值为 $f(0)=0$; $\displaystyle x=\frac1e$ 是极小点, 极小值为 $\displaystyle f\left(\frac1e\right)=\frac1e\ln\frac1e=-\frac1e$.
+> \end{cnsolution}
+> 极大点 $x=0$ 是不可导点, 不是驻点. 只在驻点中找极值点, 就会漏掉这个极大值.
+6393c6571
+< \textnormal{(选自教材习题2.9第5题(3)(5))} 求下列函数在指定区间的最大值和最小值: (3) $y=xe^{-x^2}$; (5) $y=x\ln x$, $(0,e]$.
+---
+> \textnormal{(选自教材习题2.9第5题(3)(4)(5), 其中 (4)(5) 为指定作业)} 求下列函数在指定区间的最大值和最小值: (3) $y=xe^{-x^2}$; (4) $y=\sqrt[3]{(x^2-2x)^2}$, $[0,3]$; (5) $y=x\ln x$, $(0,e]$.
+6401a6580,6589
+> (4) $y$ 在 $[0,3]$ 上连续, 最大值和最小值都存在. 记 $u=x^2-2x$, 则 $y=\left(\sqrt[3]u\right)^2$. 当 $u\ne0$, 即 $x\ne0,2$ 时,
+> \[
+> y'=2\sqrt[3]u\cdot\frac{u'}{3\sqrt[3]{u^2}}=\frac{2u'}{3\sqrt[3]u}=\frac{4(x-1)}{3\sqrt[3]{x^2-2x}}.
+> \]
+> 在 $(0,3)$ 内驻点只有 $x=1$. $x=2$ 处 $u=0$, 上面的公式不能用. 最大值和最小值只能在驻点、不可导点和端点处取得, 把 $x=2$ 也列入比较, 就不必判断 $y$ 在这一点是否可导. 计算各点的函数值:
+> \[
+> y(0)=0,\qquad y(1)=\sqrt[3]{(-1)^2}=1,\qquad y(2)=0,\qquad y(3)=\sqrt[3]{3^2}=\sqrt[3]9.
+> \]
+> 所以最大值为 $y(3)=\sqrt[3]9$, 最小值为 $y(0)=y(2)=0$. 这道题也可以不求导. $u=(x-1)^2-1$ 在 $[0,3]$ 上的取值范围是 $[-1,3]$, 而 $y=\sqrt[3]{u^2}$ 随 $|u|$ 的增大而增大, 所以 $|u|=3$ ($x=3$) 时 $y$ 最大, $u=0$ ($x=0,2$) 时 $y$ 最小.
+> 
+6485c6673
+< \textnormal{(选自教材习题2.9第9题)} 制作一个容积固定的圆柱形大桶, 问高及底圆半径取多大尺寸时, 用料最省.
+---
+> \textnormal{(指定作业: 习题2.9第9题)} 制作一个容积固定的圆柱形大桶, 问高及底圆半径取多大尺寸时, 用料最省.
+6520a6709,6728
+> \begin{example}\label{ex:c2-h9-13}
+> \textnormal{(指定作业: 习题2.9第13题)} 在曲线 $9x^2+4y^2=72$ 的第一象限部分上求一点 $P$, 使曲线在 $P$ 点的切线与两条坐标轴所围成的三角形的面积最小.
+> \end{example}
+> \par\indent\textbf{分析:} 先写出面积. 设 $P(x_0,y_0)$, $x_0>0$, $y_0>0$. 求出切线方程, 再分别令 $y=0$, $x=0$, 得到切线在两条坐标轴上的截距, 面积是两个截距之积的一半. 由切线方程可以算出面积等于 $\displaystyle\frac{72}{x_0y_0}$, 所以面积最小就是 $x_0y_0$ 最大. 由曲线方程, $y_0$ 可以用 $x_0$ 表示, 但 $x_0y_0$ 含根式. 因为 $x_0y_0>0$, $x_0y_0$ 与它的平方同时取最大值, 而平方是 $x_0$ 的多项式, 求导简单.
+> \begin{cnsolution}
+> 设 $P(x_0,y_0)$ 是曲线在第一象限内的点. 由隐函数的求导法则, 对 $9x^2+4y^2=72$ 两边求导得 $18x+8yy'=0$, 所以切线在 $P$ 点的斜率为 $\displaystyle-\frac{9x_0}{4y_0}$, 切线方程为
+> \[
+> y-y_0=-\frac{9x_0}{4y_0}(x-x_0).
+> \]
+> 两边乘以 $4y_0$ 并移项, 再由 $P$ 在曲线上, 得 $9x_0x+4y_0y=9x_0^2+4y_0^2=72$. 令 $y=0$ 得 $\displaystyle x=\frac8{x_0}$, 令 $x=0$ 得 $\displaystyle y=\frac{18}{y_0}$, 所以三角形的面积为
+> \[
+> S=\frac12\cdot\frac8{x_0}\cdot\frac{18}{y_0}=\frac{72}{x_0y_0}.
+> \]
+> 由 $\displaystyle y_0=\frac12\sqrt{72-9x_0^2}$, 令
+> \[
+> u(x)=x^2\cdot\frac{72-9x^2}4=\frac{72x^2-9x^4}4\qquad\left(0<x<2\sqrt2\right),
+> \]
+> 则 $(x_0y_0)^2=u(x_0)$. $\displaystyle u'(x)=\frac{144x-36x^3}4=9x(4-x^2)$, 在 $(0,2)$ 内为正, 在 $\left(2,2\sqrt2\right)$ 内为负, 所以 $u$ 在 $x=2$ 处取最大值. 这时 $x_0y_0$ 最大, $S$ 最小. 由 $x_0=2$ 得 $\displaystyle y_0=\frac12\sqrt{72-36}=3$. 所以所求的点为 $P(2,3)$, 最小面积为 $\displaystyle S=\frac{72}{2\cdot3}=12$.
+> \end{cnsolution}
+> $x_0y_0$ 的最大值也可以用基本不等式求. 由 $72=(3x_0)^2+(2y_0)^2\ge2\cdot3x_0\cdot2y_0=12x_0y_0$ 得 $x_0y_0\le6$, 当且仅当 $3x_0=2y_0$ 时等号成立, 再由 $9x_0^2+4y_0^2=72$ 解得 $x_0=2$, $y_0=3$, 结果相同.
+6568c6776
+< \textnormal{(选自教材习题2.9第6题)} 设 $0\le x\le1$, $p>1$, 证明不等式
+---
+> \textnormal{(指定作业: 习题2.9第6题)} 设 $0\le x\le1$, $p>1$, 证明不等式
+6625c6833
+< \textnormal{(选自教材习题2.9第14题)} 方程 $\ln x=ax$ ($a>0$) 有几个实根?
+---
+> \textnormal{(指定作业: 习题2.9第14题)} 方程 $\ln x=ax$ ($a>0$) 有几个实根?
+6870c7078
+< \textnormal{(选自教材习题2.10第1题(3)(4))} 求下列函数的凸凹区间及拐点: (3) $y=e^{-x}\sin x$;
+---
+> \textnormal{(指定作业: 习题2.10第1题(3)(4))} 求下列函数的凸凹区间及拐点: (3) $y=e^{-x}\sin x$;
+6916a7125,7141
+> \begin{example}\label{ex:c2-h10-3}
+> \textnormal{(指定作业: 习题2.10第3题, 题中 $y=3t+t^2$ 按作业要求改为 $y=3t+t^3$)} 求曲线 $x=t^2$, $y=3t+t^3$ 的拐点.
+> \end{example}
+> \par\indent\textbf{分析:} 拐点是对函数 $y=f(x)$ 的图像定义的, 所以先看这条曲线怎样表示成函数. 把 $t$ 换成 $-t$ 时 $x$ 不变, $y$ 变号, 所以每个 $x>0$ 对应曲线上关于 $x$ 轴对称的两点, 整条曲线不是一个函数的图像. $x=t^2$ 在 $t>0$ 与 $t<0$ 时分别严格单调, 曲线分成两段, 每一段都是 $(0,+\infty)$ 上一个函数的图像. 在每一段上用 2.4 节参数方程的二阶导数公式求 $\displaystyle\frac{\dd^2y}{\dd x^2}$, 再看它在哪些点两侧异号.
+> \begin{cnsolution}
+> $\displaystyle\frac{\dd x}{\dd t}=2t$, $\displaystyle\frac{\dd y}{\dd t}=3+3t^2$, 当 $t\ne0$ 时 $\displaystyle\frac{\dd x}{\dd t}\ne0$. 由 2.3 节参数方程的求导法则和 2.4 节参数方程的二阶导数的求法,
+> \[
+> \frac{\dd y}{\dd x}=\frac{3+3t^2}{2t}=\frac3{2t}+\frac32t,\qquad\frac{\dd^2y}{\dd x^2}=\left(-\frac3{2t^2}+\frac32\right)\cdot\frac1{2t}=\frac{3(t^2-1)}{4t^3}.
+> \]
+> 
+> 先看 $t>0$ 的一段. $x=t^2$ 在 $(0,+\infty)$ 上严格增加, 这一段是函数 $y=3\sqrt x+x\sqrt x$ ($x>0$) 的图像. 当 $0<t<1$, 即 $0<x<1$ 时 $\displaystyle\frac{\dd^2y}{\dd x^2}<0$; 当 $t>1$, 即 $x>1$ 时 $\displaystyle\frac{\dd^2y}{\dd x^2}>0$. 所以这个函数在 $(0,1]$ 上严格凹, 在 $[1,+\infty)$ 上严格凸, $t=1$ 对应的点 $(1,4)$ 是拐点.
+> 
+> 再看 $t<0$ 的一段, 它是函数 $y=-3\sqrt x-x\sqrt x$ ($x>0$) 的图像. 当 $-1<t<0$, 即 $0<x<1$ 时 $t^2-1<0$, $t^3<0$, $\displaystyle\frac{\dd^2y}{\dd x^2}>0$; 当 $t<-1$, 即 $x>1$ 时 $\displaystyle\frac{\dd^2y}{\dd x^2}<0$. 所以 $t=-1$ 对应的点 $(1,-4)$ 是拐点.
+> 
+> $t=0$ 对应原点, 它是两段的公共端点. 两段上的函数在 $x<0$ 时都没有定义, 而拐点的定义要求函数在 $x_0$ 的某个邻域内有定义, 所以原点不是拐点. 因此曲线的拐点为 $(1,4)$ 与 $(1,-4)$.
+> \end{cnsolution}
+> 若按教材原题的 $y=3t+t^2$ 计算, $\displaystyle\frac{\dd y}{\dd x}=\frac{3+2t}{2t}=\frac3{2t}+1$, $\displaystyle\frac{\dd^2y}{\dd x^2}=-\frac3{2t^2}\cdot\frac1{2t}=-\frac3{4t^3}$, 它在 $t>0$ 与 $t<0$ 的两段上各自保持同一个符号, 曲线没有拐点.
+6918c7143
+< \textnormal{(选自教材习题2.10第4题)} 问 $a$ 及 $b$ 为何值时, 点 $(1,3)$ 为曲线 $y=ax^3+bx^2$ 的拐点.
+---
+> \textnormal{(指定作业: 习题2.10第4题)} 问 $a$ 及 $b$ 为何值时, 点 $(1,3)$ 为曲线 $y=ax^3+bx^2$ 的拐点.
+7083c7308
+< \textnormal{(选自教材习题2.10第6题(2)(5))} 求下列曲线的渐近线: (2) $\displaystyle y=x+\frac{\ln x}x$; (5) $\displaystyle y=x\ln\left(e+\frac1x\right)$.
+---
+> \textnormal{(指定作业: 习题2.10第6题(2)(5))} 求下列曲线的渐近线: (2) $\displaystyle y=x+\frac{\ln x}x$; (5) $\displaystyle y=x\ln\left(e+\frac1x\right)$.
+7520c7745
+< \textnormal{(选自教材习题2.11第3题)} 求曲线 $y=\ln x$ 上曲率最大的点.
+---
+> \textnormal{(指定作业: 习题2.11第3题)} 求曲线 $y=\ln x$ 上曲率最大的点.
+7601c7826
+< \textnormal{(选自教材习题2.11第1题(1)(2)(3))} 求下列曲线在指定点处的曲率和曲率半径:
+---
+> \textnormal{(选自教材习题2.11第1题(1)(2)(3), 其中 (2)(3) 为指定作业)} 求下列曲线在指定点处的曲率和曲率半径:

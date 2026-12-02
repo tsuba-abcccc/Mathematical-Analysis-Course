@@ -1,0 +1,955 @@
+\section{换元积分法和分部积分法}
+3.1 节只能求被积函数可以化成基本积分表中函数之和的不定积分. 许多简单的函数做不到这一点, 例如 $\sin^2x\cos x$ 和 $xe^x$. 求导有复合函数的求导法则和乘积的求导法则. 把这两个法则反过来用, 就得到本节的换元积分法和分部积分法.
+\subsection{第一换元积分法}
+先看 $\displaystyle\int\cos2x\,\dd x$. 基本积分表中有 $\displaystyle\int\cos x\,\dd x=\sin x+C$, 很自然会猜结果是 $\sin2x+C$. 求导检验:
+\[
+(\sin2x)'=2\cos2x.
+\]
+比被积函数多了一个因子 $2$, 它是内层函数 $2x$ 的导数. 所以应当除以 $2$, 即
+\[
+\int\cos2x\,\dd x=\frac12\sin2x+C.
+\]
+
+这个结果也可以不用猜. 因为 $\dd(2x)=2\,\dd x$, 所以 $\displaystyle\dd x=\frac12\dd(2x)$, 于是
+\[
+\int\cos2x\,\dd x=\frac12\int\cos2x\,\dd(2x).
+\]
+把 $2x$ 看作一个整体, 记作 $u$, 右边就是 $\displaystyle\frac12\int\cos u\,\dd u=\frac12\sin u+C$. 再把 $u=2x$ 代回去, 得到 $\displaystyle\frac12\sin2x+C$.
+
+再看 $\displaystyle\int2x\cos(x^2)\,\dd x$. 余弦的里面是 $x^2$, 外面的 $2x\,\dd x$ 恰好是 $\dd(x^2)$. 令 $u=x^2$, 就有
+\[
+\int2x\cos(x^2)\,\dd x=\int\cos(x^2)\,\dd(x^2)=\int\cos u\,\dd u=\sin u+C=\sin(x^2)+C.
+\]
+两个例子的做法相同, 都是把被积表达式写成 $f(u)\,\dd u$ 的形式, 其中 $u$ 是 $x$ 的函数. 写成一般的结论, 就是下面的定理.
+\begin{theorem}[第一换元积分法]\label{thm:c3-2-sub1}
+设 $F$ 是 $f$ 在区间 $J$ 上的一个原函数. 函数 $u=\varphi(x)$ 在区间 $I$ 上可导, 并且 $x\in I$ 时 $\varphi(x)\in J$. 则在 $I$ 上
+\[
+\int f\bigl(\varphi(x)\bigr)\varphi'(x)\,\dd x=F\bigl(\varphi(x)\bigr)+C.
+\]
+\end{theorem}
+\begin{cnproof}
+由复合函数的求导法则 (2.2 节定理\ref{thm:c2-2-chain}),
+\[
+\bigl[F\bigl(\varphi(x)\bigr)\bigr]'=F'\bigl(\varphi(x)\bigr)\varphi'(x)=f\bigl(\varphi(x)\bigr)\varphi'(x).
+\]
+所以 $F\bigl(\varphi(x)\bigr)$ 是 $f\bigl(\varphi(x)\bigr)\varphi'(x)$ 的一个原函数.
+\end{cnproof}
+因为 $\varphi'(x)\,\dd x=\dd\varphi(x)$, 使用定理时按下面的次序写:
+\[
+\int f\bigl(\varphi(x)\bigr)\varphi'(x)\,\dd x=\int f\bigl(\varphi(x)\bigr)\,\dd\varphi(x)=\int f(u)\,\dd u=F(u)+C=F\bigl(\varphi(x)\bigr)+C.
+\]
+其中 $u=\varphi(x)$. 第一步把 $\varphi'(x)$ 与 $\dd x$ 合成微分 $\dd\varphi(x)$, 是这个方法的主要一步, 所以第一换元积分法也称为\textbf{凑微分法}.
+\begin{example}\label{ex:c3-2-1}
+\textnormal{(教材例2.1)} 求下列不定积分 ($a>0$):
+\[
+\text{(1)}\ \int\sqrt[3]{3x+4}\,\dd x;\qquad\text{(2)}\ \int\frac{\dd x}{\sqrt{a^2-x^2}};\qquad\text{(3)}\ \int\frac{\dd x}{a^2+x^2}.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 根号里面是 $3x+4$. 因为 $\dd(3x+4)=3\,\dd x$, 所以 $\displaystyle\dd x=\frac13\dd(3x+4)$. 令 $u=3x+4$, 则
+\[
+\int\sqrt[3]{3x+4}\,\dd x=\frac13\int(3x+4)^{\frac13}\,\dd(3x+4)=\frac13\int u^{\frac13}\,\dd u=\frac13\cdot\frac34u^{\frac43}+C.
+\]
+把 $u=3x+4$ 代回, 得
+\[
+\int\sqrt[3]{3x+4}\,\dd x=\frac14(3x+4)^{\frac43}+C.
+\]
+
+(2) 它与基本积分表中的 $\displaystyle\int\frac{\dd x}{\sqrt{1-x^2}}$ 相像, 只是 $1$ 换成了 $a^2$. 从根号中提出 $a$, 就能变出 $1$:
+\[
+\sqrt{a^2-x^2}=a\sqrt{1-\left(\frac xa\right)^2}.
+\]
+这时平方里面是 $\displaystyle\frac xa$, 并且 $\displaystyle\dd\left(\frac xa\right)=\frac1a\dd x$. 令 $\displaystyle u=\frac xa$, 则
+\[
+\int\frac{\dd x}{\sqrt{a^2-x^2}}=\int\frac1{\sqrt{1-\left(\frac xa\right)^2}}\cdot\frac{\dd x}a=\int\frac{\dd u}{\sqrt{1-u^2}}=\arcsin u+C=\arcsin\frac xa+C.
+\]
+
+(3) 同 (2) 一样变出 $1$. $\displaystyle a^2+x^2=a^2\left[1+\left(\frac xa\right)^2\right]$, 令 $\displaystyle u=\frac xa$, 则 $\dd x=a\,\dd u$, 于是
+\[
+\int\frac{\dd x}{a^2+x^2}=\int\frac{a\,\dd u}{a^2(1+u^2)}=\frac1a\int\frac{\dd u}{1+u^2}=\frac1a\arctan u+C=\frac1a\arctan\frac xa+C.
+\]
+\end{cnsolution}
+这三道题的内层函数都是一次函数 $kx+b$ ($k\ne0$). 遇到这种情形, 只要用
+\[
+\dd x=\frac1k\,\dd(kx+b).
+\]
+\begin{example}\label{ex:c3-h2-1a}
+\textnormal{(选自教材习题3.2第1题(3)(4)(5)(20))} 求下列不定积分:
+\[
+\text{(3)}\ \int\frac{\dd x}{4-3x};\qquad\text{(4)}\ \int\sin(5x+1)\,\dd x;\qquad\text{(5)}\ \int\frac{\dd x}{\cos^27x};\qquad\text{(20)}\ \int\frac{\dd x}{9x^2+4}.
+\]
+\end{example}
+\begin{cnsolution}
+(3) $\displaystyle\dd x=-\frac13\dd(4-3x)$, 所以
+\[
+\int\frac{\dd x}{4-3x}=-\frac13\int\frac{\dd(4-3x)}{4-3x}=-\frac13\ln|4-3x|+C.
+\]
+
+(4) $\displaystyle\dd x=\frac15\dd(5x+1)$, 所以
+\[
+\int\sin(5x+1)\,\dd x=\frac15\int\sin(5x+1)\,\dd(5x+1)=-\frac15\cos(5x+1)+C.
+\]
+
+(5) $\displaystyle\frac1{\cos^27x}=\sec^27x$, $\displaystyle\dd x=\frac17\dd(7x)$, 所以
+\[
+\int\frac{\dd x}{\cos^27x}=\frac17\int\sec^27x\,\dd(7x)=\frac17\tan7x+C.
+\]
+
+(20) $9x^2=(3x)^2$, $4=2^2$, $\displaystyle\dd x=\frac13\dd(3x)$. 用例\ref{ex:c3-2-1}(3) 的结果, 其中 $a=2$, $u=3x$ 代替 $x$, 得
+\[
+\int\frac{\dd x}{9x^2+4}=\frac13\int\frac{\dd(3x)}{2^2+(3x)^2}=\frac13\cdot\frac12\arctan\frac{3x}2+C=\frac16\arctan\frac{3x}2+C.
+\]
+\end{cnsolution}
+从 (3) 到 (20) 都没有写出 $u$, 而是在心里把 $4-3x$, $5x+1$ 等看作一个整体. 熟练以后都可以这样写.
+
+内层函数不是一次函数时, 先找出内层函数 $\varphi(x)$, 再看被积函数中有没有它的导数. 有时只差一个常数因子, 可以在前面补上. 常用的有:
+\[
+\begin{aligned}
+&x\,\dd x=\frac12\dd(x^2), &&\frac{\dd x}{x^2}=-\dd\left(\frac1x\right), &&\frac{\dd x}{\sqrt x}=2\,\dd\bigl(\sqrt x\bigr),\\
+&\frac{\dd x}x=\dd(\ln|x|), &&e^x\,\dd x=\dd(e^x), &&\cos x\,\dd x=\dd(\sin x),\\
+&\sin x\,\dd x=-\dd(\cos x), &&\sec^2x\,\dd x=\dd(\tan x), &&\csc^2x\,\dd x=-\dd(\cot x),\\
+&\frac{\dd x}{\sqrt{1-x^2}}=\dd(\arcsin x), &&\frac{\dd x}{1+x^2}=\dd(\arctan x). &&
+\end{aligned}
+\]
+每一个都可以对右边求微分来检验.
+\begin{example}\label{ex:c3-h2-1b}
+\textnormal{(选自教材习题3.2第1题(7)(8)(10)(14)(16)(19))} 求下列不定积分:
+\[
+\begin{aligned}
+&\text{(7)}\ \int\cos^2x\sin x\,\dd x; &&\text{(8)}\ \int x\sqrt{x^2+1}\,\dd x; &&\text{(10)}\ \int\frac{\cos x}{\sin^2x}\,\dd x;\\
+&\text{(14)}\ \int\frac{\ln^2x}x\,\dd x; &&\text{(16)}\ \int\frac{\arcsin x}{\sqrt{1-x^2}}\,\dd x; &&\text{(19)}\ \int\frac{e^x}{3+4e^x}\,\dd x.
+\end{aligned}
+\]
+\end{example}
+\begin{cnsolution}
+(7) 被积函数中有 $\cos x$ 的平方, 还有 $\sin x\,\dd x=-\dd(\cos x)$, 所以
+\[
+\int\cos^2x\sin x\,\dd x=-\int\cos^2x\,\dd(\cos x)=-\frac13\cos^3x+C.
+\]
+
+(8) 根号里面是 $x^2+1$, 它的微分是 $2x\,\dd x$. 外面有 $x\,\dd x$, 只差因子 $2$, 所以
+\[
+\int x\sqrt{x^2+1}\,\dd x=\frac12\int(x^2+1)^{\frac12}\,\dd(x^2+1)=\frac12\cdot\frac23(x^2+1)^{\frac32}+C=\frac13(x^2+1)^{\frac32}+C.
+\]
+
+(10) $\cos x\,\dd x=\dd(\sin x)$, 所以
+\[
+\int\frac{\cos x}{\sin^2x}\,\dd x=\int\frac{\dd(\sin x)}{\sin^2x}=-\frac1{\sin x}+C.
+\]
+
+(14) $\displaystyle\frac{\dd x}x=\dd(\ln x)$, 所以
+\[
+\int\frac{\ln^2x}x\,\dd x=\int\ln^2x\,\dd(\ln x)=\frac13\ln^3x+C.
+\]
+
+(16) $\displaystyle\frac{\dd x}{\sqrt{1-x^2}}=\dd(\arcsin x)$, 所以
+\[
+\int\frac{\arcsin x}{\sqrt{1-x^2}}\,\dd x=\int\arcsin x\,\dd(\arcsin x)=\frac12(\arcsin x)^2+C.
+\]
+
+(19) 分母 $3+4e^x$ 的微分是 $4e^x\,\dd x$, 分子有 $e^x\,\dd x$, 所以
+\[
+\int\frac{e^x}{3+4e^x}\,\dd x=\frac14\int\frac{\dd(3+4e^x)}{3+4e^x}=\frac14\ln(3+4e^x)+C.
+\]
+$3+4e^x>0$, 所以不用写绝对值.
+\end{cnsolution}
+本节开头的 $\displaystyle\int\sin^2x\cos x\,\dd x$ 也可以这样求:
+\[
+\int\sin^2x\cos x\,\dd x=\int\sin^2x\,\dd(\sin x)=\frac13\sin^3x+C.
+\]
+\begin{example}\label{ex:c3-2-2}
+\textnormal{(教材例2.2)} 求下列不定积分:
+\[
+\text{(1)}\ \int(5x^2+7)x\,\dd x;\quad\text{(2)}\ \int\frac1{x^2}e^{\frac1x}\,\dd x;\quad\text{(3)}\ \int\frac{\dd x}{\sqrt x\,(1+x)};\quad\text{(4)}\ \int\frac{\dd x}{x^2\sqrt{1+x^2}}.
+\]
+\end{example}
+\begin{cnsolution}
+(1) $\dd(5x^2+7)=10x\,\dd x$, 所以
+\[
+\int(5x^2+7)x\,\dd x=\frac1{10}\int(5x^2+7)\,\dd(5x^2+7)=\frac1{20}(5x^2+7)^2+C.
+\]
+
+(2) 指数是 $\displaystyle\frac1x$, 而 $\displaystyle\frac{\dd x}{x^2}=-\dd\left(\frac1x\right)$, 所以
+\[
+\int\frac1{x^2}e^{\frac1x}\,\dd x=-\int e^{\frac1x}\,\dd\left(\frac1x\right)=-e^{\frac1x}+C.
+\]
+
+(3) $\displaystyle\frac{\dd x}{\sqrt x}=2\,\dd\bigl(\sqrt x\bigr)$, 剩下的 $1+x$ 也用 $\sqrt x$ 表示, 写成 $1+\bigl(\sqrt x\bigr)^2$, 于是
+\[
+\int\frac{\dd x}{\sqrt x\,(1+x)}=2\int\frac{\dd\bigl(\sqrt x\bigr)}{1+\bigl(\sqrt x\bigr)^2}=2\arctan\sqrt x+C.
+\]
+
+(4) 先设 $x>0$. 从根号中提出 $x$, 得 $\displaystyle\sqrt{1+x^2}=x\sqrt{\frac1{x^2}+1}$, 被积函数成为
+\[
+\frac1{x^3\sqrt{\frac1{x^2}+1}}.
+\]
+根号里面是 $\displaystyle\frac1{x^2}+1$, 它的微分是 $\displaystyle-\frac2{x^3}\dd x$, 外面恰好有 $\displaystyle\frac{\dd x}{x^3}$. 所以
+\[
+\begin{aligned}
+\int\frac{\dd x}{x^2\sqrt{1+x^2}}&=-\frac12\int\left(\frac1{x^2}+1\right)^{-\frac12}\dd\left(\frac1{x^2}+1\right)\\
+&=-\sqrt{\frac1{x^2}+1}+C=-\frac{\sqrt{1+x^2}}x+C.
+\end{aligned}
+\]
+对结果求导来检验:
+\[
+\left(-\frac{\sqrt{1+x^2}}x\right)'=-\frac{\frac x{\sqrt{1+x^2}}\cdot x-\sqrt{1+x^2}}{x^2}=\frac{(1+x^2)-x^2}{x^2\sqrt{1+x^2}}=\frac1{x^2\sqrt{1+x^2}}.
+\]
+求导时没有用到 $x>0$, 所以结果 $\displaystyle-\frac{\sqrt{1+x^2}}x+C$ 对 $x<0$ 也成立.
+\end{cnsolution}
+例\ref{ex:c3-h2-1b}(19) 中, 分子是分母的导数的常数倍. 一般地, 被积函数是 $\displaystyle\frac{\varphi'(x)}{\varphi(x)}$ 时,
+\[
+\int\frac{\varphi'(x)}{\varphi(x)}\,\dd x=\int\frac{\dd\varphi(x)}{\varphi(x)}=\ln|\varphi(x)|+C.
+\]
+\begin{example}\label{ex:c3-2-3}
+\textnormal{(教材例2.3)} 求下列不定积分: (1) $\displaystyle\int\frac{\dd x}{x\ln x}$; (2) $\displaystyle\int\tan x\,\dd x$; (3) $\displaystyle\int\cot x\,\dd x$.
+\end{example}
+\begin{cnsolution}
+(1) $\displaystyle\frac{\dd x}x=\dd(\ln x)$, 所以
+\[
+\int\frac{\dd x}{x\ln x}=\int\frac{\dd(\ln x)}{\ln x}=\ln|\ln x|+C.
+\]
+
+(2) $\displaystyle\tan x=\frac{\sin x}{\cos x}$, 分子 $\sin x$ 是分母的导数的 $-1$ 倍, 所以
+\[
+\int\tan x\,\dd x=-\int\frac{\dd(\cos x)}{\cos x}=-\ln|\cos x|+C.
+\]
+
+(3) $\displaystyle\cot x=\frac{\cos x}{\sin x}$, 分子恰好是分母的导数, 所以
+\[
+\int\cot x\,\dd x=\int\frac{\dd(\sin x)}{\sin x}=\ln|\sin x|+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h1-4}
+\textnormal{(选自教材习题3.1第4题)} 设 $a^2+b^2\ne0$. 证明
+\[
+\int\frac{a_1\sin x+b_1\cos x}{a\sin x+b\cos x}\,\dd x=Ax+B\ln|a\sin x+b\cos x|+C,
+\]
+其中 $\displaystyle A=\frac{aa_1+bb_1}{a^2+b^2}$, $\displaystyle B=\frac{ab_1-ba_1}{a^2+b^2}$.
+\end{example}
+\par\indent\textbf{分析:} 记分母为 $\varphi(x)=a\sin x+b\cos x$, 则 $\varphi'(x)=a\cos x-b\sin x$. 如果分子能写成 $A\varphi(x)+B\varphi'(x)$, 那么被积函数就等于 $\displaystyle A+B\frac{\varphi'(x)}{\varphi(x)}$, 两项都会积分. 所以只要求出这样的 $A$ 与 $B$.
+\begin{cnproof}
+设 $\varphi(x)=a\sin x+b\cos x$. 要使
+\[
+a_1\sin x+b_1\cos x=A(a\sin x+b\cos x)+B(a\cos x-b\sin x),
+\]
+只要两边 $\sin x$ 的系数相等, $\cos x$ 的系数也相等, 即
+\[
+aA-bB=a_1,\qquad bA+aB=b_1.
+\]
+第一式乘以 $a$, 第二式乘以 $b$, 相加得 $(a^2+b^2)A=aa_1+bb_1$. 第二式乘以 $a$, 第一式乘以 $b$, 相减得 $(a^2+b^2)B=ab_1-ba_1$. 这样求出的 $A$, $B$ 正是题中给出的. 于是
+\[
+\int\frac{a_1\sin x+b_1\cos x}{a\sin x+b\cos x}\,\dd x=\int\left[A+B\frac{\varphi'(x)}{\varphi(x)}\right]\dd x=Ax+B\ln|a\sin x+b\cos x|+C.
+\]
+\end{cnproof}
+有些被积函数要先作代数变形, 才能凑微分.
+\begin{example}\label{ex:c3-2-4}
+\textnormal{(教材例2.4)} 求下列不定积分:
+\[
+\text{(1)}\ \int\frac{\dd x}{a^2-x^2}\ (a>0);\qquad\text{(2)}\ \int\frac{\dd x}{(1+e^x)^2};\qquad\text{(3)}\ \int\frac{\sin^2x}{1+\sin^2x}\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 分母可以分解成 $(a-x)(a+x)$. 两个因式的和是 $2a$, 所以
+\[
+\frac1{a^2-x^2}=\frac1{2a}\cdot\frac{(a+x)+(a-x)}{(a-x)(a+x)}=\frac1{2a}\left(\frac1{a-x}+\frac1{a+x}\right).
+\]
+于是
+\[
+\begin{aligned}
+\int\frac{\dd x}{a^2-x^2}&=\frac1{2a}\left(\int\frac{\dd x}{a-x}+\int\frac{\dd x}{a+x}\right)\\
+&=\frac1{2a}\bigl(-\ln|a-x|+\ln|a+x|\bigr)+C\\
+&=\frac1{2a}\ln\left|\frac{a+x}{a-x}\right|+C.
+\end{aligned}
+\]
+
+(2) 分母是 $1+e^x$ 的平方, 而分子只有 $1$. 把分子写成 $(1+e^x)-e^x$, 前一项可以约分, 后一项可以凑微分:
+\[
+\int\frac{\dd x}{(1+e^x)^2}=\int\frac{(1+e^x)-e^x}{(1+e^x)^2}\,\dd x=\int\frac{\dd x}{1+e^x}-\int\frac{e^x}{(1+e^x)^2}\,\dd x.
+\]
+右边第一个积分的分子再这样拆一次:
+\[
+\int\frac{\dd x}{1+e^x}=\int\frac{(1+e^x)-e^x}{1+e^x}\,\dd x=\int\dd x-\int\frac{\dd(1+e^x)}{1+e^x}=x-\ln(1+e^x)+C_1.
+\]
+右边第二个积分是
+\[
+\int\frac{e^x}{(1+e^x)^2}\,\dd x=\int\frac{\dd(1+e^x)}{(1+e^x)^2}=-\frac1{1+e^x}+C_2.
+\]
+两式相减, 得
+\[
+\int\frac{\dd x}{(1+e^x)^2}=x-\ln(1+e^x)+\frac1{1+e^x}+C.
+\]
+
+(3) 分子加 $1$ 再减 $1$, 就能与分母约分:
+\[
+\int\frac{\sin^2x}{1+\sin^2x}\,\dd x=\int\left(1-\frac1{1+\sin^2x}\right)\dd x=x-\int\frac{\dd x}{1+\sin^2x}.
+\]
+剩下的积分, 分子、分母同除以 $\cos^2x$. 因为 $\displaystyle\frac1{\cos^2x}=\sec^2x=1+\tan^2x$, 所以
+\[
+\frac1{1+\sin^2x}=\frac{\sec^2x}{\sec^2x+\tan^2x}=\frac{\sec^2x}{1+2\tan^2x}.
+\]
+分子 $\sec^2x\,\dd x=\dd(\tan x)$, 分母也只含 $\tan x$, 于是
+\[
+\int\frac{\dd x}{1+\sin^2x}=\int\frac{\dd(\tan x)}{1+2\tan^2x}=\frac1{\sqrt2}\int\frac{\dd\bigl(\sqrt2\tan x\bigr)}{1+\bigl(\sqrt2\tan x\bigr)^2}=\frac1{\sqrt2}\arctan\bigl(\sqrt2\tan x\bigr)+C.
+\]
+所以
+\[
+\int\frac{\sin^2x}{1+\sin^2x}\,\dd x=x-\frac1{\sqrt2}\arctan\bigl(\sqrt2\tan x\bigr)+C.
+\]
+\end{cnsolution}
+下面几道例题的被积函数是三角函数的幂或乘积. 求 $\displaystyle\int\sin^nx\,\dd x$ 与 $\displaystyle\int\cos^nx\,\dd x$ 时, 按 $n$ 的奇偶分两种做法. $n$ 是奇数时, 分出一个因子来凑微分. $n$ 是偶数时, 用
+\[
+\sin^2x=\frac{1-\cos2x}2,\qquad\cos^2x=\frac{1+\cos2x}2
+\]
+降低次数.
+\begin{example}\label{ex:c3-2-5}
+\textnormal{(教材例2.5)} 求下列不定积分: (1) $\displaystyle\int\sin^4x\,\dd x$; (2) $\displaystyle\int\cos^3x\,\dd x$.
+\end{example}
+\begin{cnsolution}
+(1) $4$ 是偶数, 先降低次数:
+\[
+\sin^4x=\left(\frac{1-\cos2x}2\right)^2=\frac14\bigl(1-2\cos2x+\cos^22x\bigr).
+\]
+其中 $\cos^22x$ 还要再降一次, $\displaystyle\cos^22x=\frac{1+\cos4x}2$, 所以
+\[
+\sin^4x=\frac14\left(1-2\cos2x+\frac12+\frac12\cos4x\right)=\frac38-\frac12\cos2x+\frac18\cos4x.
+\]
+逐项积分,
+\[
+\int\sin^4x\,\dd x=\frac38x-\frac14\sin2x+\frac1{32}\sin4x+C.
+\]
+
+(2) $3$ 是奇数, 分出一个 $\cos x$ 与 $\dd x$ 合成 $\dd(\sin x)$, 剩下的 $\cos^2x$ 写成 $1-\sin^2x$:
+\[
+\int\cos^3x\,\dd x=\int\cos^2x\,\dd(\sin x)=\int\bigl(1-\sin^2x\bigr)\dd(\sin x)=\sin x-\frac13\sin^3x+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h2-1c}
+\textnormal{(选自教材习题3.2第1题(18))} 求 $\displaystyle\int\tan^4x\,\dd x$.
+\end{example}
+\begin{cnsolution}
+正切的导数是 $\sec^2x$, 而 $\tan^2x=\sec^2x-1$, 所以拿出一个 $\tan^2x$ 来换:
+\[
+\tan^4x=\tan^2x\bigl(\sec^2x-1\bigr)=\tan^2x\sec^2x-\tan^2x=\tan^2x\sec^2x-\sec^2x+1.
+\]
+于是
+\[
+\int\tan^4x\,\dd x=\int\tan^2x\,\dd(\tan x)-\int\sec^2x\,\dd x+\int\dd x=\frac13\tan^3x-\tan x+x+C.
+\]
+\end{cnsolution}
+两个角不同的正弦、余弦相乘时, 用积化和差公式把乘积化成和:
+\[
+\begin{aligned}
+\sin A\cos B&=\frac12\bigl[\sin(A+B)+\sin(A-B)\bigr],\\
+\cos A\cos B&=\frac12\bigl[\cos(A+B)+\cos(A-B)\bigr],\\
+\sin A\sin B&=\frac12\bigl[\cos(A-B)-\cos(A+B)\bigr].
+\end{aligned}
+\]
+把右边用两角和与差的公式展开, 就得到左边.
+\begin{example}\label{ex:c3-2-6}
+\textnormal{(教材例2.6)} 求下列不定积分: (1) $\displaystyle\int\cos x\cos\sqrt2x\,\dd x$; (2) $\displaystyle\int\cos2x\sin3x\,\dd x$.
+\end{example}
+\begin{cnsolution}
+(1) $\displaystyle\cos x\cos\sqrt2x=\frac12\bigl[\cos\bigl(1+\sqrt2\bigr)x+\cos\bigl(1-\sqrt2\bigr)x\bigr]$, 所以
+\[
+\int\cos x\cos\sqrt2x\,\dd x=\frac12\left[\frac{\sin\bigl(1+\sqrt2\bigr)x}{1+\sqrt2}+\frac{\sin\bigl(1-\sqrt2\bigr)x}{1-\sqrt2}\right]+C.
+\]
+
+(2) $\displaystyle\sin3x\cos2x=\frac12(\sin5x+\sin x)$, 所以
+\[
+\int\cos2x\sin3x\,\dd x=\frac12\left(-\frac15\cos5x-\cos x\right)+C=-\frac1{10}\cos5x-\frac12\cos x+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-2-7}
+\textnormal{(教材例2.7)} 求下列不定积分: (1) $\displaystyle\int\csc x\,\dd x$; (2) $\displaystyle\int\sec x\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} $\displaystyle\csc x=\frac1{\sin x}$. 正弦在分母上, 可以看作次数是奇数 $-1$, 仍设法凑出 $\sin x\,\dd x$. 分子、分母同乘 $\sin x$, 分母成为 $\sin^2x=1-\cos^2x$, 这样就只剩下 $\cos x$.
+\begin{cnsolution}
+(1) 分子、分母同乘 $\sin x$:
+\[
+\int\csc x\,\dd x=\int\frac{\sin x}{\sin^2x}\,\dd x=-\int\frac{\dd(\cos x)}{1-\cos^2x}.
+\]
+由例\ref{ex:c3-2-4}(1) ($a=1$, 把 $x$ 换成 $\cos x$),
+\[
+\int\csc x\,\dd x=-\frac12\ln\left|\frac{1+\cos x}{1-\cos x}\right|+C=\frac12\ln\frac{1-\cos x}{1+\cos x}+C.
+\]
+结果可以化简. 分子、分母同乘 $1-\cos x$, 得
+\[
+\frac{1-\cos x}{1+\cos x}=\frac{(1-\cos x)^2}{1-\cos^2x}=\left(\frac{1-\cos x}{\sin x}\right)^2=(\csc x-\cot x)^2.
+\]
+所以
+\[
+\int\csc x\,\dd x=\ln|\csc x-\cot x|+C.
+\]
+
+(2) 与 (1) 一样, 分子、分母同乘 $\cos x$:
+\[
+\int\sec x\,\dd x=\int\frac{\cos x}{\cos^2x}\,\dd x=\int\frac{\dd(\sin x)}{1-\sin^2x}=\frac12\ln\frac{1+\sin x}{1-\sin x}+C.
+\]
+分子、分母同乘 $1+\sin x$, 得
+\[
+\frac{1+\sin x}{1-\sin x}=\frac{(1+\sin x)^2}{1-\sin^2x}=\left(\frac{1+\sin x}{\cos x}\right)^2=(\sec x+\tan x)^2.
+\]
+所以
+\[
+\int\sec x\,\dd x=\ln|\sec x+\tan x|+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-2-8}
+\textnormal{(教材例2.8)} 求 $\displaystyle\int\frac{\arcsin\sqrt x}{\sqrt{x(1-x)}}\,\dd x$.
+\end{example}
+\begin{cnsolution}
+反正弦的里面是 $\sqrt x$, 先凑出 $\sqrt x$ 的微分. 由 $\displaystyle\frac{\dd x}{\sqrt x}=2\,\dd\bigl(\sqrt x\bigr)$,
+\[
+\int\frac{\arcsin\sqrt x}{\sqrt{x(1-x)}}\,\dd x=2\int\frac{\arcsin\sqrt x}{\sqrt{1-\bigl(\sqrt x\bigr)^2}}\,\dd\bigl(\sqrt x\bigr).
+\]
+令 $u=\sqrt x$, 右边是 $\displaystyle2\int\frac{\arcsin u}{\sqrt{1-u^2}}\,\dd u$. 由例\ref{ex:c3-h2-1b}(16), 它等于 $(\arcsin u)^2+C$. 所以
+\[
+\int\frac{\arcsin\sqrt x}{\sqrt{x(1-x)}}\,\dd x=\bigl(\arcsin\sqrt x\bigr)^2+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h2-1d}
+\textnormal{(选自教材习题3.2第1题(26)(27))} 求下列不定积分:
+\[
+\text{(26)}\ \int\frac{\dd x}{x(x^6+4)};\qquad\text{(27)}\ \int\frac{x+1}{x(1+xe^x)}\,\dd x.
+\]
+\end{example}
+\par\indent\textbf{分析:} 两道题都缺少凑微分所需的因子, 可以在分子、分母上同乘一个因子来补出. (26) 的分母中有 $x^6$, 要凑 $\dd(x^6)=6x^5\,\dd x$, 缺 $x^5$. (27) 的分母中有 $xe^x$, 要凑 $\dd(xe^x)=(x+1)e^x\,\dd x$, 分子已有 $x+1$, 缺 $e^x$.
+\begin{cnsolution}
+(26) 分子、分母同乘 $x^5$, 再令 $u=x^6$, $\dd u=6x^5\,\dd x$:
+\[
+\int\frac{\dd x}{x(x^6+4)}=\int\frac{x^5\,\dd x}{x^6(x^6+4)}=\frac16\int\frac{\dd u}{u(u+4)}.
+\]
+$u$ 与 $u+4$ 的差是 $4$, 所以 $\displaystyle\frac1{u(u+4)}=\frac14\left(\frac1u-\frac1{u+4}\right)$. 于是
+\[
+\int\frac{\dd x}{x(x^6+4)}=\frac1{24}\int\left(\frac1u-\frac1{u+4}\right)\dd u=\frac1{24}\ln\left|\frac u{u+4}\right|+C=\frac1{24}\ln\frac{x^6}{x^6+4}+C.
+\]
+
+(27) 分子、分母同乘 $e^x$, 再令 $u=xe^x$, $\dd u=(x+1)e^x\,\dd x$:
+\[
+\int\frac{x+1}{x(1+xe^x)}\,\dd x=\int\frac{(x+1)e^x}{xe^x(1+xe^x)}\,\dd x=\int\frac{\dd u}{u(1+u)}=\int\left(\frac1u-\frac1{1+u}\right)\dd u.
+\]
+所以
+\[
+\int\frac{x+1}{x(1+xe^x)}\,\dd x=\ln\left|\frac u{1+u}\right|+C=\ln\left|\frac{xe^x}{1+xe^x}\right|+C.
+\]
+\end{cnsolution}
+\par\indent\textbf{方法小结:} 凑微分时先找内层函数, 例如根号里、指数上、分母中的式子. 再看被积函数中有没有内层函数的导数, 只差常数因子时补上常数. 缺少其他因子时, 试着用恒等式变形, 或在分子、分母上同乘一个因子 (例\ref{ex:c3-2-7}, 例\ref{ex:c3-h2-1d}). 换元后积分变量是 $u$, 最后要换回 $x$.
+\subsection{第二换元积分法}
+凑微分法是在被积表达式中找出 $\dd\varphi(x)$. 有些积分里找不到这样的微分, 但可以主动设一个新变量来化简. 例如含有根式时, 设新变量把根号去掉.
+\begin{example}\label{ex:c3-2-9}
+\textnormal{(教材例2.9)} 求 $\displaystyle\int x\sqrt{1+2x}\,\dd x$.
+\end{example}
+\begin{cnsolution}
+令 $t=\sqrt{1+2x}$, 根号就去掉了. 由 $t^2=1+2x$ 解出
+\[
+x=\frac{t^2-1}2,\qquad\dd x=t\,\dd t.
+\]
+把 $x$, $\sqrt{1+2x}$ 和 $\dd x$ 都换成 $t$ 的式子:
+\[
+\int x\sqrt{1+2x}\,\dd x=\int\frac{t^2-1}2\cdot t\cdot t\,\dd t=\frac12\int\bigl(t^4-t^2\bigr)\dd t=\frac{t^5}{10}-\frac{t^3}6+C.
+\]
+再把 $t=\sqrt{1+2x}$ 代回, 得
+\[
+\int x\sqrt{1+2x}\,\dd x=\frac1{10}(1+2x)^{\frac52}-\frac16(1+2x)^{\frac32}+C.
+\]
+\end{cnsolution}
+这里用 $x=\varphi(t)$ 把 $x$ 换成 $t$ 的函数, 求出积分以后再换回 $x$. 要能换回来, $x=\varphi(t)$ 就要有反函数. 写成一般的结论如下.
+\begin{theorem}[第二换元积分法]\label{thm:c3-2-sub2}
+设 $f$ 在区间 $I$ 上连续. 函数 $x=\varphi(t)$ 在区间 $J$ 上的导数连续并且恒不为零, $\varphi$ 在 $J$ 上的全部函数值组成区间 $I$. 如果
+\[
+\int f\bigl(\varphi(t)\bigr)\varphi'(t)\,\dd t=G(t)+C,
+\]
+那么
+\[
+\int f(x)\,\dd x=G\bigl(\varphi^{-1}(x)\bigr)+C,
+\]
+其中 $t=\varphi^{-1}(x)$ 是 $x=\varphi(t)$ 的反函数.
+\end{theorem}
+\begin{cnproof}
+先说明反函数存在. $\varphi'$ 连续并且恒不为零, 由零点定理 (1.9 节), $\varphi'$ 在 $J$ 上不变号. 所以 $\varphi$ 在 $J$ 上严格单调, 有反函数 $t=\varphi^{-1}(x)$. 由反函数的求导法则 (2.2 节定理\ref{thm:c2-2-inv}), $\displaystyle\frac{\dd t}{\dd x}=\frac1{\varphi'(t)}$.
+
+再对 $G\bigl(\varphi^{-1}(x)\bigr)$ 求导, 它由 $G(t)$ 与 $t=\varphi^{-1}(x)$ 复合而成, 所以
+\[
+\frac{\dd}{\dd x}G\bigl(\varphi^{-1}(x)\bigr)=G'(t)\cdot\frac{\dd t}{\dd x}=f\bigl(\varphi(t)\bigr)\varphi'(t)\cdot\frac1{\varphi'(t)}=f\bigl(\varphi(t)\bigr)=f(x).
+\]
+这说明 $G\bigl(\varphi^{-1}(x)\bigr)$ 是 $f(x)$ 的一个原函数.
+\end{cnproof}
+被积函数含有 $\sqrt{a^2-x^2}$ 这样的根式时, 用 $t=\sqrt{a^2-x^2}$ 代换去不掉全部根号. 这时利用三角恒等式 $1-\sin^2t=\cos^2t$, 可以把根号里的式子化成完全平方.
+\begin{example}\label{ex:c3-2-10}
+\textnormal{(教材例2.10)} 求 $\displaystyle\int\sqrt{a^2-x^2}\,\dd x$ ($a>0$).
+\end{example}
+\par\indent\textbf{分析:} 令 $x=a\sin t$, 则 $a^2-x^2=a^2(1-\sin^2t)=a^2\cos^2t$, 开方得 $a|\cos t|$. 为了去掉绝对值, 限定 $\displaystyle-\frac\pi2<t<\frac\pi2$, 这时 $\cos t>0$. 在这个范围内 $a\sin t$ 严格增加, 取遍 $(-a,a)$ 中的每一个值, 反函数是 $\displaystyle t=\arcsin\frac xa$.
+\begin{cnsolution}
+设 $-a<x<a$. 令 $x=a\sin t$, $\displaystyle-\frac\pi2<t<\frac\pi2$, 则 $\sqrt{a^2-x^2}=a\cos t$, $\dd x=a\cos t\,\dd t$. 于是
+\[
+\begin{aligned}
+\int\sqrt{a^2-x^2}\,\dd x&=\int a\cos t\cdot a\cos t\,\dd t=a^2\int\cos^2t\,\dd t\\
+&=\frac{a^2}2\int(1+\cos2t)\,\dd t=\frac{a^2}2\left(t+\frac12\sin2t\right)+C\\
+&=\frac{a^2}2t+\frac{a^2}2\sin t\cos t+C.
+\end{aligned}
+\]
+换回 $x$. 由 $x=a\sin t$ 得
+\[
+t=\arcsin\frac xa,\qquad\sin t=\frac xa,\qquad\cos t=\frac{\sqrt{a^2-x^2}}a.
+\]
+代入得
+\[
+\int\sqrt{a^2-x^2}\,\dd x=\frac{a^2}2\arcsin\frac xa+\frac x2\sqrt{a^2-x^2}+C.
+\]
+\end{cnsolution}
+换回 $x$ 时可以借助直角三角形. 由 $\displaystyle\sin t=\frac xa$, 画一个锐角为 $t$ 的直角三角形, 使 $t$ 的对边为 $x$, 斜边为 $a$. 由勾股定理, 邻边为 $\sqrt{a^2-x^2}$ (左图), 从图上就能读出 $\displaystyle\cos t=\frac{\sqrt{a^2-x^2}}a$. 中图和右图分别用于后面的例\ref{ex:c3-2-11} 和例\ref{ex:c3-2-12}. 图中 $t$ 是锐角. 对左图和右图, $x$ 为负数时读出的式子也成立.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw (0,0)--(2.4,0)--(2.4,1.8)--cycle;
+\draw (2.2,0)--(2.2,0.2)--(2.4,0.2);
+\draw (0.5,0) arc[start angle=0,end angle=36.87,radius=0.5];
+\node at (0.72,0.22) {$t$};
+\node[right] at (2.4,0.9) {$x$};
+\node[above left] at (1.2,0.9) {$a$};
+\node[below] at (1.2,0) {$\sqrt{a^2-x^2}$};
+\begin{scope}[xshift=4.6cm]
+\draw (0,0)--(2.4,0)--(2.4,1.8)--cycle;
+\draw (2.2,0)--(2.2,0.2)--(2.4,0.2);
+\draw (0.5,0) arc[start angle=0,end angle=36.87,radius=0.5];
+\node at (0.72,0.22) {$t$};
+\node[right] at (2.4,0.9) {$\sqrt{x^2-a^2}$};
+\node[above left] at (1.2,0.9) {$x$};
+\node[below] at (1.2,0) {$a$};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\draw (0,0)--(2.4,0)--(2.4,1.8)--cycle;
+\draw (2.2,0)--(2.2,0.2)--(2.4,0.2);
+\draw (0.5,0) arc[start angle=0,end angle=36.87,radius=0.5];
+\node at (0.72,0.22) {$t$};
+\node[right] at (2.4,0.9) {$x$};
+\node[above left] at (1.2,0.9) {$\sqrt{x^2+a^2}$};
+\node[below] at (1.2,0) {$a$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{example}\label{ex:c3-h2-1e}
+\textnormal{(选自教材习题3.2第1题(21))} 求 $\displaystyle\int\frac{x^2}{\sqrt{a^2-x^2}}\,\dd x$ ($a>0$).
+\end{example}
+\begin{cnsolution}
+令 $x=a\sin t$, $\displaystyle-\frac\pi2<t<\frac\pi2$, 则 $\sqrt{a^2-x^2}=a\cos t$, $\dd x=a\cos t\,\dd t$. 于是
+\[
+\int\frac{x^2}{\sqrt{a^2-x^2}}\,\dd x=\int\frac{a^2\sin^2t}{a\cos t}\cdot a\cos t\,\dd t=a^2\int\sin^2t\,\dd t=\frac{a^2}2\left(t-\frac12\sin2t\right)+C.
+\]
+$\displaystyle\frac12\sin2t=\sin t\cos t$, 再把 $\displaystyle t=\arcsin\frac xa$, $\displaystyle\sin t=\frac xa$, $\displaystyle\cos t=\frac{\sqrt{a^2-x^2}}a$ 代入, 得
+\[
+\int\frac{x^2}{\sqrt{a^2-x^2}}\,\dd x=\frac{a^2}2\arcsin\frac xa-\frac x2\sqrt{a^2-x^2}+C.
+\]
+\end{cnsolution}
+含有 $\sqrt{x^2+a^2}$ 或 $\sqrt{x^2-a^2}$ 时, 用另一个恒等式 $1+\tan^2t=\sec^2t$.
+\begin{example}\label{ex:c3-2-11}
+\textnormal{(教材例2.11)} 求 $\displaystyle\int\frac{\dd x}{\sqrt{x^2-a^2}}$ ($a>0$).
+\end{example}
+\par\indent\textbf{分析:} 由 $\sec^2t-1=\tan^2t$ 想到令 $x=a\sec t$, 这时 $x^2-a^2=a^2\tan^2t$. 取 $\displaystyle0<t<\frac\pi2$, 则 $\tan t>0$, 并且 $x=a\sec t$ 取遍 $(a,+\infty)$. 被积函数在 $(a,+\infty)$ 和 $(-\infty,-a)$ 两个区间上有定义, 所以还要另外考虑 $x<-a$.
+\begin{cnsolution}
+先设 $x>a$. 令 $x=a\sec t$, $\displaystyle0<t<\frac\pi2$, 则 $\sqrt{x^2-a^2}=a\tan t$, $\dd x=a\sec t\tan t\,\dd t$. 由例\ref{ex:c3-2-7}(2),
+\[
+\int\frac{\dd x}{\sqrt{x^2-a^2}}=\int\frac{a\sec t\tan t}{a\tan t}\,\dd t=\int\sec t\,\dd t=\ln|\sec t+\tan t|+C_1.
+\]
+由 $\displaystyle\sec t=\frac xa$, $\displaystyle\tan t=\frac{\sqrt{x^2-a^2}}a$,
+\[
+\ln|\sec t+\tan t|=\ln\left|\frac{x+\sqrt{x^2-a^2}}a\right|=\ln\left|x+\sqrt{x^2-a^2}\right|-\ln a.
+\]
+$-\ln a$ 是常数, 与 $C_1$ 合并成 $C$, 得
+\[
+\int\frac{\dd x}{\sqrt{x^2-a^2}}=\ln\left|x+\sqrt{x^2-a^2}\right|+C.
+\]
+
+再设 $x<-a$. 令 $u=-x$, 则 $u>a$, $\dd x=-\dd u$. 用刚才的结果,
+\[
+\int\frac{\dd x}{\sqrt{x^2-a^2}}=-\int\frac{\dd u}{\sqrt{u^2-a^2}}=-\ln\left|u+\sqrt{u^2-a^2}\right|+C_2=-\ln\left|-x+\sqrt{x^2-a^2}\right|+C_2.
+\]
+因为 $\bigl(-x+\sqrt{x^2-a^2}\bigr)\bigl(-x-\sqrt{x^2-a^2}\bigr)=x^2-(x^2-a^2)=a^2$, 所以
+\[
+-\ln\left|-x+\sqrt{x^2-a^2}\right|=\ln\left|-x-\sqrt{x^2-a^2}\right|-\ln a^2=\ln\left|x+\sqrt{x^2-a^2}\right|-\ln a^2.
+\]
+把常数合并, 得到与 $x>a$ 时相同的式子.
+\end{cnsolution}
+\begin{example}\label{ex:c3-2-12}
+\textnormal{(教材例2.12)} 求 $\displaystyle\int\frac{\dd x}{\sqrt{x^2+a^2}}$ ($a>0$).
+\end{example}
+\begin{cnsolution}
+由 $1+\tan^2t=\sec^2t$ 想到令 $x=a\tan t$, $\displaystyle-\frac\pi2<t<\frac\pi2$. 这时 $\sec t>0$, 所以 $\sqrt{x^2+a^2}=a\sec t$, 并且 $\dd x=a\sec^2t\,\dd t$. 于是
+\[
+\int\frac{\dd x}{\sqrt{x^2+a^2}}=\int\frac{a\sec^2t}{a\sec t}\,\dd t=\int\sec t\,\dd t=\ln|\sec t+\tan t|+C_1.
+\]
+由 $\displaystyle\tan t=\frac xa$, $\displaystyle\sec t=\frac{\sqrt{x^2+a^2}}a$, 与例\ref{ex:c3-2-11} 一样把 $-\ln a$ 并入常数, 得
+\[
+\int\frac{\dd x}{\sqrt{x^2+a^2}}=\ln\bigl(x+\sqrt{x^2+a^2}\bigr)+C.
+\]
+$\sqrt{x^2+a^2}>\sqrt{x^2}=|x|$, 所以 $x+\sqrt{x^2+a^2}>0$, 不用写绝对值.
+\end{cnsolution}
+被积函数含有二次根式时, 常用的三角代换列表如下 ($a>0$).
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|c|c}
+\hline
+被积函数含有&代换&用到的恒等式\\
+\hline
+$\sqrt{a^2-x^2}$&$x=a\sin t$&$1-\sin^2t=\cos^2t$\\
+\hline
+$\sqrt{x^2+a^2}$&$x=a\tan t$&$1+\tan^2t=\sec^2t$\\
+\hline
+$\sqrt{x^2-a^2}$&$x=a\sec t$&$\sec^2t-1=\tan^2t$\\
+\hline
+\end{tabular}
+\end{center}
+\begin{example}\label{ex:c3-h2-1f}
+\textnormal{(选自教材习题3.2第1题(23))} 求 $\displaystyle\int\frac{\sqrt{x^2-a^2}}x\,\dd x$ ($a>0$).
+\end{example}
+\begin{cnsolution}
+设 $x>a$. 令 $x=a\sec t$, $\displaystyle0<t<\frac\pi2$, 则 $\sqrt{x^2-a^2}=a\tan t$, $\dd x=a\sec t\tan t\,\dd t$. 于是
+\[
+\int\frac{\sqrt{x^2-a^2}}x\,\dd x=\int\frac{a\tan t}{a\sec t}\cdot a\sec t\tan t\,\dd t=a\int\tan^2t\,\dd t=a(\tan t-t)+C.
+\]
+由 $\displaystyle\sec t=\frac xa$ 得 $\displaystyle\cos t=\frac ax$, 所以 $\displaystyle t=\arccos\frac ax$. 又 $a\tan t=\sqrt{x^2-a^2}$, 因此
+\[
+\int\frac{\sqrt{x^2-a^2}}x\,\dd x=\sqrt{x^2-a^2}-a\arccos\frac ax+C.
+\]
+
+$x<-a$ 时令 $u=-x$, 被积表达式成为
+\[
+\frac{\sqrt{u^2-a^2}}{-u}\cdot(-\dd u)=\frac{\sqrt{u^2-a^2}}u\,\dd u,
+\]
+由刚才的结果得 $\displaystyle\sqrt{u^2-a^2}-a\arccos\frac au+C$, 其中 $u=-x=|x|$. 两种情形可以合写成
+\[
+\int\frac{\sqrt{x^2-a^2}}x\,\dd x=\sqrt{x^2-a^2}-a\arccos\frac a{|x|}+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h2-3b}
+\textnormal{(选自教材习题3.2第3题(2))} 求 $\displaystyle\int\frac{\dd x}{\sqrt{1+e^{2x}}}$.
+\end{example}
+\begin{cnsolution}
+根号里不是二次式, 像例\ref{ex:c3-2-9} 那样把整个根式设为新变量. 令 $t=\sqrt{1+e^{2x}}$, 则 $t>1$, $e^{2x}=t^2-1$. 两边取对数, 得
+\[
+x=\frac12\ln(t^2-1),\qquad\dd x=\frac t{t^2-1}\,\dd t.
+\]
+于是
+\[
+\int\frac{\dd x}{\sqrt{1+e^{2x}}}=\int\frac1t\cdot\frac t{t^2-1}\,\dd t=\int\frac{\dd t}{t^2-1}=\frac12\ln\frac{t-1}{t+1}+C.
+\]
+最后一步由 $\displaystyle\frac1{t^2-1}=\frac12\left(\frac1{t-1}-\frac1{t+1}\right)$ 得到. 分子、分母同乘 $t-1$, 得
+\[
+\frac{t-1}{t+1}=\frac{(t-1)^2}{t^2-1}=\frac{(t-1)^2}{e^{2x}},
+\]
+所以 $\displaystyle\frac12\ln\frac{t-1}{t+1}=\ln(t-1)-x$, 从而
+\[
+\int\frac{\dd x}{\sqrt{1+e^{2x}}}=\ln\bigl(\sqrt{1+e^{2x}}-1\bigr)-x+C.
+\]
+\end{cnsolution}
+\par\indent\textbf{方法小结:} 第二换元积分法主要用来去根号. 根号里是一次式, 或者像 $1+e^{2x}$ 那样容易解出 $x$ 时, 令整个根式为 $t$. 根号里是 $a^2-x^2$, $x^2+a^2$, $x^2-a^2$ 时, 用三角代换. 换元时 $\dd x$ 也要换, 并写明 $t$ 的范围, 用来去掉开方后的绝对值. 能凑微分的, 先用凑微分法. 例如 $\displaystyle\int x\sqrt{x^2+1}\,\dd x$ 用凑微分法一步就能求出 (例\ref{ex:c3-h2-1b}(8)), 不必作三角代换.
+\subsection{分部积分法}
+前面的方法求不出 $\displaystyle\int xe^x\,\dd x$. 被积函数是两个函数的乘积, 来看乘积的求导法则. 对 $xe^x$ 求导, 得
+\[
+(xe^x)'=e^x+xe^x.
+\]
+右边出现了 $xe^x$. 移项, 得 $xe^x=(xe^x)'-e^x$. 两边积分,
+\[
+\int xe^x\,\dd x=xe^x-\int e^x\,\dd x=xe^x-e^x+C.
+\]
+这里用乘积的求导法则, 把不会求的 $\displaystyle\int xe^x\,\dd x$ 换成了会求的 $\displaystyle\int e^x\,\dd x$. 对一般的两个函数也可以这样做.
+\begin{theorem}[分部积分法]\label{thm:c3-2-parts}
+设 $u(x),v(x)$ 在区间 $I$ 上的导数连续. 则
+\[
+\int u(x)v'(x)\,\dd x=u(x)v(x)-\int v(x)u'(x)\,\dd x,
+\]
+即
+\[
+\int u\,\dd v=uv-\int v\,\dd u.
+\]
+\end{theorem}
+\begin{cnproof}
+由乘积的求导法则, $(uv)'=u'v+uv'$, 所以 $uv'=(uv)'-vu'$. $uv'$ 与 $vu'$ 都连续, 都有原函数. 两边积分, 得
+\[
+\int uv'\,\dd x=\int(uv)'\,\dd x-\int vu'\,\dd x=uv-\int vu'\,\dd x.
+\]
+右边第一项本来还有任意常数, 已经合并到后面的不定积分中. 又 $v'\,\dd x=\dd v$, $u'\,\dd x=\dd u$, 就得到第二个式子.
+\end{cnproof}
+这两个式子称为\textbf{分部积分公式}. 用公式时, 要把被积函数分成 $u$ 与 $v'$ 两部分, 先由 $v'$ 求出 $v$. 公式把左边的积分换成右边的 $\displaystyle\int v\,\dd u$, 所以选 $u$ 和 $v'$ 时, 要使 $\displaystyle\int v\,\dd u$ 比原来的积分容易求.
+
+以 $\displaystyle\int x\sin x\,\dd x$ 为例. 如果取 $u=\sin x$, $v'=x$, 则 $\displaystyle v=\frac{x^2}2$,
+\[
+\int x\sin x\,\dd x=\frac{x^2}2\sin x-\int\frac{x^2}2\cos x\,\dd x.
+\]
+$x$ 的次数升高了, 右边的积分更难求. 改取 $u=x$, $v'=\sin x$, 则 $v=-\cos x$,
+\[
+\int x\sin x\,\dd x=-x\cos x+\int\cos x\,\dd x=-x\cos x+\sin x+C.
+\]
+$x$ 求导后变成 $1$, 右边的积分就简单了.
+
+一般地, 选求导后会变简单的函数作 $u$. 常见的两类如下, 其中 $P(x)$ 是多项式, $k\ne0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|c|c}
+\hline
+被积函数&取作 $u$ 的因子&理由\\
+\hline
+$P(x)e^{kx}$, $P(x)\sin kx$, $P(x)\cos kx$&$P(x)$&求导后次数降低\\
+\hline
+$P(x)\ln x$, $P(x)\arcsin x$, $P(x)\arctan x$&对数函数、反三角函数&求导后成为代数式\\
+\hline
+\end{tabular}
+\end{center}
+\begin{example}\label{ex:c3-2-13}
+\textnormal{(教材例2.13)} 求下列不定积分:
+\[
+\begin{aligned}
+&\text{(1)}\ \int x^2e^x\,\dd x; &&\text{(2)}\ \int x\sin^2x\,\dd x; &&\text{(3)}\ \int\frac{\ln x}{x^2}\,\dd x;\\
+&\text{(4)}\ \int\arcsin x\,\dd x; &&\text{(5)}\ \int(1+6x^2)\arctan x\,\dd x.
+\end{aligned}
+\]
+\end{example}
+\begin{cnsolution}
+(1) 取 $u=x^2$, $\dd v=e^x\,\dd x$, 则 $\dd u=2x\,\dd x$, $v=e^x$:
+\[
+\int x^2e^x\,\dd x=x^2e^x-2\int xe^x\,\dd x.
+\]
+$x^2$ 变成了 $x$. 本小节开头已经求出 $\displaystyle\int xe^x\,\dd x=xe^x-e^x+C$, 所以
+\[
+\int x^2e^x\,\dd x=x^2e^x-2(xe^x-e^x)+C=e^x(x^2-2x+2)+C.
+\]
+
+(2) 先用 $\displaystyle\sin^2x=\frac{1-\cos2x}2$ 降低次数:
+\[
+\int x\sin^2x\,\dd x=\frac12\int x\,\dd x-\frac12\int x\cos2x\,\dd x=\frac{x^2}4-\frac12\int x\cos2x\,\dd x.
+\]
+对后一个积分取 $u=x$, $\dd v=\cos2x\,\dd x$, 则 $\displaystyle v=\frac12\sin2x$:
+\[
+\int x\cos2x\,\dd x=\frac12x\sin2x-\frac12\int\sin2x\,\dd x=\frac12x\sin2x+\frac14\cos2x+C_1.
+\]
+所以
+\[
+\int x\sin^2x\,\dd x=\frac{x^2}4-\frac x4\sin2x-\frac18\cos2x+C.
+\]
+
+(3) 取 $u=\ln x$, $\displaystyle\dd v=\frac{\dd x}{x^2}$, 则 $\displaystyle\dd u=\frac{\dd x}x$, $\displaystyle v=-\frac1x$:
+\[
+\int\frac{\ln x}{x^2}\,\dd x=-\frac{\ln x}x+\int\frac1x\cdot\frac{\dd x}x=-\frac{\ln x}x+\int\frac{\dd x}{x^2}=-\frac{\ln x}x-\frac1x+C.
+\]
+
+(4) 被积函数只有一个因子. 把它看作 $\arcsin x\cdot1$, 取 $u=\arcsin x$, $\dd v=\dd x$, 则 $\displaystyle\dd u=\frac{\dd x}{\sqrt{1-x^2}}$, $v=x$:
+\[
+\int\arcsin x\,\dd x=x\arcsin x-\int\frac x{\sqrt{1-x^2}}\,\dd x.
+\]
+右边的积分用凑微分法. $\displaystyle x\,\dd x=-\frac12\dd(1-x^2)$, 所以
+\[
+\int\frac x{\sqrt{1-x^2}}\,\dd x=-\frac12\int(1-x^2)^{-\frac12}\,\dd(1-x^2)=-\sqrt{1-x^2}+C_1.
+\]
+于是
+\[
+\int\arcsin x\,\dd x=x\arcsin x+\sqrt{1-x^2}+C.
+\]
+
+(5) 取 $u=\arctan x$, $\dd v=(1+6x^2)\,\dd x$, 则 $\displaystyle\dd u=\frac{\dd x}{1+x^2}$, $v=x+2x^3$:
+\[
+\int(1+6x^2)\arctan x\,\dd x=(x+2x^3)\arctan x-\int\frac{x+2x^3}{1+x^2}\,\dd x.
+\]
+分子 $2x^3+x=2x(x^2+1)-x$, 所以
+\[
+\int\frac{x+2x^3}{1+x^2}\,\dd x=\int\left(2x-\frac x{1+x^2}\right)\dd x=x^2-\frac12\ln(1+x^2)+C_1.
+\]
+于是
+\[
+\int(1+6x^2)\arctan x\,\dd x=(x+2x^3)\arctan x-x^2+\frac12\ln(1+x^2)+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h2-2a}
+\textnormal{(选自教材习题3.2第2题(4)(9)(10)(11))} 求下列不定积分:
+\[
+\text{(4)}\ \int\frac x{\sin^2x}\,\dd x;\quad\text{(9)}\ \int x^2\ln x\,\dd x;\quad\text{(10)}\ \int\ln\bigl(x+\sqrt{1+x^2}\bigr)\dd x;\quad\text{(11)}\ \int\arctan x\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(4) $x$ 求导后变成 $1$, 取 $u=x$, $\dd v=\csc^2x\,\dd x$, 则 $v=-\cot x$. 由例\ref{ex:c3-2-3}(3),
+\[
+\int\frac x{\sin^2x}\,\dd x=-x\cot x+\int\cot x\,\dd x=-x\cot x+\ln|\sin x|+C.
+\]
+
+(9) 取 $u=\ln x$, $\dd v=x^2\,\dd x$, 则 $\displaystyle v=\frac{x^3}3$:
+\[
+\int x^2\ln x\,\dd x=\frac{x^3}3\ln x-\int\frac{x^3}3\cdot\frac1x\,\dd x=\frac{x^3}3\ln x-\frac13\int x^2\,\dd x=\frac{x^3}3\ln x-\frac{x^3}9+C.
+\]
+
+(10) 取 $u=\ln\bigl(x+\sqrt{1+x^2}\bigr)$, $\dd v=\dd x$. 由 2.2 节例\ref{ex:c2-2-13}, $\displaystyle\dd u=\frac{\dd x}{\sqrt{1+x^2}}$, 所以
+\[
+\int\ln\bigl(x+\sqrt{1+x^2}\bigr)\dd x=x\ln\bigl(x+\sqrt{1+x^2}\bigr)-\int\frac x{\sqrt{1+x^2}}\,\dd x.
+\]
+$\displaystyle x\,\dd x=\frac12\dd(1+x^2)$, 右边的积分等于 $\sqrt{1+x^2}+C_1$. 于是
+\[
+\int\ln\bigl(x+\sqrt{1+x^2}\bigr)\dd x=x\ln\bigl(x+\sqrt{1+x^2}\bigr)-\sqrt{1+x^2}+C.
+\]
+
+(11) 取 $u=\arctan x$, $\dd v=\dd x$:
+\[
+\int\arctan x\,\dd x=x\arctan x-\int\frac x{1+x^2}\,\dd x=x\arctan x-\frac12\ln(1+x^2)+C.
+\]
+\end{cnsolution}
+有些积分用分部积分以后, 右边又出现原来的积分. 这时把它当作未知数, 解方程就能求出.
+\begin{example}\label{ex:c3-2-14}
+\textnormal{(教材例2.14)} 求下列不定积分:
+
+(1) $\displaystyle\int\sqrt{x^2+a^2}\,\dd x$ ($a>0$);
+
+(2) $\displaystyle\int e^{\alpha x}\sin\beta x\,\dd x$ 和 $\displaystyle\int e^{\alpha x}\cos\beta x\,\dd x$ ($\alpha\ne0$, $\beta\ne0$).
+\end{example}
+\begin{cnsolution}
+(1) 记 $\displaystyle I=\int\sqrt{x^2+a^2}\,\dd x$. 取 $u=\sqrt{x^2+a^2}$, $\dd v=\dd x$, 则 $\displaystyle\dd u=\frac x{\sqrt{x^2+a^2}}\,\dd x$:
+\[
+I=x\sqrt{x^2+a^2}-\int\frac{x^2}{\sqrt{x^2+a^2}}\,\dd x.
+\]
+右边的分子写成 $x^2=(x^2+a^2)-a^2$, 就出现了 $I$:
+\[
+\int\frac{x^2}{\sqrt{x^2+a^2}}\,\dd x=\int\sqrt{x^2+a^2}\,\dd x-a^2\int\frac{\dd x}{\sqrt{x^2+a^2}}=I-a^2\int\frac{\dd x}{\sqrt{x^2+a^2}}.
+\]
+代入前一个式子, 得
+\[
+I=x\sqrt{x^2+a^2}-I+a^2\int\frac{\dd x}{\sqrt{x^2+a^2}}.
+\]
+把右边的 $I$ 移到左边, 除以 $2$, 再用例\ref{ex:c3-2-12}, 得
+\[
+I=\frac x2\sqrt{x^2+a^2}+\frac{a^2}2\ln\bigl(x+\sqrt{x^2+a^2}\bigr)+C.
+\]
+
+(2) 记 $\displaystyle I=\int e^{\alpha x}\sin\beta x\,\dd x$, $\displaystyle J=\int e^{\alpha x}\cos\beta x\,\dd x$. 对两个积分都取 $\displaystyle v=\frac1\alpha e^{\alpha x}$. 由 $(\sin\beta x)'=\beta\cos\beta x$, 得
+\[
+I=\frac1\alpha e^{\alpha x}\sin\beta x-\frac\beta\alpha\int e^{\alpha x}\cos\beta x\,\dd x=\frac1\alpha e^{\alpha x}\sin\beta x-\frac\beta\alpha J.
+\]
+由 $(\cos\beta x)'=-\beta\sin\beta x$, 得
+\[
+J=\frac1\alpha e^{\alpha x}\cos\beta x+\frac\beta\alpha\int e^{\alpha x}\sin\beta x\,\dd x=\frac1\alpha e^{\alpha x}\cos\beta x+\frac\beta\alpha I.
+\]
+两式都乘以 $\alpha$, 得到关于 $I$, $J$ 的方程组
+\[
+\alpha I+\beta J=e^{\alpha x}\sin\beta x,\qquad\alpha J-\beta I=e^{\alpha x}\cos\beta x.
+\]
+第一式乘以 $\alpha$, 第二式乘以 $\beta$, 相减消去 $J$, 得 $(\alpha^2+\beta^2)I=e^{\alpha x}(\alpha\sin\beta x-\beta\cos\beta x)$. 第一式乘以 $\beta$, 第二式乘以 $\alpha$, 相加消去 $I$, 得 $(\alpha^2+\beta^2)J=e^{\alpha x}(\beta\sin\beta x+\alpha\cos\beta x)$. 加上任意常数, 就是
+\[
+\begin{aligned}
+\int e^{\alpha x}\sin\beta x\,\dd x&=\frac{e^{\alpha x}}{\alpha^2+\beta^2}(\alpha\sin\beta x-\beta\cos\beta x)+C,\\
+\int e^{\alpha x}\cos\beta x\,\dd x&=\frac{e^{\alpha x}}{\alpha^2+\beta^2}(\beta\sin\beta x+\alpha\cos\beta x)+C.
+\end{aligned}
+\]
+\end{cnsolution}
+把例\ref{ex:c3-2-14}(1) 中的 $a^2$ 换成 $-a^2$, 步骤不变, 得到
+\[
+\int\sqrt{x^2-a^2}\,\dd x=\frac x2\sqrt{x^2-a^2}-\frac{a^2}2\ln\left|x+\sqrt{x^2-a^2}\right|+C.
+\]
+\begin{example}\label{ex:c3-h2-2b}
+\textnormal{(选自教材习题3.2第2题(13))} 求 $\displaystyle\int\sin(\ln x)\,\dd x$.
+\end{example}
+\begin{cnsolution}
+记 $\displaystyle I=\int\sin(\ln x)\,\dd x$. 取 $u=\sin(\ln x)$, $\dd v=\dd x$, 则 $\displaystyle\dd u=\cos(\ln x)\cdot\frac{\dd x}x$, 分母的 $x$ 与 $v=x$ 约去:
+\[
+I=x\sin(\ln x)-\int\cos(\ln x)\,\dd x.
+\]
+对右边的积分再这样做一次:
+\[
+\int\cos(\ln x)\,\dd x=x\cos(\ln x)+\int\sin(\ln x)\,\dd x=x\cos(\ln x)+I.
+\]
+代入得 $I=x\sin(\ln x)-x\cos(\ln x)-I$. 解出 $I$, 加上任意常数, 得
+\[
+\int\sin(\ln x)\,\dd x=\frac x2\bigl[\sin(\ln x)-\cos(\ln x)\bigr]+C.
+\]
+\end{cnsolution}
+被积函数含有 $n$ 次幂时, 用一次分部积分可以降低次数. 把降低次数的式子写成公式, 称为\textbf{递推公式}, 反复使用就能求出结果.
+\begin{example}\label{ex:c3-2-15}
+\textnormal{(教材例2.15)} 设 $n$ 是正整数. 求下列不定积分的递推公式:
+\[
+\text{(1)}\ I_n=\int(\ln x)^n\,\dd x;\qquad\text{(2)}\ I_n=\int\frac{\dd x}{(x^2+a^2)^n}\ (a>0).
+\]
+并求 (1) 中的 $I_3$ 和 (2) 中的 $I_2$.
+\end{example}
+\begin{cnsolution}
+(1) 取 $u=(\ln x)^n$, $\dd v=\dd x$, 则 $\displaystyle\dd u=n(\ln x)^{n-1}\cdot\frac{\dd x}x$:
+\[
+I_n=x(\ln x)^n-\int x\cdot n(\ln x)^{n-1}\cdot\frac{\dd x}x=x(\ln x)^n-nI_{n-1},
+\]
+其中 $n=1$ 时 $\displaystyle I_0=\int\dd x=x+C$. 依次用这个公式,
+\[
+\begin{aligned}
+I_1&=x\ln x-x+C,\\
+I_2&=x(\ln x)^2-2I_1=x(\ln x)^2-2x\ln x+2x+C,\\
+I_3&=x(\ln x)^3-3I_2=x(\ln x)^3-3x(\ln x)^2+6x\ln x-6x+C.
+\end{aligned}
+\]
+
+(2) 取 $\displaystyle u=\frac1{(x^2+a^2)^n}$, $\dd v=\dd x$, 则 $\displaystyle\dd u=-\frac{2nx}{(x^2+a^2)^{n+1}}\,\dd x$:
+\[
+I_n=\frac x{(x^2+a^2)^n}+2n\int\frac{x^2}{(x^2+a^2)^{n+1}}\,\dd x.
+\]
+把分子写成 $x^2=(x^2+a^2)-a^2$, 得
+\[
+\int\frac{x^2}{(x^2+a^2)^{n+1}}\,\dd x=\int\frac{\dd x}{(x^2+a^2)^n}-a^2\int\frac{\dd x}{(x^2+a^2)^{n+1}}=I_n-a^2I_{n+1}.
+\]
+代入得 $\displaystyle I_n=\frac x{(x^2+a^2)^n}+2nI_n-2na^2I_{n+1}$. 解出 $I_{n+1}$,
+\[
+I_{n+1}=\frac1{2na^2}\left[\frac x{(x^2+a^2)^n}+(2n-1)I_n\right].
+\]
+由例\ref{ex:c3-2-1}(3), $\displaystyle I_1=\frac1a\arctan\frac xa+C$. 在公式中取 $n=1$, 得
+\[
+I_2=\frac1{2a^2}\left(\frac x{x^2+a^2}+I_1\right)=\frac x{2a^2(x^2+a^2)}+\frac1{2a^3}\arctan\frac xa+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-2-16}
+\textnormal{(教材例2.16)} 求 $\displaystyle\int\frac{\arcsin x}{x^2}\cdot\frac{1+x^2}{\sqrt{1-x^2}}\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} 被积函数里同时有 $\arcsin x$ 和 $\sqrt{1-x^2}$, 令 $x=\sin t$ 可以把两者都去掉. 这样 $\arcsin x=t$, $\sqrt{1-x^2}=\cos t$.
+\begin{cnsolution}
+令 $x=\sin t$, $\displaystyle-\frac\pi2<t<\frac\pi2$, $t\ne0$, 则 $\dd x=\cos t\,\dd t$, 与分母的 $\cos t$ 约去:
+\[
+\int\frac{\arcsin x}{x^2}\cdot\frac{1+x^2}{\sqrt{1-x^2}}\,\dd x=\int\frac t{\sin^2t}\bigl(1+\sin^2t\bigr)\dd t=\int\frac t{\sin^2t}\,\dd t+\int t\,\dd t.
+\]
+第一个积分在例\ref{ex:c3-h2-2a}(4) 中已经求出, 所以上面的结果等于
+\[
+-t\cot t+\ln|\sin t|+\frac{t^2}2+C.
+\]
+换回 $x$. $t=\arcsin x$, $\displaystyle\cot t=\frac{\cos t}{\sin t}=\frac{\sqrt{1-x^2}}x$, 因此
+\[
+\int\frac{\arcsin x}{x^2}\cdot\frac{1+x^2}{\sqrt{1-x^2}}\,\dd x=\frac12(\arcsin x)^2-\frac{\sqrt{1-x^2}}x\arcsin x+\ln|x|+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h2-3c}
+\textnormal{(选自教材习题3.2第3题(12))} 求 $\displaystyle\int e^{-|x|}\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} 去掉绝对值要分 $x\ge0$ 和 $x<0$ 两段, 两段各有一个任意常数. 但原函数在整个 $(-\infty,+\infty)$ 上可导, 因而在 $x=0$ 连续, 所以两个常数不能各取各的.
+\begin{cnsolution}
+$x\ge0$ 时 $e^{-|x|}=e^{-x}$, 原函数是 $-e^{-x}+C_1$. $x<0$ 时 $e^{-|x|}=e^x$, 原函数是 $e^x+C_2$.
+
+原函数在 $x=0$ 连续. 左边的 $e^x+C_2$ 在 $x\to0^-$ 时趋于 $1+C_2$, 右边的 $-e^{-x}+C_1$ 在 $x=0$ 时等于 $-1+C_1$. 两者相等, 所以 $C_1=2+C_2$. 把 $C_2$ 记作 $C$, 得
+\[
+\int e^{-|x|}\,\dd x=
+\begin{cases}
+e^x+C,&x<0,\\
+2-e^{-x}+C,&x\ge0.
+\end{cases}
+\]
+还要检验 $x=0$ 处的导数. 左导数是 $(e^x)'\big|_{x=0}=1$, 右导数是 $(2-e^{-x})'\big|_{x=0}=1$, 都等于 $e^{-|0|}=1$, 所以这个函数在 $x=0$ 处也满足要求.
+\end{cnsolution}
+\par\indent\textbf{方法小结:} 用分部积分法时, 选求导后变简单的函数作 $u$. 多项式乘指数函数或三角函数, 取多项式为 $u$. 含对数函数、反三角函数时, 取对数函数、反三角函数为 $u$, 只有这一个因子时取 $\dd v=\dd x$. 分部积分后又出现原来的积分, 就解方程求出. 含有 $n$ 次幂时, 可以建立递推公式.
+\subsection{补充的积分公式}
+本节求出的一些结果以后经常用到, 可以补充到基本积分表中 ($a>0$):
+\[
+\begin{aligned}
+&\text{(14)}\ \int\tan x\,\dd x=-\ln|\cos x|+C; &&\text{(15)}\ \int\cot x\,\dd x=\ln|\sin x|+C;\\
+&\text{(16)}\ \int\sec x\,\dd x=\ln|\sec x+\tan x|+C; &&\text{(17)}\ \int\csc x\,\dd x=\ln|\csc x-\cot x|+C;\\
+&\text{(18)}\ \int\frac{\dd x}{a^2+x^2}=\frac1a\arctan\frac xa+C; &&\text{(19)}\ \int\frac{\dd x}{a^2-x^2}=\frac1{2a}\ln\left|\frac{a+x}{a-x}\right|+C;\\
+&\text{(20)}\ \int\frac{\dd x}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C; &&\text{(21)}\ \int\frac{\dd x}{\sqrt{x^2\pm a^2}}=\ln\left|x+\sqrt{x^2\pm a^2}\right|+C;
+\end{aligned}
+\]
+\[
+\begin{aligned}
+&\text{(22)}\ \int\sqrt{a^2-x^2}\,\dd x=\frac x2\sqrt{a^2-x^2}+\frac{a^2}2\arcsin\frac xa+C;\\
+&\text{(23)}\ \int\sqrt{x^2\pm a^2}\,\dd x=\frac x2\sqrt{x^2\pm a^2}\pm\frac{a^2}2\ln\left|x+\sqrt{x^2\pm a^2}\right|+C.
+\end{aligned}
+\]
+公式 (21) 和 (23) 中的 $\pm$ 同时取上面的符号, 或同时取下面的符号.
+
+连续函数都有原函数, 但原函数不一定是初等函数. 例如
+\[
+\int e^{-x^2}\,\dd x,\qquad\int\frac{\sin x}x\,\dd x,\qquad\int\frac{\dd x}{\ln x},\qquad\int\sin(x^2)\,\dd x
+\]
+中的被积函数都很简单, 原函数却都不是初等函数. 这个结论的证明超出本书的范围. 以后, 原函数是初等函数时, 就说这个不定积分\textbf{积得出}; 否则说它\textbf{积不出}. 遇到积不出的积分, 用再多的换元和分部也求不出初等函数的结果.

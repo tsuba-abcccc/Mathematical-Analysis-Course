@@ -1,0 +1,376 @@
+\chapter{一元函数积分学}
+第二章解决的问题是已知一个函数, 求它的导数. 实际问题中常常要反过来. 例如已知物体每一时刻的速度, 要求它走过的路程. 速度是路程的导数, 所以这个问题就是已知导数, 求原来的函数. 本章先学习怎样由导数求出原来的函数.
+\section{原函数与不定积分}
+\subsection{原函数}
+先看一个已知速度求路程的例子.
+\begin{example}\label{ex:c3-1-1}
+\textnormal{(教材例1.1)} 火车快要进站时, 司机使它逐渐减速, 到站时恰好停下. 设从开始减速起经过 $t$ min 时, 火车的速度是
+\[
+v(t)=1-\frac t3
+\]
+(单位: km/min). 火车应当在离站台多远的地方开始减速?
+\end{example}
+\par\indent\textbf{分析:} 火车从开始减速到停下所走的路程, 就是所求的距离. 设减速后 $t$ min 内走过的路程为 $s(t)$ km. 速度是路程的导数, 所以
+\[
+s'(t)=1-\frac t3.
+\]
+现在知道 $s'(t)$, 要求 $s(t)$, 只要把求导公式反过来用. 等号右边有两项, 分别来看. 因为 $(t)'=1$, 所以第一项 $1$ 是 $t$ 的导数. 因为 $(t^2)'=2t$, 所以
+\[
+\left(\frac{t^2}6\right)'=\frac{2t}6=\frac t3,
+\]
+第二项中的 $\displaystyle\frac t3$ 是 $\displaystyle\frac{t^2}6$ 的导数. 两式相减, 就得到一个导数是 $\displaystyle1-\frac t3$ 的函数 $\displaystyle t-\frac{t^2}6$.
+\begin{cnsolution}
+火车停下时速度为 $0$. 由 $\displaystyle1-\frac t3=0$ 得 $t=3$, 所以减速用了 $3$ min.
+
+因为
+\[
+\left(t-\frac{t^2}6\right)'=1-\frac t3=s'(t),
+\]
+$s(t)$ 与 $\displaystyle t-\frac{t^2}6$ 的导数相等, 由 2.6 节拉格朗日中值定理的推论, 它们只相差一个常数. 设
+\[
+s(t)=t-\frac{t^2}6+C.
+\]
+刚开始减速时走过的路程是 $0$, 即 $s(0)=0$, 代入得 $C=0$. 于是
+\[
+s(3)=3-\frac{3^2}6=1.5.
+\]
+所以火车应当在离站台 $1.5$ km 的地方开始减速.
+\end{cnsolution}
+在例\ref{ex:c3-1-1} 中, 已知 $\displaystyle1-\frac t3$, 找到了一个以它为导数的函数. 这样的函数称为原函数.
+\begin{definition}
+设函数 $f$ 在区间 $I$ 上有定义. 如果函数 $F$ 在 $I$ 上可导, 并且对 $I$ 中的每一点 $x$ 都有
+\[
+F'(x)=f(x),
+\]
+那么称 $F$ 是 $f$ 在区间 $I$ 上的一个\textbf{原函数}.
+\end{definition}
+判断 $F$ 是不是 $f$ 的原函数, 只要对 $F$ 求导, 看结果是不是 $f$. 例如:
+
+(1) 因为 $(x^2)'=2x$, 所以 $x^2$ 是 $2x$ 的一个原函数;
+
+(2) 因为 $(\sin x)'=\cos x$, 所以 $\sin x$ 是 $\cos x$ 的一个原函数;
+
+(3) 因为 $(e^x)'=e^x$, 所以 $e^x$ 的一个原函数就是它自己.
+
+一个函数的原函数不止一个. 例如 $x^2+1$ 和 $x^2-5$ 的导数也都是 $2x$, 它们也是 $2x$ 的原函数. 一般地, 如果 $F'(x)=f(x)$, 那么对任意常数 $C$ 都有
+\[
+\bigl[F(x)+C\bigr]'=F'(x)+0=f(x),
+\]
+所以 $F(x)+C$ 也是 $f$ 的原函数. 下面的定理说明, 除了这种形式以外, 没有别的原函数.
+\begin{theoremsingle}[原函数的一般形式]
+设 $F$ 是 $f$ 在区间 $I$ 上的一个原函数. 则 $f$ 在 $I$ 上的每一个原函数都可以写成 $F(x)+C$, 其中 $C$ 是常数.
+\end{theoremsingle}
+\begin{cnproof}
+设 $G$ 是 $f$ 在 $I$ 上的任意一个原函数. 则在 $I$ 上
+\[
+G'(x)=f(x)=F'(x).
+\]
+$G$ 与 $F$ 的导数相等, 由 2.6 节拉格朗日中值定理的推论, 存在常数 $C$, 使 $G(x)=F(x)+C$.
+\end{cnproof}
+所以求一个函数的全部原函数, 只要先找到其中一个, 再加上任意常数 $C$. 例如 $x^2$ 是 $2x$ 的一个原函数, 那么 $2x$ 的全部原函数就是 $x^2+C$.
+
+还要知道哪些函数有原函数. 本章后面将证明, 如果 $f$ 在区间 $I$ 上连续, 那么 $f$ 在 $I$ 上一定有原函数. 初等函数在有定义的区间上都连续 (1.8 节), 所以在这样的区间上都有原函数.
+\subsection{不定积分}
+由前面的定理, $f$ 的全部原函数可以用一个式子 $F(x)+C$ 表示. 给它一个名称和记号.
+\begin{definition}
+设 $f$ 在区间 $I$ 上有原函数. $f$ 在 $I$ 上的全部原函数称为 $f$ 在 $I$ 上的\textbf{不定积分}, 记作
+\[
+\int f(x)\,\dd x.
+\]
+如果 $F$ 是 $f$ 的一个原函数, 那么
+\[
+\int f(x)\,\dd x=F(x)+C,
+\]
+其中 $C$ 是任意常数. 记号 $\displaystyle\int$ 称为\textbf{积分号}, $f(x)$ 称为\textbf{被积函数}, $f(x)\,\dd x$ 称为\textbf{被积表达式}, $x$ 称为\textbf{积分变量}, $C$ 称为\textbf{积分常数}.
+\end{definition}
+\begin{example}\label{ex:c3-1-2}
+\textnormal{(教材例1.2)} 求下列不定积分: (1) $\displaystyle\int\left(1-\frac t3\right)\dd t$; (2) $\displaystyle\int\cos x\,\dd x$; (3) $\displaystyle\int e^x\,\dd x$.
+\end{example}
+\begin{cnsolution}
+(1) 例\ref{ex:c3-1-1} 中已经找到一个原函数 $\displaystyle t-\frac{t^2}6$, 所以
+\[
+\int\left(1-\frac t3\right)\dd t=t-\frac{t^2}6+C.
+\]
+
+(2) $(\sin x)'=\cos x$, 所以 $\displaystyle\int\cos x\,\dd x=\sin x+C$.
+
+(3) $(e^x)'=e^x$, 所以 $\displaystyle\int e^x\,\dd x=e^x+C$.
+\end{cnsolution}
+写不定积分时不能漏掉 $C$. 不定积分表示全部原函数, 少写了 $C$, 就只剩下其中的一个.
+
+被积表达式中的 $\dd x$ 指明把哪个字母看作变量. 例如
+\[
+\int2xt\,\dd x=x^2t+C,\qquad\int2xt\,\dd t=xt^2+C.
+\]
+前一个式子把 $t$ 看作常数, 后一个式子把 $x$ 看作常数.
+
+不定积分可以用图像表示. 下图画的是 $f(x)=x$ 的情形. $x$ 的全部原函数是 $\displaystyle\frac{x^2}2+C$, 图中依次取 $C=-1,0,1,2$, 得到四条曲线. 其中一条上下平移, 就得到另外三条. 在横坐标相同的点处, 这些曲线的切线斜率都等于 $f(x)$, 所以这些切线互相平行. 图中画出了 $x=1$ 处的四条切线, 斜率都是 $1$.
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.75cm,font=\small]
+\draw[->] (-2.4,0)--(2.8,0) node[right] {$x$};
+\draw[->] (0,-1.5)--(0,4.6) node[above] {$y$};
+\foreach \c in {-1,0,1,2}{
+\draw[thick,domain=-2.1:2.1,samples=60] plot (\x,{\x*\x/2+\c});
+\draw (0.4,{0.4-0.5+\c})--(1.6,{1.6-0.5+\c});
+\fill (1,{0.5+\c}) circle (1.3pt);
+}
+\draw[dashed] (1,-1.2)--(1,3.4);
+\node[below right] at (1,0) {$1$};
+\node[below left] at (0,0) {$O$};
+\node[right] at (2.1,4.2) {$C=2$};
+\node[right] at (2.1,3.2) {$C=1$};
+\node[right] at (2.1,2.2) {$C=0$};
+\node[right] at (2.1,1.2) {$C=-1$};
+\end{tikzpicture}
+\end{center}
+
+$f$ 的每一个原函数的图像称为 $f$ 的一条\textbf{积分曲线}, 全部积分曲线称为 $f$ 的\textbf{积分曲线族}. 如果知道积分曲线经过的一个点, 就能定出常数 $C$.
+\begin{example}\label{ex:c3-h1-1}
+\textnormal{(选自教材习题3.1第1题)} 一条曲线经过点 $A(1,0)$, 并且在每一点 $P(x,y)$ 处的切线斜率是 $2x-2$. 求这条曲线的方程.
+\end{example}
+\begin{cnsolution}
+设曲线的方程为 $y=f(x)$. 切线斜率等于导数, 所以 $f'(x)=2x-2$, $f(x)$ 是 $2x-2$ 的一个原函数. 因为 $(x^2-2x)'=2x-2$, 所以
+\[
+y=x^2-2x+C.
+\]
+曲线经过 $A(1,0)$, 把 $x=1$, $y=0$ 代入, 得 $0=1-2+C$, 所以 $C=1$. 曲线的方程为 $y=x^2-2x+1$.
+\end{cnsolution}
+\begin{example}\label{ex:c3-h1-2}
+\textnormal{(选自教材习题3.1第2题)} 曲线 $y=f(x)$ 在点 $P(x,y)$ 处的切线斜率与 $x^3$ 成正比, 并且曲线经过点 $A(1,6)$ 和 $B(2,-9)$. 求这条曲线的方程.
+\end{example}
+\begin{cnsolution}
+设比例系数为 $k$, 则 $f'(x)=kx^3$. 因为 $(x^4)'=4x^3$, 所以 $\displaystyle\left(\frac k4x^4\right)'=kx^3$, 于是
+\[
+y=\frac k4x^4+C.
+\]
+有 $k$ 与 $C$ 两个未知数, 用两个点来确定. 把 $A(1,6)$ 和 $B(2,-9)$ 代入, 得
+\[
+\frac k4+C=6,\qquad4k+C=-9.
+\]
+后一式减去前一式, 得 $\displaystyle\frac{15}4k=-15$, 所以 $k=-4$, 再由前一式得 $C=7$. 曲线的方程为 $y=-x^4+7$.
+\end{cnsolution}
+\subsection{不定积分的性质}
+求不定积分的运算称为\textbf{积分运算}. 它与求导是相反的运算, 就像减法与加法相反一样.
+\begin{proposition}\label{prop:c3-1-inv}
+设 $f$ 在区间 $I$ 上有原函数, $F$ 在 $I$ 上可导. 则
+\[
+\text{(1)}\ \left(\int f(x)\,\dd x\right)'=f(x);\qquad\text{(2)}\ \int F'(x)\,\dd x=F(x)+C.
+\]
+\end{proposition}
+\begin{cnproof}
+(1) 设 $G$ 是 $f$ 的一个原函数, 则 $\displaystyle\int f(x)\,\dd x=G(x)+C$. 求导得 $\bigl[G(x)+C\bigr]'=G'(x)=f(x)$.
+
+(2) $F$ 的导数是 $F'$, 所以 $F$ 是 $F'$ 的一个原函数. 由不定积分的定义, $\displaystyle\int F'(x)\,\dd x=F(x)+C$.
+\end{cnproof}
+(1) 是先积分再求导, 结果就是原来的函数. (2) 是先求导再积分, 结果比原来的函数多一个任意常数. 由 $\dd F(x)=F'(x)\,\dd x$, 命题\ref{prop:c3-1-inv} 也可以用微分写成
+\[
+\dd\left(\int f(x)\,\dd x\right)=f(x)\,\dd x,\qquad\int\dd F(x)=F(x)+C.
+\]
+
+求导时, 和可以逐项求导, 常数因子可以提出来. 积分也有同样的性质.
+\begin{proposition}\label{prop:c3-1-linear}
+设 $f,g$ 在区间 $I$ 上有原函数, 常数 $k,l$ 不全为零. 则
+\[
+\int\bigl[kf(x)+lg(x)\bigr]\dd x=k\int f(x)\,\dd x+l\int g(x)\,\dd x.
+\]
+\end{proposition}
+\begin{cnproof}
+设 $F,G$ 分别是 $f,g$ 的一个原函数. 由求导法则,
+\[
+\bigl[kF(x)+lG(x)\bigr]'=kF'(x)+lG'(x)=kf(x)+lg(x),
+\]
+所以左边等于 $kF(x)+lG(x)+C$. 再看右边. $f$ 的不定积分是 $F(x)+C_1$, $g$ 的不定积分是 $G(x)+C_2$, 所以右边等于
+\[
+k\bigl[F(x)+C_1\bigr]+l\bigl[G(x)+C_2\bigr]=kF(x)+lG(x)+(kC_1+lC_2).
+\]
+$k,l$ 不全为零, $C_1,C_2$ 可以取任意值, 所以 $kC_1+lC_2$ 也可以取任意值, 把它记作 $C$, 就与左边相同.
+\end{cnproof}
+从证明可以看出, 几个不定积分相加时, 各自的任意常数可以合并, 最后只写一个 $C$. 这个性质称为不定积分的\textbf{线性性质}. 取 $l=0$, 就得到 $k\ne0$ 时
+\[
+\int kf(x)\,\dd x=k\int f(x)\,\dd x,
+\]
+即不为零的常数因子可以提到积分号前面.
+\subsection{基本积分表}
+把 2.2 节的求导公式反过来写, 就得到下面的\textbf{基本积分表}. 例如由 $(\tan x)'=\sec^2x$, 就有 $\displaystyle\int\sec^2x\,\dd x=\tan x+C$.
+\[
+\begin{aligned}
+&\text{(1)}\ \int0\,\dd x=C; &&\text{(2)}\ \int\frac{\dd x}x=\ln|x|+C;\\
+&\text{(3)}\ \int x^\mu\,\dd x=\frac{x^{\mu+1}}{\mu+1}+C\ (\mu\ne-1); &&\text{(4)}\ \int a^x\,\dd x=\frac{a^x}{\ln a}+C\ (a>0,\ a\ne1);\\
+&\text{(5)}\ \int e^x\,\dd x=e^x+C. &&
+\end{aligned}
+\]
+含三角函数的有
+\[
+\begin{aligned}
+&\text{(6)}\ \int\sin x\,\dd x=-\cos x+C; &&\text{(7)}\ \int\cos x\,\dd x=\sin x+C;\\
+&\text{(8)}\ \int\sec^2x\,\dd x=\tan x+C; &&\text{(9)}\ \int\csc^2x\,\dd x=-\cot x+C;\\
+&\text{(10)}\ \int\sec x\tan x\,\dd x=\sec x+C; &&\text{(11)}\ \int\csc x\cot x\,\dd x=-\csc x+C.
+\end{aligned}
+\]
+结果是反三角函数的有
+\[
+\text{(12)}\ \int\frac{\dd x}{\sqrt{1-x^2}}=\arcsin x+C;\qquad\text{(13)}\ \int\frac{\dd x}{1+x^2}=\arctan x+C.
+\]
+表中的 $\displaystyle\int\frac{\dd x}x$ 就是 $\displaystyle\int\frac1x\,\dd x$. 以后分子是 $1$ 时, 常把 $\dd x$ 写在分子上.
+
+公式 (2) 中要写绝对值. $x>0$ 时, $\displaystyle(\ln x)'=\frac1x$. $x<0$ 时 $\ln x$ 没有意义, 但 $\ln(-x)$ 有意义, 并且
+\[
+\bigl[\ln(-x)\bigr]'=\frac1{-x}\cdot(-1)=\frac1x.
+\]
+所以在 $(0,+\infty)$ 上和在 $(-\infty,0)$ 上, $\ln|x|$ 都是 $\displaystyle\frac1x$ 的原函数. 以后求不定积分, 没有指明区间时, 都是指在被积函数连续的每一个区间上求.
+
+公式 (3) 最常用. 求幂函数的积分, 把指数加 $1$, 再除以新的指数. 根式和分母中的幂要先写成 $x^\mu$ 的形式. 例如
+\[
+\int\sqrt x\,\dd x=\int x^{\frac12}\,\dd x=\frac23x^{\frac32}+C,\qquad\int\frac{\dd x}{x^2}=\int x^{-2}\,\dd x=-x^{-1}+C=-\frac1x+C.
+\]
+
+求出不定积分以后, 可以用求导来检验. 例如对 $\displaystyle\frac23x^{\frac32}+C$ 求导, 得 $\displaystyle\frac23\cdot\frac32x^{\frac12}=\sqrt x$, 等于被积函数, 所以结果正确.
+
+同一个不定积分可能写成不同的样子. 例如由 $\displaystyle(\arccos x)'=-\frac1{\sqrt{1-x^2}}$ 又得
+\[
+\int\frac{\dd x}{\sqrt{1-x^2}}=-\arccos x+C.
+\]
+它与公式 (12) 并不矛盾. 因为 $\displaystyle\arcsin x+\arccos x=\frac\pi2$, 所以 $\arcsin x$ 与 $-\arccos x$ 只相差常数 $\displaystyle\frac\pi2$. 因此做出的答案与书上的形式不同时, 先求导检验, 不要急于认为自己错了.
+\begin{example}\label{ex:c3-1-3}
+\textnormal{(教材例1.3)} 求 $\displaystyle\int(e^x+2\cos x)\,\dd x$.
+\end{example}
+\begin{cnsolution}
+两项都在基本积分表中, 逐项积分:
+\[
+\int(e^x+2\cos x)\,\dd x=\int e^x\,\dd x+2\int\cos x\,\dd x=e^x+2\sin x+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-1-4}
+\textnormal{(教材例1.4)} 求 $\displaystyle\int\frac{\bigl(x-x^{\frac12}\bigr)\bigl(1+x^{\frac12}\bigr)}{x^{\frac13}}\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} 不定积分没有乘法和除法的公式. 被积函数是幂函数的积与商, 可以先乘开, 再逐项除以 $x^{\frac13}$, 化成幂函数的和.
+\begin{cnsolution}
+先把分子乘开:
+\[
+\bigl(x-x^{\frac12}\bigr)\bigl(1+x^{\frac12}\bigr)=x+x^{\frac32}-x^{\frac12}-x=x^{\frac32}-x^{\frac12}.
+\]
+除以 $x^{\frac13}$, 指数分别减去 $\displaystyle\frac13$, 得 $x^{\frac76}-x^{\frac16}$. 所以
+\[
+\int\frac{\bigl(x-x^{\frac12}\bigr)\bigl(1+x^{\frac12}\bigr)}{x^{\frac13}}\,\dd x=\int\bigl(x^{\frac76}-x^{\frac16}\bigr)\dd x=\frac6{13}x^{\frac{13}6}-\frac67x^{\frac76}+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h1-3a}
+\textnormal{(选自教材习题3.1第3题(1)(5)(15))} 求下列不定积分:
+\[
+\text{(1)}\ \int\bigl(\sqrt x+1\bigr)^2\,\dd x;\qquad\text{(5)}\ \int\bigl(2^x+3^x\bigr)^2\,\dd x;\qquad\text{(15)}\ \int\sqrt{x\sqrt{x\sqrt x}}\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 把平方展开, 化成幂函数的和:
+\[
+\int\bigl(\sqrt x+1\bigr)^2\,\dd x=\int\bigl(x+2x^{\frac12}+1\bigr)\dd x=\frac{x^2}2+\frac43x^{\frac32}+x+C.
+\]
+
+(5) 把平方展开. 因为 $(2^x)^2=4^x$, $2^x\cdot3^x=6^x$, $(3^x)^2=9^x$, 所以
+\[
+\int\bigl(2^x+3^x\bigr)^2\,\dd x=\int\bigl(4^x+2\cdot6^x+9^x\bigr)\dd x=\frac{4^x}{\ln4}+\frac{2\cdot6^x}{\ln6}+\frac{9^x}{\ln9}+C.
+\]
+
+(15) 从里到外把根式写成幂. $\sqrt x=x^{\frac12}$, 所以
+\[
+x\sqrt x=x^{\frac32},\qquad\sqrt{x\sqrt x}=x^{\frac34},\qquad x\sqrt{x\sqrt x}=x^{\frac74},\qquad\sqrt{x\sqrt{x\sqrt x}}=x^{\frac78}.
+\]
+于是
+\[
+\int\sqrt{x\sqrt{x\sqrt x}}\,\dd x=\int x^{\frac78}\,\dd x=\frac8{15}x^{\frac{15}8}+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-1-5}
+\textnormal{(教材例1.5)} 求 $\displaystyle\int\frac{\dd x}{x^2(x^2+1)}$.
+\end{example}
+\par\indent\textbf{分析:} 基本积分表中有 $\displaystyle\frac1{x^2}$ 和 $\displaystyle\frac1{1+x^2}$ 的积分. 分母恰好是 $x^2$ 与 $1+x^2$ 的积, 所以想把被积函数拆成这两个分式. 这两个因式的差是 $1$, 即 $1=(1+x^2)-x^2$, 把分子的 $1$ 换成这个差就能拆开.
+\begin{cnsolution}
+\[
+\begin{aligned}
+\int\frac{\dd x}{x^2(x^2+1)}&=\int\frac{(1+x^2)-x^2}{x^2(1+x^2)}\,\dd x\\
+&=\int\left(\frac1{x^2}-\frac1{1+x^2}\right)\dd x\\
+&=-\frac1x-\arctan x+C.
+\end{aligned}
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h1-3b}
+\textnormal{(选自教材习题3.1第3题(8)(9))} 求下列不定积分:
+\[
+\text{(8)}\ \int\frac{x^4}{1+x^2}\,\dd x;\qquad\text{(9)}\ \int\frac{1+x+x^2}{x(1+x^2)}\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(8) 分子的次数比分母高. 在分子中减 $1$ 再加 $1$, 就能与分母约分:
+\[
+\frac{x^4}{1+x^2}=\frac{(x^4-1)+1}{1+x^2}=\frac{(x^2+1)(x^2-1)+1}{1+x^2}=x^2-1+\frac1{1+x^2}.
+\]
+所以
+\[
+\int\frac{x^4}{1+x^2}\,\dd x=\int\left(x^2-1+\frac1{1+x^2}\right)\dd x=\frac{x^3}3-x+\arctan x+C.
+\]
+
+(9) 分母是 $x$ 与 $1+x^2$ 的积, 分子恰好等于 $x+(1+x^2)$, 所以
+\[
+\int\frac{1+x+x^2}{x(1+x^2)}\,\dd x=\int\frac{x+(1+x^2)}{x(1+x^2)}\,\dd x=\int\left(\frac1{1+x^2}+\frac1x\right)\dd x=\arctan x+\ln|x|+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-1-6}
+\textnormal{(教材例1.6)} 求 $\displaystyle\int\frac{\dd x}{\sin^2x\cos^2x}$.
+\end{example}
+\par\indent\textbf{分析:} 与例\ref{ex:c3-1-5} 一样, 想把分式拆开. 分母的两个因式 $\sin^2x$ 与 $\cos^2x$ 之和是 $1$, 所以把分子的 $1$ 换成 $\sin^2x+\cos^2x$.
+\begin{cnsolution}
+\[
+\begin{aligned}
+\int\frac{\dd x}{\sin^2x\cos^2x}&=\int\frac{\sin^2x+\cos^2x}{\sin^2x\cos^2x}\,\dd x\\
+&=\int\left(\frac1{\cos^2x}+\frac1{\sin^2x}\right)\dd x\\
+&=\int\sec^2x\,\dd x+\int\csc^2x\,\dd x\\
+&=\tan x-\cot x+C.
+\end{aligned}
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-1-7}
+\textnormal{(教材例1.7)} 求 $\displaystyle\int\bigl(10^x+\cot^2x\bigr)\dd x$.
+\end{example}
+\begin{cnsolution}
+基本积分表中没有 $\cot^2x$, 但有 $\csc^2x$. 两者的关系是 $\cot^2x=\csc^2x-1$, 因为
+\[
+\cot^2x=\frac{\cos^2x}{\sin^2x}=\frac{1-\sin^2x}{\sin^2x}=\csc^2x-1.
+\]
+所以
+\[
+\int\bigl(10^x+\cot^2x\bigr)\dd x=\int10^x\,\dd x+\int\csc^2x\,\dd x-\int\dd x=\frac{10^x}{\ln10}-\cot x-x+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h1-3c}
+\textnormal{(选自教材习题3.1第3题(10)(11)(18)(19), 教材 (18) 的分子误印为 $\cos^2x$, (19) 的分母误印为 $1+\cos^2x$)} 求下列不定积分:
+\[
+\text{(10)}\ \int\frac{\cos2x}{\sin^2x}\,\dd x;\quad\text{(11)}\ \int\tan^2x\,\dd x;\quad\text{(18)}\ \int\frac{\cos2x}{\cos x+\sin x}\,\dd x;\quad\text{(19)}\ \int\frac{1+\cos^2x}{1+\cos2x}\,\dd x.
+\]
+\end{example}
+\par\indent\textbf{分析:} 基本积分表中的三角函数都是 $x$ 的三角函数, 没有 $2x$ 的. 所以先用二倍角公式
+\[
+\cos2x=1-2\sin^2x=2\cos^2x-1=\cos^2x-\sin^2x
+\]
+把 $\cos2x$ 换掉. 用其中的哪一个, 看换掉以后能否与分母约分.
+\begin{cnsolution}
+(10) 分母是 $\sin^2x$, 用 $\cos2x=1-2\sin^2x$:
+\[
+\int\frac{\cos2x}{\sin^2x}\,\dd x=\int\frac{1-2\sin^2x}{\sin^2x}\,\dd x=\int\bigl(\csc^2x-2\bigr)\dd x=-\cot x-2x+C.
+\]
+
+(11) 与例\ref{ex:c3-1-7} 中的 $\cot^2x$ 类似, $\tan^2x=\sec^2x-1$, 所以
+\[
+\int\tan^2x\,\dd x=\int\bigl(\sec^2x-1\bigr)\dd x=\tan x-x+C.
+\]
+
+(18) 分母是 $\cos x+\sin x$, 用 $\cos2x=\cos^2x-\sin^2x=(\cos x+\sin x)(\cos x-\sin x)$:
+\[
+\int\frac{\cos2x}{\cos x+\sin x}\,\dd x=\int(\cos x-\sin x)\,\dd x=\sin x+\cos x+C.
+\]
+
+(19) 用 $\cos2x=2\cos^2x-1$, 分母成为 $2\cos^2x$:
+\[
+\int\frac{1+\cos^2x}{1+\cos2x}\,\dd x=\int\frac{1+\cos^2x}{2\cos^2x}\,\dd x=\int\left(\frac12\sec^2x+\frac12\right)\dd x=\frac12\tan x+\frac x2+C.
+\]
+\end{cnsolution}
+\par\indent\textbf{方法小结:} 本节求不定积分的办法, 是先把被积函数化成基本积分表中的函数之和, 再逐项积分. 化的时候常用四种变形. 乘积和平方先展开 (例\ref{ex:c3-1-4}). 根式和分母中的幂写成 $x^\mu$ (例\ref{ex:c3-h1-3a}). 分式拆成几个分式之和 (例\ref{ex:c3-1-5}). 三角函数用 $\sin^2x+\cos^2x=1$ 和二倍角公式变形 (例\ref{ex:c3-1-6}). 做完以后对结果求导, 可以检验对错.

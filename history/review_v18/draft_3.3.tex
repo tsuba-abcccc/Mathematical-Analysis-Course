@@ -1,0 +1,645 @@
+\section{几类积得出的初等函数}
+3.2 节最后说过, 有些初等函数的不定积分积不出. 本节介绍三类一定积得出的函数, 并给出固定的求法. 第一类是两个多项式的商, 后两类都可以通过换元化成第一类.
+\subsection{有理函数的积分}
+两个多项式的商称为\textbf{有理函数}. 先看一个简单的例子, 求
+\[
+\int\frac{x+5}{(x-1)(x+2)}\,\dd x.
+\]
+
+这个分式是由两个简单分式通分得到的. 计算
+\[
+\frac2{x-1}-\frac1{x+2}=\frac{2(x+2)-(x-1)}{(x-1)(x+2)}=\frac{x+5}{(x-1)(x+2)}.
+\]
+左边的两项都会积分, 所以
+\[
+\int\frac{x+5}{(x-1)(x+2)}\,\dd x=\int\left(\frac2{x-1}-\frac1{x+2}\right)\dd x=2\ln|x-1|-\ln|x+2|+C.
+\]
+可见求有理函数的积分, 主要的一步是把通分倒过来做, 将一个复杂的分式拆成几个简单的分式之和.
+
+分子上的 $2$ 和 $-1$ 可以这样求. 先把它们设为未知数 $A$ 与 $B$,
+\[
+\frac{x+5}{(x-1)(x+2)}=\frac A{x-1}+\frac B{x+2}.
+\]
+两边同乘 $(x-1)(x+2)$, 去掉分母, 得
+\[
+x+5=A(x+2)+B(x-1).
+\]
+这是关于 $x$ 的恒等式, $x$ 取什么值都成立. 令 $x=1$, 含 $B$ 的项为零, 得 $6=3A$, 所以 $A=2$. 令 $x=-2$, 含 $A$ 的项为零, 得 $3=-3B$, 所以 $B=-1$. 这种先设出未知系数再求出它们的方法, 称为\textbf{待定系数法}.
+
+拆分以前, 分子的次数要比分母低. 以后把分子次数低于分母次数的有理函数称为\textbf{真分式}, 其余的称为\textbf{假分式}. 假分式先用多项式除法化成多项式与真分式之和, 例如
+\[
+\frac{x^3+1}{x^2+1}=\frac{x(x^2+1)-x+1}{x^2+1}=x-\frac{x-1}{x^2+1}.
+\]
+多项式会积分, 剩下的就是真分式.
+
+真分式能拆成什么样的分式, 由分母的因式分解决定. 多项式可以分解成一次因式与二次因式的乘积, 其中的二次因式 $x^2+px+q$ 满足 $p^2-4q<0$, 不能再分解成实系数的一次因式. 拆分的规则如下表, 表中 $k$ 是正整数, 大写字母是待定的常数.
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{c|c}
+\hline
+分母中的因式&对应的项\\
+\hline
+$x-a$&$\displaystyle\frac A{x-a}$\\
+\hline
+$(x-a)^k$&$\displaystyle\frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\cdots+\frac{A_k}{(x-a)^k}$\\
+\hline
+$x^2+px+q$&$\displaystyle\frac{Mx+N}{x^2+px+q}$\\
+\hline
+$(x^2+px+q)^k$&$\displaystyle\frac{M_1x+N_1}{x^2+px+q}+\frac{M_2x+N_2}{(x^2+px+q)^2}+\cdots+\frac{M_kx+N_k}{(x^2+px+q)^k}$\\
+\hline
+\end{tabular}
+\end{center}
+\begin{theoremsingle}[真分式的分解]
+设 $\displaystyle\frac{P(x)}{Q(x)}$ 是真分式, $Q(x)$ 的最高次项系数为 $1$, 并且已经分解成
+\[
+Q(x)=(x-a_1)^{r_1}\cdots(x-a_s)^{r_s}(x^2+p_1x+q_1)^{t_1}\cdots(x^2+p_lx+q_l)^{t_l},
+\]
+其中 $p_j^2-4q_j<0$ ($j=1,\ldots,l$), 各因式互不相同. 那么 $\displaystyle\frac{P(x)}{Q(x)}$ 可以写成各个因式按上表对应的项之和, 其中的待定常数是唯一确定的实数.
+\end{theoremsingle}
+这个定理属于代数的内容, 这里不证明. 表中的项可以分成四种:
+\[
+\frac A{x-a},\qquad\frac A{(x-a)^k},\qquad\frac{Mx+N}{x^2+px+q},\qquad\frac{Mx+N}{(x^2+px+q)^k}\quad(k\ge2).
+\]
+它们称为\textbf{最简分式}. 只要会求这四种分式的积分, 就会求有理函数的积分.
+
+前两种用凑微分法直接求出:
+\[
+\int\frac A{x-a}\,\dd x=A\ln|x-a|+C,\qquad\int\frac A{(x-a)^k}\,\dd x=-\frac A{k-1}\cdot\frac1{(x-a)^{k-1}}+C\quad(k\ge2).
+\]
+第三种先看一个例子.
+\begin{example}\label{ex:c3-3-s1}
+\textnormal{(补充题型: 分母是不能分解的二次式)} 求 $\displaystyle\int\frac{x+4}{x^2+2x+5}\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} 分母的导数是 $2x+2$. 如果分子是 $2x+2$, 就可以直接得到 $\ln(x^2+2x+5)$. 所以把分子拆成两部分, 一部分是 $2x+2$ 的倍数, 另一部分是常数:
+\[
+x+4=\frac12(2x+2)+3.
+\]
+常数那一部分, 把分母配方成平方和, 就能用 3.2 节的公式 (18).
+\begin{cnsolution}
+\[
+\begin{aligned}
+\int\frac{x+4}{x^2+2x+5}\,\dd x&=\frac12\int\frac{2x+2}{x^2+2x+5}\,\dd x+3\int\frac{\dd x}{x^2+2x+5}\\
+&=\frac12\int\frac{\dd(x^2+2x+5)}{x^2+2x+5}+3\int\frac{\dd(x+1)}{(x+1)^2+2^2}\\
+&=\frac12\ln(x^2+2x+5)+\frac32\arctan\frac{x+1}2+C.
+\end{aligned}
+\]
+分母等于 $(x+1)^2+4>0$, 所以对数中不用写绝对值.
+\end{cnsolution}
+一般的 $\displaystyle\frac{Mx+N}{x^2+px+q}$ 也这样求. 先把分子写成分母的导数 $2x+p$ 的倍数加一个常数:
+\[
+Mx+N=\frac M2(2x+p)+\left(N-\frac{Mp}2\right).
+\]
+再把分母配方. 记 $\displaystyle a=\sqrt{q-\frac{p^2}4}$, 则 $\displaystyle x^2+px+q=\left(x+\frac p2\right)^2+a^2$. 于是
+\[
+\int\frac{Mx+N}{x^2+px+q}\,\dd x=\frac M2\ln(x^2+px+q)+\frac1a\left(N-\frac{Mp}2\right)\arctan\frac{x+\frac p2}a+C.
+\]
+这个公式不必背, 记住“分子凑导数, 分母配方”两步就可以了.
+
+第四种 $\displaystyle\frac{Mx+N}{(x^2+px+q)^k}$ 用同样的两步. 分子中 $2x+p$ 的那一部分, 用幂函数的积分公式. 剩下的常数部分, 配方并令 $\displaystyle u=x+\frac p2$, 就化成 $\displaystyle\int\frac{\dd u}{(u^2+a^2)^k}$, 用 3.2 节例\ref{ex:c3-2-15}(2) 的递推公式求出.
+
+这样四种最简分式都会积分, 所以有理函数都积得出. 求有理函数的积分, 按下面的步骤做:
+
+(1) 如果是假分式, 先化成多项式与真分式之和;
+
+(2) 把真分式的分母分解因式;
+
+(3) 按表写出分解式, 用待定系数法求出各个常数;
+
+(4) 逐项积分.
+\begin{example}\label{ex:c3-h3-1a}
+\textnormal{(选自教材习题3.3第1题(1)(2)(3))} 求下列不定积分:
+\[
+\text{(1)}\ \int\frac{x^3-1}{4x^3-x}\,\dd x;\qquad\text{(2)}\ \int\frac{\dd x}{(x+1)(x+2)(x+3)};\qquad\text{(3)}\ \int\frac{\dd x}{x(x+1)^2}.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 分子与分母的次数相同, 是假分式. 先分出常数 $\displaystyle\frac14$. 因为 $\displaystyle x^3-1=\frac14(4x^3-x)+\frac x4-1$, 所以
+\[
+\frac{x^3-1}{4x^3-x}=\frac14+\frac{\frac x4-1}{x(2x-1)(2x+1)}.
+\]
+后一个是真分式, 分母有三个一次因式. 设
+\[
+\frac{\frac x4-1}{x(2x-1)(2x+1)}=\frac A x+\frac B{2x-1}+\frac D{2x+1}.
+\]
+去分母, 得
+\[
+\frac x4-1=A(2x-1)(2x+1)+Bx(2x+1)+Dx(2x-1).
+\]
+令 $x=0$, 得 $-1=-A$, $A=1$. 令 $\displaystyle x=\frac12$, 得 $\displaystyle-\frac78=B$. 令 $\displaystyle x=-\frac12$, 得 $\displaystyle-\frac98=D$. 于是
+\[
+\int\frac{x^3-1}{4x^3-x}\,\dd x=\int\left(\frac14+\frac1x-\frac78\cdot\frac1{2x-1}-\frac98\cdot\frac1{2x+1}\right)\dd x.
+\]
+用 $\displaystyle\dd x=\frac12\dd(2x\pm1)$ 逐项积分, 得
+\[
+\int\frac{x^3-1}{4x^3-x}\,\dd x=\frac x4+\ln|x|-\frac7{16}\ln|2x-1|-\frac9{16}\ln|2x+1|+C.
+\]
+
+(2) 设
+\[
+\frac1{(x+1)(x+2)(x+3)}=\frac A{x+1}+\frac B{x+2}+\frac D{x+3}.
+\]
+去分母, 得 $1=A(x+2)(x+3)+B(x+1)(x+3)+D(x+1)(x+2)$. 依次令 $x=-1,-2,-3$, 得 $1=2A$, $1=-B$, $1=2D$, 所以 $\displaystyle A=\frac12$, $B=-1$, $\displaystyle D=\frac12$. 于是
+\[
+\int\frac{\dd x}{(x+1)(x+2)(x+3)}=\frac12\ln|x+1|-\ln|x+2|+\frac12\ln|x+3|+C.
+\]
+
+(3) 分母中 $(x+1)^2$ 对应两项. 设
+\[
+\frac1{x(x+1)^2}=\frac A x+\frac B{x+1}+\frac D{(x+1)^2}.
+\]
+去分母, 得 $1=A(x+1)^2+Bx(x+1)+Dx$. 令 $x=0$, 得 $A=1$. 令 $x=-1$, 得 $D=-1$. 没有别的值能使两项同时为零, 就比较 $x^2$ 的系数. 左边是 $0$, 右边是 $A+B$, 所以 $B=-A=-1$. 于是
+\[
+\int\frac{\dd x}{x(x+1)^2}=\int\left[\frac1x-\frac1{x+1}-\frac1{(x+1)^2}\right]\dd x=\ln\left|\frac x{x+1}\right|+\frac1{x+1}+C.
+\]
+\end{cnsolution}
+求待定系数有两种办法. 一种是代入特殊的 $x$, 使某些项为零. 另一种是把右边展开, 比较两边同次项的系数. 一般先代值, 剩下的系数再比较.
+\begin{example}\label{ex:c3-3-1}
+\textnormal{(教材例3.1)} 把函数
+\[
+R(x)=\frac x{(x-1)(x+3)(x^2+2x+2)}
+\]
+分解成最简分式之和, 并求它的不定积分.
+\end{example}
+\begin{cnsolution}
+二次因式 $x^2+2x+2$ 满足 $2^2-4\times2=-4<0$, 不能再分解. 设
+\[
+\frac x{(x-1)(x+3)(x^2+2x+2)}=\frac A{x-1}+\frac B{x+3}+\frac{Dx+E}{x^2+2x+2}.
+\]
+去分母, 得
+\[
+x=A(x+3)(x^2+2x+2)+B(x-1)(x^2+2x+2)+(Dx+E)(x-1)(x+3).
+\]
+令 $x=1$, 得 $1=20A$, $\displaystyle A=\frac1{20}$. 令 $x=-3$, 得 $-3=-20B$, $\displaystyle B=\frac3{20}$. 比较 $x^3$ 的系数, 得 $0=A+B+D$, $\displaystyle D=-\frac15$. 令 $x=0$, 得 $0=6A-2B-3E$, 代入 $A,B$ 得 $E=0$. 所以
+\[
+R(x)=\frac1{20}\cdot\frac1{x-1}+\frac3{20}\cdot\frac1{x+3}-\frac15\cdot\frac x{x^2+2x+2}.
+\]
+前两项直接积分. 第三项的分母的导数是 $2x+2$, 所以把分子写成 $\displaystyle x=\frac12(2x+2)-1$:
+\[
+\int\frac x{x^2+2x+2}\,\dd x=\frac12\int\frac{2x+2}{x^2+2x+2}\,\dd x-\int\frac{\dd(x+1)}{(x+1)^2+1}=\frac12\ln(x^2+2x+2)-\arctan(x+1)+C_1.
+\]
+于是
+\[
+\int R(x)\,\dd x=\frac1{20}\ln|x-1|+\frac3{20}\ln|x+3|-\frac1{10}\ln(x^2+2x+2)+\frac15\arctan(x+1)+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h3-1b}
+\textnormal{(选自教材习题3.3第1题(4))} 求 $\displaystyle\int\frac{3x-7}{x^3+x^2+4x+4}\,\dd x$.
+\end{example}
+\begin{cnsolution}
+分母分组分解, $x^3+x^2+4x+4=x^2(x+1)+4(x+1)=(x+1)(x^2+4)$. 设
+\[
+\frac{3x-7}{(x+1)(x^2+4)}=\frac A{x+1}+\frac{Bx+D}{x^2+4}.
+\]
+去分母, 得 $3x-7=A(x^2+4)+(Bx+D)(x+1)$. 令 $x=-1$, 得 $-10=5A$, $A=-2$. 比较 $x^2$ 的系数, 得 $0=A+B$, $B=2$. 比较常数项, 得 $-7=4A+D$, $D=1$. 于是
+\[
+\begin{aligned}
+\int\frac{3x-7}{x^3+x^2+4x+4}\,\dd x&=-2\int\frac{\dd x}{x+1}+\int\frac{2x}{x^2+4}\,\dd x+\int\frac{\dd x}{x^2+4}\\
+&=-2\ln|x+1|+\ln(x^2+4)+\frac12\arctan\frac x2+C.
+\end{aligned}
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-3-2}
+\textnormal{(教材例3.2)} 求 $\displaystyle\int\frac{2x}{(x+1)(x^2+1)^2}\,\dd x$.
+\end{example}
+\begin{cnsolution}
+分母中 $(x^2+1)^2$ 对应两项. 设
+\[
+\frac{2x}{(x+1)(x^2+1)^2}=\frac A{x+1}+\frac{Bx+D}{x^2+1}+\frac{Ex+G}{(x^2+1)^2}.
+\]
+去分母, 得
+\[
+2x=A(x^2+1)^2+(Bx+D)(x+1)(x^2+1)+(Ex+G)(x+1).
+\]
+令 $x=-1$, 得 $-2=4A$, $\displaystyle A=-\frac12$. 其余的系数用比较系数法. 右边 $x^4$ 的系数是 $A+B$, $x^3$ 的系数是 $B+D$, $x^2$ 的系数是 $2A+B+D+E$, 常数项是 $A+D+G$. 左边的这些系数都是零, 所以依次得到
+\[
+B=-A=\frac12,\qquad D=-B=-\frac12,\qquad E=-2A-B-D=1,\qquad G=-A-D=1.
+\]
+于是
+\[
+\int\frac{2x}{(x+1)(x^2+1)^2}\,\dd x=-\frac12\int\frac{\dd x}{x+1}+\frac12\int\frac{x-1}{x^2+1}\,\dd x+\int\frac{x+1}{(x^2+1)^2}\,\dd x.
+\]
+三个积分分别求出. 第一个是 $\ln|x+1|+C_1$. 第二个把分子拆开:
+\[
+\int\frac{x-1}{x^2+1}\,\dd x=\frac12\int\frac{2x}{x^2+1}\,\dd x-\int\frac{\dd x}{x^2+1}=\frac12\ln(x^2+1)-\arctan x+C_2.
+\]
+第三个也把分子拆开, 其中的常数部分用 3.2 节例\ref{ex:c3-2-15}(2) 的 $I_2$ ($a=1$):
+\[
+\begin{aligned}
+\int\frac{x+1}{(x^2+1)^2}\,\dd x&=\frac12\int\frac{\dd(x^2+1)}{(x^2+1)^2}+\int\frac{\dd x}{(x^2+1)^2}\\
+&=-\frac1{2(x^2+1)}+\frac x{2(x^2+1)}+\frac12\arctan x+C_3.
+\end{aligned}
+\]
+合起来, 两个 $\arctan x$ 的系数是 $\displaystyle-\frac12$ 与 $\displaystyle\frac12$, 恰好抵消, 得
+\[
+\int\frac{2x}{(x+1)(x^2+1)^2}\,\dd x=-\frac12\ln|x+1|+\frac14\ln(x^2+1)+\frac{x-1}{2(x^2+1)}+C.
+\]
+\end{cnsolution}
+分解成最简分式的方法总能求出结果, 但计算往往很长, 有时分母也很难分解. 所以求有理函数的积分时, 先看有没有更简便的办法.
+\begin{example}\label{ex:c3-3-3}
+\textnormal{(教材例3.3)} 求 $\displaystyle\int\frac{\dd x}{x(x^{10}+1)}$.
+\end{example}
+\begin{cnsolution}
+$x^{10}+1$ 很难分解. 像 3.2 节例\ref{ex:c3-h2-1d}(26) 那样, 分子、分母同乘 $x^9$, 凑出 $\dd(x^{10})=10x^9\,\dd x$:
+\[
+\begin{aligned}
+\int\frac{\dd x}{x(x^{10}+1)}&=\int\frac{x^9\,\dd x}{x^{10}(x^{10}+1)}=\frac1{10}\int\frac{\dd(x^{10})}{x^{10}(x^{10}+1)}\\
+&=\frac1{10}\int\left(\frac1{x^{10}}-\frac1{x^{10}+1}\right)\dd(x^{10})=\frac1{10}\ln\frac{x^{10}}{x^{10}+1}+C.
+\end{aligned}
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h3-4a}
+\textnormal{(选自教材习题3.3第4题(5)(6))} 求下列不定积分: (5) $\displaystyle\int\frac{x^2+1}{x^4+1}\,\dd x$; (6) $\displaystyle\int\frac{x^2-1}{x^4+1}\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} 分子、分母同除以 $x^2$, 分母成为 $\displaystyle x^2+\frac1{x^2}$, 分子成为 $\displaystyle1+\frac1{x^2}$ 或 $\displaystyle1-\frac1{x^2}$. 这两个分子正好是 $\displaystyle x-\frac1x$ 与 $\displaystyle x+\frac1x$ 的导数. 分母也可以用它们表示:
+\[
+x^2+\frac1{x^2}=\left(x-\frac1x\right)^2+2=\left(x+\frac1x\right)^2-2.
+\]
+\begin{cnsolution}
+设 $x\ne0$.
+
+(5) $\displaystyle\left(1+\frac1{x^2}\right)\dd x=\dd\left(x-\frac1x\right)$. 令 $\displaystyle u=x-\frac1x$, 由公式 (18),
+\[
+\int\frac{x^2+1}{x^4+1}\,\dd x=\int\frac{1+\frac1{x^2}}{x^2+\frac1{x^2}}\,\dd x=\int\frac{\dd u}{u^2+2}=\frac1{\sqrt2}\arctan\frac u{\sqrt2}+C=\frac1{\sqrt2}\arctan\frac{x^2-1}{\sqrt2\,x}+C.
+\]
+
+(6) $\displaystyle\left(1-\frac1{x^2}\right)\dd x=\dd\left(x+\frac1x\right)$. 令 $\displaystyle u=x+\frac1x$, 由公式 (19),
+\[
+\int\frac{x^2-1}{x^4+1}\,\dd x=\int\frac{\dd u}{u^2-2}=-\int\frac{\dd u}{2-u^2}=-\frac1{2\sqrt2}\ln\left|\frac{\sqrt2+u}{\sqrt2-u}\right|+C.
+\]
+把 $u$ 代回, 分子、分母同乘 $x$, 并注意 $x^2\pm\sqrt2x+1>0$, 得
+\[
+\int\frac{x^2-1}{x^4+1}\,\dd x=\frac1{2\sqrt2}\ln\frac{x^2-\sqrt2x+1}{x^2+\sqrt2x+1}+C.
+\]
+\end{cnsolution}
+解答中除以了 $x^2$, 所以设了 $x\ne0$. (6) 的结果在 $x=0$ 处也有意义, 求导可以验证它在 $x=0$ 处也成立. (5) 的结果在 $x=0$ 处没有意义, 只在 $(-\infty,0)$ 上和 $(0,+\infty)$ 上分别成立.
+\subsection{三角有理函数的积分}
+由 $\sin x$, $\cos x$ 和常数经过有限次四则运算得到的函数称为\textbf{三角有理函数}, 记作 $R(\sin x,\cos x)$. 例如
+\[
+\frac{\sin x}{1+\sin x},\qquad\frac1{5-3\cos x},\qquad\sin^3x\cos^5x
+\]
+都是三角有理函数. $\tan x$, $\cot x$, $\sec x$, $\csc x$ 可以用 $\sin x$, $\cos x$ 表示, 所以含有它们的有理式也是.
+
+求这类积分, 先看能不能凑微分. 有三种常见的情形:
+
+(1) 被积表达式是 $\sin x$ 的有理式乘以 $\cos x\,\dd x$, 令 $u=\sin x$;
+
+(2) 被积表达式是 $\cos x$ 的有理式乘以 $\sin x\,\dd x$, 令 $u=\cos x$;
+
+(3) 被积表达式是 $\tan x$ 的有理式乘以 $\sec^2x\,\dd x$, 令 $u=\tan x$.
+\begin{example}\label{ex:c3-3-4}
+\textnormal{(教材例3.4)} 求下列不定积分: (1) $\displaystyle\int\sin^3x\cos^5x\,\dd x$; (2) $\displaystyle\int\sec^4x\,\dd x$.
+\end{example}
+\begin{cnsolution}
+(1) 余弦的次数 $5$ 是奇数, 分出一个 $\cos x$ 与 $\dd x$ 合成 $\dd(\sin x)$. 剩下的 $\cos^4x=(1-\sin^2x)^2$. 令 $u=\sin x$, 则
+\[
+\begin{aligned}
+\int\sin^3x\cos^5x\,\dd x&=\int u^3(1-u^2)^2\,\dd u=\int\bigl(u^3-2u^5+u^7\bigr)\dd u\\
+&=\frac14\sin^4x-\frac13\sin^6x+\frac18\sin^8x+C.
+\end{aligned}
+\]
+
+(2) 分出一个 $\sec^2x$ 与 $\dd x$ 合成 $\dd(\tan x)$, 剩下的 $\sec^2x=1+\tan^2x$:
+\[
+\int\sec^4x\,\dd x=\int\bigl(1+\tan^2x\bigr)\dd(\tan x)=\tan x+\frac13\tan^3x+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h3-2a}
+\textnormal{(选自教材习题3.3第2题(2)(4))} 求下列不定积分:
+\[
+\text{(2)}\ \int\sin^4x\cos^4x\,\dd x;\qquad\text{(4)}\ \int\frac{\sin^3x}{\sqrt[3]{\cos^4x}}\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(2) 正弦、余弦的次数都是偶数, 不能凑微分, 用降低次数的公式. 先把两者合在一起, $\displaystyle\sin x\cos x=\frac12\sin2x$, 所以
+\[
+\sin^4x\cos^4x=\frac1{16}\sin^42x.
+\]
+3.2 节例\ref{ex:c3-2-5}(1) 已经求出 $\displaystyle\sin^4x=\frac38-\frac12\cos2x+\frac18\cos4x$, 把其中的 $x$ 换成 $2x$, 得
+\[
+\int\sin^4x\cos^4x\,\dd x=\frac1{16}\int\left(\frac38-\frac12\cos4x+\frac18\cos8x\right)\dd x=\frac{3x}{128}-\frac1{128}\sin4x+\frac1{1024}\sin8x+C.
+\]
+
+(4) 正弦的次数 $3$ 是奇数, 分出一个 $\sin x$, 令 $u=\cos x$, 则 $\sin x\,\dd x=-\dd u$:
+\[
+\int\frac{\sin^3x}{\sqrt[3]{\cos^4x}}\,\dd x=-\int\frac{1-u^2}{u^{\frac43}}\,\dd u=\int\bigl(u^{\frac23}-u^{-\frac43}\bigr)\dd u=\frac35u^{\frac53}+3u^{-\frac13}+C.
+\]
+把 $u=\cos x$ 代回, 得
+\[
+\int\frac{\sin^3x}{\sqrt[3]{\cos^4x}}\,\dd x=\frac35\sqrt[3]{\cos^5x}+\frac3{\sqrt[3]{\cos x}}+C.
+\]
+\end{cnsolution}
+还有一类积分可以令 $u=\tan x$. 如果把 $\sin x$ 与 $\cos x$ 同时变号, 被积函数不变, 即
+\[
+R(-\sin x,-\cos x)=R(\sin x,\cos x),
+\]
+就属于这一类. 例如只含 $\sin^2x$, $\cos^2x$, $\sin x\cos x$ 的有理式. 它们都能用 $u=\tan x$ 表示:
+\[
+\cos^2x=\frac1{1+\tan^2x}=\frac1{1+u^2},\qquad\sin^2x=\frac{u^2}{1+u^2},\qquad\sin x\cos x=\tan x\cos^2x=\frac u{1+u^2}.
+\]
+又由 $x=\arctan u$ 得 $\displaystyle\dd x=\frac{\dd u}{1+u^2}$, 所以换元以后是 $u$ 的有理函数. 一般情形的道理如下. 先用 $\sin x=\tan x\cos x$ 换掉 $\sin x$, 被积函数就成为 $\tan x$ 与 $\cos x$ 的有理式. 把 $\sin x$ 与 $\cos x$ 同时变号时, $\tan x$ 不变, $\cos x$ 变号, 而这个有理式不变, 所以其中的 $\cos x$ 只以 $\cos^2x$ 的形式出现. 3.2 节例\ref{ex:c3-2-4}(3) 就是令 $u=\tan x$ 求的.
+\begin{example}\label{ex:c3-3-5}
+\textnormal{(教材例3.5)} 求 $\displaystyle\int\frac{\cos^2x}{2-\sin^2x}\,\dd x$.
+\end{example}
+\begin{cnsolution}
+被积函数只含 $\sin^2x$ 与 $\cos^2x$, 令 $u=\tan x$:
+\[
+\int\frac{\cos^2x}{2-\sin^2x}\,\dd x=\int\frac{\frac1{1+u^2}}{2-\frac{u^2}{1+u^2}}\cdot\frac{\dd u}{1+u^2}=\int\frac{\dd u}{(1+u^2)(2+u^2)}.
+\]
+其中分子、分母同乘 $1+u^2$ 化简得到后一个等号. $2+u^2$ 与 $1+u^2$ 的差是 $1$, 所以
+\[
+\int\frac{\dd u}{(1+u^2)(2+u^2)}=\int\left(\frac1{1+u^2}-\frac1{2+u^2}\right)\dd u=\arctan u-\frac1{\sqrt2}\arctan\frac u{\sqrt2}+C.
+\]
+把 $u=\tan x$ 代回. 在 $\displaystyle\left(-\frac\pi2,\frac\pi2\right)$ 内 $\arctan(\tan x)=x$, 在其他区间上两者相差常数, 所以
+\[
+\int\frac{\cos^2x}{2-\sin^2x}\,\dd x=x-\frac1{\sqrt2}\arctan\frac{\tan x}{\sqrt2}+C.
+\]
+\end{cnsolution}
+上面两种办法都用不上时, 可以令 $\displaystyle u=\tan\frac x2$. 因为 $\sin x$ 和 $\cos x$ 都能用 $\displaystyle\tan\frac x2$ 表示:
+\[
+\sin x=\frac{2\sin\frac x2\cos\frac x2}{\cos^2\frac x2+\sin^2\frac x2}=\frac{2u}{1+u^2},\qquad\cos x=\frac{\cos^2\frac x2-\sin^2\frac x2}{\cos^2\frac x2+\sin^2\frac x2}=\frac{1-u^2}{1+u^2}.
+\]
+其中每个分式都是分子、分母同除以 $\displaystyle\cos^2\frac x2$ 得到的. 又由 $x=2\arctan u$ 得
+\[
+\dd x=\frac2{1+u^2}\,\dd u.
+\]
+所以换元以后是 $u$ 的有理函数, 一定积得出. 这个代换对任何三角有理函数都能用, 称为\textbf{万能代换}.
+\begin{example}\label{ex:c3-3-6}
+\textnormal{(教材例3.6)} 求下列不定积分: (1) $\displaystyle\int\frac{\dd x}{1+2\sin x}$; (2) $\displaystyle\int\frac{\dd x}{\sin2x+2\sin x}$.
+\end{example}
+\begin{cnsolution}
+(1) 令 $\displaystyle u=\tan\frac x2$, 则
+\[
+\int\frac{\dd x}{1+2\sin x}=\int\frac1{1+\frac{4u}{1+u^2}}\cdot\frac2{1+u^2}\,\dd u=\int\frac{2\,\dd u}{u^2+4u+1}.
+\]
+分母配方, $u^2+4u+1=(u+2)^2-3$, 令 $w=u+2$, 则由 $\displaystyle\frac1{w^2-3}=\frac1{2\sqrt3}\left(\frac1{w-\sqrt3}-\frac1{w+\sqrt3}\right)$,
+\[
+\int\frac{2\,\dd u}{u^2+4u+1}=2\int\frac{\dd w}{w^2-3}=\frac1{\sqrt3}\ln\left|\frac{w-\sqrt3}{w+\sqrt3}\right|+C.
+\]
+把 $\displaystyle w=\tan\frac x2+2$ 代回, 得
+\[
+\int\frac{\dd x}{1+2\sin x}=\frac1{\sqrt3}\ln\left|\frac{\tan\frac x2+2-\sqrt3}{\tan\frac x2+2+\sqrt3}\right|+C.
+\]
+
+(2) $\sin2x=2\sin x\cos x$, 所以分母等于 $2\sin x(\cos x+1)$. 令 $\displaystyle u=\tan\frac x2$, 则
+\[
+2\sin x(1+\cos x)=2\cdot\frac{2u}{1+u^2}\cdot\frac2{1+u^2}=\frac{8u}{(1+u^2)^2}.
+\]
+乘以 $\displaystyle\dd x=\frac2{1+u^2}\,\dd u$, 得
+\[
+\int\frac{\dd x}{\sin2x+2\sin x}=\int\frac{(1+u^2)^2}{8u}\cdot\frac2{1+u^2}\,\dd u=\frac14\int\left(\frac1u+u\right)\dd u=\frac14\ln|u|+\frac{u^2}8+C.
+\]
+把 $u$ 代回, 得
+\[
+\int\frac{\dd x}{\sin2x+2\sin x}=\frac14\ln\left|\tan\frac x2\right|+\frac18\tan^2\frac x2+C.
+\]
+\end{cnsolution}
+万能代换虽然总能用, 但得到的有理函数往往次数较高. 能凑微分或令 $u=\tan x$ 的, 先用那些办法. 有的还可以先用三角公式变形.
+\begin{example}\label{ex:c3-h3-2b}
+\textnormal{(选自教材习题3.3第2题(8)(9)和第4题(8))} 求下列不定积分:
+\[
+\text{2(8)}\ \int\frac{\dd x}{5-3\cos x};\qquad\text{2(9)}\ \int\frac{\sin x}{1+\sin x}\,\dd x;\qquad\text{4(8)}\ \int\frac{1+\sin x}{1+\cos x}\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+2(8) 分母含有 $\cos x$ 的一次项, 不能令 $u=\tan x$, 也不能凑微分. 令 $\displaystyle u=\tan\frac x2$, 则
+\[
+\int\frac{\dd x}{5-3\cos x}=\int\frac1{5-\frac{3(1-u^2)}{1+u^2}}\cdot\frac2{1+u^2}\,\dd u=\int\frac{\dd u}{1+4u^2}.
+\]
+于是
+\[
+\int\frac{\dd x}{5-3\cos x}=\frac12\arctan(2u)+C=\frac12\arctan\left(2\tan\frac x2\right)+C.
+\]
+
+2(9) 分子加 $1$ 减 $1$, 得 $\displaystyle\frac{\sin x}{1+\sin x}=1-\frac1{1+\sin x}$. 对后一个分式, 分子、分母同乘 $1-\sin x$, 分母成为 $1-\sin^2x=\cos^2x$:
+\[
+\frac1{1+\sin x}=\frac{1-\sin x}{\cos^2x}=\sec^2x-\sec x\tan x.
+\]
+这两项都在基本积分表中, 所以
+\[
+\int\frac{\sin x}{1+\sin x}\,\dd x=x-\tan x+\sec x+C.
+\]
+
+4(8) 分母是 $\displaystyle1+\cos x=2\cos^2\frac x2$, 分子中 $\displaystyle\sin x=2\sin\frac x2\cos\frac x2$. 把分式拆成两项:
+\[
+\frac{1+\sin x}{1+\cos x}=\frac1{2\cos^2\frac x2}+\frac{2\sin\frac x2\cos\frac x2}{2\cos^2\frac x2}=\frac12\sec^2\frac x2+\tan\frac x2.
+\]
+于是
+\[
+\int\frac{1+\sin x}{1+\cos x}\,\dd x=\tan\frac x2-2\ln\left|\cos\frac x2\right|+C.
+\]
+\end{cnsolution}
+\par\indent\textbf{方法小结:} 求三角有理函数的积分, 按下面的次序考虑. 正弦或余弦的次数是奇数时, 分出一个因子凑微分. 次数都是偶数的乘积, 用降低次数的公式. 把 $\sin x$, $\cos x$ 同时变号而被积函数不变时, 令 $u=\tan x$. 都不行时, 用万能代换.
+\subsection{几类无理函数的积分}
+被积函数含有根式时, 设法用换元去掉根号, 化成有理函数. 先看根号里是一次式的情形.
+
+被积函数中有几个根式时, 例如同时有 $\sqrt x$ 与 $\sqrt[3]x$, 要选一个变量, 使两个根号都去掉. $\sqrt x=x^{\frac12}$, $\sqrt[3]x=x^{\frac13}$, $2$ 与 $3$ 的最小公倍数是 $6$, 令 $u=\sqrt[6]x$, 则 $\sqrt x=u^3$, $\sqrt[3]x=u^2$, $x=u^6$.
+
+一般地, 若被积函数是 $x$ 与 $\displaystyle\sqrt[m]{\frac{\alpha x+\beta}{\gamma x+\delta}}$, $\displaystyle\sqrt[n]{\frac{\alpha x+\beta}{\gamma x+\delta}}$ 的有理式 ($\alpha\delta-\beta\gamma\ne0$), 设 $p$ 是 $m$ 与 $n$ 的最小公倍数, 令
+\[
+u=\sqrt[p]{\frac{\alpha x+\beta}{\gamma x+\delta}}.
+\]
+由 $\displaystyle u^p=\frac{\alpha x+\beta}{\gamma x+\delta}$ 可以解出 $x$, 它是 $u$ 的有理函数. 两个根式分别等于 $u^{\frac pm}$ 与 $u^{\frac pn}$, 其中 $\displaystyle\frac pm$ 与 $\displaystyle\frac pn$ 都是正整数. 所以换元以后是 $u$ 的有理函数, 一定积得出.
+\begin{example}\label{ex:c3-3-7}
+\textnormal{(教材例3.7, 教材 (1) 中的 $x^{\frac12}$ 换元后误写为 $u^2$)} 求下列不定积分:
+\[
+\text{(1)}\ \int\frac{x^{\frac17}+x^{\frac12}}{x^{\frac87}+x^{\frac{15}{14}}}\,\dd x;\qquad\text{(2)}\ \int\frac{\dd x}{\sqrt[3]{(x-1)(x+1)^2}}.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 指数的分母是 $7$, $2$, $14$, 它们的最小公倍数是 $14$. 设 $x>0$, 令 $u=x^{\frac1{14}}$, 则 $x=u^{14}$, $\dd x=14u^{13}\,\dd u$, 并且
+\[
+x^{\frac17}=u^2,\qquad x^{\frac12}=u^7,\qquad x^{\frac87}=u^{16},\qquad x^{\frac{15}{14}}=u^{15}.
+\]
+于是
+\[
+\int\frac{x^{\frac17}+x^{\frac12}}{x^{\frac87}+x^{\frac{15}{14}}}\,\dd x=\int\frac{u^2+u^7}{u^{16}+u^{15}}\cdot14u^{13}\,\dd u=14\int\frac{u^{15}(1+u^5)}{u^{15}(1+u)}\,\dd u=14\int\frac{1+u^5}{1+u}\,\dd u.
+\]
+由 $1+u^5=(1+u)(u^4-u^3+u^2-u+1)$ 约分, 得
+\[
+14\int\bigl(u^4-u^3+u^2-u+1\bigr)\dd u=14\left(\frac{u^5}5-\frac{u^4}4+\frac{u^3}3-\frac{u^2}2+u\right)+C.
+\]
+把 $u=x^{\frac1{14}}$ 代回, 得
+\[
+\int\frac{x^{\frac17}+x^{\frac12}}{x^{\frac87}+x^{\frac{15}{14}}}\,\dd x=\frac{14}5x^{\frac5{14}}-\frac72x^{\frac27}+\frac{14}3x^{\frac3{14}}-7x^{\frac17}+14x^{\frac1{14}}+C.
+\]
+
+(2) 根号里不是 $\displaystyle\frac{\alpha x+\beta}{\gamma x+\delta}$, 但可以化成这种形式. 从根号中提出 $x+1$, 得
+\[
+\sqrt[3]{(x-1)(x+1)^2}=(x+1)\sqrt[3]{\frac{x-1}{x+1}},
+\]
+所以
+\[
+\int\frac{\dd x}{\sqrt[3]{(x-1)(x+1)^2}}=\int\sqrt[3]{\frac{x+1}{x-1}}\cdot\frac{\dd x}{x+1}.
+\]
+令 $\displaystyle u=\sqrt[3]{\frac{x+1}{x-1}}$, 则 $\displaystyle u^3=\frac{x+1}{x-1}$. 解出 $x$, 得
+\[
+x=\frac{u^3+1}{u^3-1},\qquad x+1=\frac{2u^3}{u^3-1},\qquad\dd x=-\frac{6u^2}{(u^3-1)^2}\,\dd u.
+\]
+代入得
+\[
+\int u\cdot\frac{u^3-1}{2u^3}\cdot\frac{-6u^2}{(u^3-1)^2}\,\dd u=3\int\frac{\dd u}{1-u^3}.
+\]
+这是有理函数的积分. $1-u^3=(1-u)(1+u+u^2)$, 设
+\[
+\frac3{1-u^3}=\frac A{1-u}+\frac{Bu+D}{1+u+u^2},\qquad\text{即}\quad3=A(1+u+u^2)+(Bu+D)(1-u).
+\]
+令 $u=1$, 得 $A=1$. 令 $u=0$, 得 $D=2$. 比较 $u^2$ 的系数, 得 $B=A=1$. 所以
+\[
+3\int\frac{\dd u}{1-u^3}=\int\frac{\dd u}{1-u}+\int\frac{u+2}{u^2+u+1}\,\dd u.
+\]
+第一个积分是 $-\ln|u-1|+C_1$. 第二个积分用例\ref{ex:c3-3-s1} 的办法, 分子写成 $\displaystyle u+2=\frac12(2u+1)+\frac32$, 分母配方成 $\displaystyle\left(u+\frac12\right)^2+\left(\frac{\sqrt3}2\right)^2$:
+\[
+\begin{aligned}
+\int\frac{u+2}{u^2+u+1}\,\dd u&=\frac12\ln(u^2+u+1)+\frac32\cdot\frac2{\sqrt3}\arctan\frac{u+\frac12}{\frac{\sqrt3}2}+C_2\\
+&=\frac12\ln(u^2+u+1)+\sqrt3\arctan\frac{2u+1}{\sqrt3}+C_2.
+\end{aligned}
+\]
+合起来, 两个对数可以合并. 因为 $(u-1)(u^2+u+1)=u^3-1$, 所以
+\[
+\frac12\ln(u^2+u+1)-\ln|u-1|=\frac12\ln\left|\frac{u^3-1}{(u-1)^3}\right|.
+\]
+再换回 $x$. 因为 $\displaystyle u^3-1=\frac2{x-1}$, $\displaystyle u-1=\frac{\sqrt[3]{x+1}-\sqrt[3]{x-1}}{\sqrt[3]{x-1}}$, 所以
+\[
+\frac{u^3-1}{(u-1)^3}=\frac2{x-1}\cdot\frac{x-1}{\bigl(\sqrt[3]{x+1}-\sqrt[3]{x-1}\bigr)^3}=\frac2{\bigl(\sqrt[3]{x+1}-\sqrt[3]{x-1}\bigr)^3}.
+\]
+取对数后 $\displaystyle\frac12\ln2$ 是常数, 并入 $C$, 得
+\[
+\int\frac{\dd x}{\sqrt[3]{(x-1)(x+1)^2}}=-\frac32\ln\left|\sqrt[3]{x+1}-\sqrt[3]{x-1}\right|+\sqrt3\arctan\left[\frac1{\sqrt3}\left(2\sqrt[3]{\frac{x+1}{x-1}}+1\right)\right]+C.
+\]
+\end{cnsolution}
+\begin{example}\label{ex:c3-h3-3a}
+\textnormal{(选自教材习题3.3第3题(1)(3))} 求下列不定积分:
+\[
+\text{(1)}\ \int\frac{\sqrt x-1}{\sqrt[3]x+1}\,\dd x;\qquad\text{(3)}\ \int\sqrt{\frac{1-x}{1+x}}\,\frac{\dd x}{x^2}.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 令 $u=\sqrt[6]x$, 则 $\sqrt x=u^3$, $\sqrt[3]x=u^2$, $\dd x=6u^5\,\dd u$:
+\[
+\int\frac{\sqrt x-1}{\sqrt[3]x+1}\,\dd x=6\int\frac{u^8-u^5}{u^2+1}\,\dd u.
+\]
+这是假分式, 用多项式除法:
+\[
+\frac{u^8-u^5}{u^2+1}=u^6-u^4-u^3+u^2+u-1+\frac{1-u}{u^2+1}.
+\]
+逐项积分, 得
+\[
+6\left(\frac{u^7}7-\frac{u^5}5-\frac{u^4}4+\frac{u^3}3+\frac{u^2}2-u+\arctan u-\frac12\ln(u^2+1)\right)+C.
+\]
+把 $u=x^{\frac16}$ 代回, 得
+\[
+\frac67x^{\frac76}-\frac65x^{\frac56}-\frac32x^{\frac23}+2x^{\frac12}+3x^{\frac13}-6x^{\frac16}+6\arctan\sqrt[6]x-3\ln\bigl(\sqrt[3]x+1\bigr)+C.
+\]
+
+(3) 令 $\displaystyle u=\sqrt{\frac{1-x}{1+x}}$, 则 $\displaystyle u^2=\frac{1-x}{1+x}$. 解出 $x$, 得
+\[
+x=\frac{1-u^2}{1+u^2},\qquad\dd x=-\frac{4u}{(1+u^2)^2}\,\dd u.
+\]
+于是
+\[
+\int\sqrt{\frac{1-x}{1+x}}\,\frac{\dd x}{x^2}=\int u\cdot\frac{(1+u^2)^2}{(1-u^2)^2}\cdot\frac{-4u}{(1+u^2)^2}\,\dd u=-4\int\frac{u^2}{(1-u^2)^2}\,\dd u.
+\]
+分母是 $(1-u^2)^2$, 而 $\displaystyle\dd\left(\frac1{1-u^2}\right)=\frac{2u}{(1-u^2)^2}\,\dd u$, 所以用分部积分. 取 $u$ 作前一个因子, 得
+\[
+-4\int\frac{u^2}{(1-u^2)^2}\,\dd u=-2\int u\,\dd\left(\frac1{1-u^2}\right)=-\frac{2u}{1-u^2}+2\int\frac{\dd u}{1-u^2}.
+\]
+由公式 (19), $\displaystyle2\int\frac{\dd u}{1-u^2}=\ln\left|\frac{1+u}{1-u}\right|+C$.
+
+换回 $x$. $\displaystyle1-u^2=\frac{2x}{1+x}$, 所以 $\displaystyle\frac{2u}{1-u^2}=\frac{1+x}x\sqrt{\frac{1-x}{1+x}}=\frac{\sqrt{1-x^2}}x$. 又
+\[
+\frac{1+u}{1-u}=\frac{\sqrt{1+x}+\sqrt{1-x}}{\sqrt{1+x}-\sqrt{1-x}}=\frac{\bigl(\sqrt{1+x}+\sqrt{1-x}\bigr)^2}{(1+x)-(1-x)}=\frac{1+\sqrt{1-x^2}}x.
+\]
+因此
+\[
+\int\sqrt{\frac{1-x}{1+x}}\,\frac{\dd x}{x^2}=-\frac{\sqrt{1-x^2}}x+\ln\left|\frac{1+\sqrt{1-x^2}}x\right|+C.
+\]
+\end{cnsolution}
+根号里是二次式 $ax^2+bx+c$ 时, 先配方, 再用 3.2 节的补充公式.
+\begin{example}\label{ex:c3-3-8}
+\textnormal{(教材例3.8)} 求下列不定积分:
+\[
+\text{(1)}\ \int\frac{\dd x}{\sqrt{11+6x-x^2}};\qquad\text{(2)}\ \int\frac{\dd x}{x\sqrt{3x^2-2x-1}};\qquad\text{(3)}\ \int\frac{x-2}{\sqrt{2x^2+4x+5}}\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 根号里配方, $11+6x-x^2=20-(x-3)^2$. 由公式 (20), 其中 $a=\sqrt{20}=2\sqrt5$,
+\[
+\int\frac{\dd x}{\sqrt{11+6x-x^2}}=\int\frac{\dd(x-3)}{\sqrt{20-(x-3)^2}}=\arcsin\frac{x-3}{2\sqrt5}+C.
+\]
+
+(2) 由 $3x^2-2x-1=(3x+1)(x-1)>0$ 知 $x>1$ 或 $\displaystyle x<-\frac13$. 先设 $x>1$. 从根号中提出 $x$, 得
+\[
+\sqrt{3x^2-2x-1}=x\sqrt{3-\frac2x-\frac1{x^2}},
+\]
+于是 $\displaystyle\frac{\dd x}{x\sqrt{3x^2-2x-1}}=\frac{\dd x}{x^2\sqrt{3-\frac2x-\frac1{x^2}}}$, 里面只出现 $\displaystyle\frac1x$, 而 $\displaystyle\frac{\dd x}{x^2}=-\dd\left(\frac1x\right)$. 令 $\displaystyle u=\frac1x$, 则
+\[
+\int\frac{\dd x}{x\sqrt{3x^2-2x-1}}=-\int\frac{\dd u}{\sqrt{3-2u-u^2}}=-\int\frac{\dd(u+1)}{\sqrt{4-(u+1)^2}}=-\arcsin\frac{u+1}2+C.
+\]
+把 $\displaystyle u=\frac1x$ 代回, 得 $\displaystyle-\arcsin\frac{x+1}{2x}+C$ ($x>1$).
+
+$\displaystyle x<-\frac13$ 时, $\sqrt{x^2}=-x$, 上面提出 $x$ 的一步要多一个负号, 其余不变, 所以结果是 $\displaystyle\arcsin\frac{x+1}{2x}+C$. 合起来, 当 $x>1$ 时
+\[
+\int\frac{\dd x}{x\sqrt{3x^2-2x-1}}=-\arcsin\frac{x+1}{2x}+C,
+\]
+当 $\displaystyle x<-\frac13$ 时, 右边换成 $\displaystyle\arcsin\frac{x+1}{2x}+C$.
+
+(3) 根号里的导数是 $4x+4$, 分子凑出它的倍数:
+\[
+x-2=\frac14(4x+4)-3.
+\]
+第一部分凑微分, 第二部分配方, $\displaystyle2x^2+4x+5=2(x+1)^2+3=\bigl[\sqrt2(x+1)\bigr]^2+\bigl(\sqrt3\bigr)^2$. 于是
+\[
+\begin{aligned}
+\int\frac{x-2}{\sqrt{2x^2+4x+5}}\,\dd x&=\frac14\int\frac{\dd(2x^2+4x+5)}{\sqrt{2x^2+4x+5}}-\frac3{\sqrt2}\int\frac{\dd\bigl[\sqrt2(x+1)\bigr]}{\sqrt{\bigl[\sqrt2(x+1)\bigr]^2+\bigl(\sqrt3\bigr)^2}}\\
+&=\frac12\sqrt{2x^2+4x+5}-\frac3{\sqrt2}\ln\left(\sqrt2(x+1)+\sqrt{2x^2+4x+5}\right)+C.
+\end{aligned}
+\]
+最后一个积分用公式 (21).
+\end{cnsolution}
+\begin{example}\label{ex:c3-h3-3b}
+\textnormal{(选自教材习题3.3第3题(4)(8))} 求下列不定积分:
+\[
+\text{(4)}\ \int\frac{\dd x}{\sqrt{1-2x-3x^2}};\qquad\text{(8)}\ \int\frac{\sqrt{x^2+2x}}x\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(4) 先把二次项系数化成负的平方. $\displaystyle1-2x-3x^2=\frac43-3\left(x+\frac13\right)^2$, 所以
+\[
+\int\frac{\dd x}{\sqrt{1-2x-3x^2}}=\frac1{\sqrt3}\int\frac{\dd x}{\sqrt{\left(\frac23\right)^2-\left(x+\frac13\right)^2}}=\frac1{\sqrt3}\arcsin\frac{x+\frac13}{\frac23}+C=\frac1{\sqrt3}\arcsin\frac{3x+1}2+C.
+\]
+
+(8) 被积函数在 $x>0$ 和 $x<-2$ 时连续. 分子、分母同乘 $\sqrt{x^2+2x}$, 再约去 $x$, 得
+\[
+\frac{\sqrt{x^2+2x}}x=\frac{x^2+2x}{x\sqrt{x^2+2x}}=\frac{x+2}{\sqrt{x^2+2x}}.
+\]
+根号里的导数是 $2x+2$, 分子写成 $\displaystyle x+2=\frac12(2x+2)+1$. 根号里配方, $x^2+2x=(x+1)^2-1$. 于是
+\[
+\begin{aligned}
+\int\frac{\sqrt{x^2+2x}}x\,\dd x&=\frac12\int\frac{\dd(x^2+2x)}{\sqrt{x^2+2x}}+\int\frac{\dd(x+1)}{\sqrt{(x+1)^2-1}}\\
+&=\sqrt{x^2+2x}+\ln\left|x+1+\sqrt{x^2+2x}\right|+C.
+\end{aligned}
+\]
+\end{cnsolution}
+最后两道例题不按固定的步骤, 先看清被积函数的特点.
+\begin{example}\label{ex:c3-h3-4b}
+\textnormal{(选自教材习题3.3第4题(2)(4))} 求下列不定积分:
+\[
+\text{(2)}\ \int\frac x{1-\cos x}\,\dd x;\qquad\text{(4)}\ \int\frac{\ln x-1}{\ln^2x}\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(2) 分母 $\displaystyle1-\cos x=2\sin^2\frac x2$. 分子是 $x$, 求导后变简单, 用分部积分, 取 $u=x$, $\displaystyle\dd v=\frac{\dd x}{2\sin^2\frac x2}$, 则 $\displaystyle v=-\cot\frac x2$:
+\[
+\int\frac x{1-\cos x}\,\dd x=-x\cot\frac x2+\int\cot\frac x2\,\dd x=-x\cot\frac x2+2\ln\left|\sin\frac x2\right|+C.
+\]
+
+(4) 拆成两项, $\displaystyle\frac{\ln x-1}{\ln^2x}=\frac1{\ln x}-\frac1{\ln^2x}$. 两项单独看都积不出, 但合在一起就不同了. 对第一项用分部积分, 取 $\displaystyle u=\frac1{\ln x}$, $\dd v=\dd x$, 则 $\displaystyle\dd u=-\frac1{\ln^2x}\cdot\frac{\dd x}x$:
+\[
+\int\frac{\dd x}{\ln x}=\frac x{\ln x}+\int\frac{\dd x}{\ln^2x}.
+\]
+右边的积分恰好与第二项抵消, 所以
+\[
+\int\frac{\ln x-1}{\ln^2x}\,\dd x=\frac x{\ln x}+C.
+\]
+\end{cnsolution}
+\par\indent\textbf{方法小结:} 求无理函数的积分, 先设法把根号去掉或化成简单的形式. 根号里是一次式或两个一次式之商时, 令根式为 $u$, 有几个根式时取根指数的最小公倍数. 根号里是二次式时, 先配方, 再用公式 (20) 至 (23). 分子是一次式时, 先分出根号里的式子的导数的倍数.
