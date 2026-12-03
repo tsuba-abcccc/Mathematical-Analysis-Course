@@ -1,0 +1,410 @@
+--- v19
++++ v20
+@@ -15129,5 +15129,5 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h1-2}
+-\textnormal{(选自教材习题3.1第2题)} 曲线 $y=f(x)$ 在点 $P(x,y)$ 处的切线斜率与 $x^3$ 成正比, 并且曲线经过点 $A(1,6)$ 和 $B(2,-9)$. 求这条曲线的方程.
++\textnormal{(指定作业: 习题3.1第2题)} 曲线 $y=f(x)$ 在点 $P(x,y)$ 处的切线斜率与 $x^3$ 成正比, 并且曲线经过点 $A(1,6)$ 和 $B(2,-9)$. 求这条曲线的方程.
+ \end{example}
+ \begin{cnsolution}
+@@ -15244,5 +15244,5 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h1-3a}
+-\textnormal{(选自教材习题3.1第3题(1)(5)(15))} 求下列不定积分:
++\textnormal{(选自教材习题3.1第3题(1)(5)(15), 其中 (5)(15) 为指定作业)} 求下列不定积分:
+ \[
+ \text{(1)}\ \int\bigl(\sqrt x+1\bigr)^2\,\dd x;\qquad\text{(5)}\ \int\bigl(2^x+3^x\bigr)^2\,\dd x;\qquad\text{(15)}\ \int\sqrt{x\sqrt{x\sqrt x}}\,\dd x.
+@@ -15345,5 +15345,5 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h1-3c}
+-\textnormal{(选自教材习题3.1第3题(10)(11)(18)(19), 教材 (18) 的分子误印为 $\cos^2x$, (19) 的分母误印为 $1+\cos^2x$)} 求下列不定积分:
++\textnormal{(选自教材习题3.1第3题(10)(11)(18)(19), 其中 (11)(18)(19) 为指定作业; 教材 (18) 的分子误印为 $\cos^2x$, (19) 的分母误印为 $1+\cos^2x$)} 求下列不定积分:
+ \[
+ \text{(10)}\ \int\frac{\cos2x}{\sin^2x}\,\dd x;\quad\text{(11)}\ \int\tan^2x\,\dd x;\quad\text{(18)}\ \int\frac{\cos2x}{\cos x+\sin x}\,\dd x;\quad\text{(19)}\ \int\frac{1+\cos^2x}{1+\cos2x}\,\dd x.
+@@ -15381,4 +15381,38 @@
+ \]
+ 这与公式 (12) 并不矛盾. $\arcsin x$ 与 $-\arccos x$ 的导数相等, 所以只相差一个常数. 取 $x=0$, 得 $\displaystyle\arcsin0-(-\arccos0)=\frac\pi2$, 这个常数就是 $\displaystyle\frac\pi2$. 同样, 公式 (13) 也可以写成 $\displaystyle\int\frac{\dd x}{1+x^2}=-\operatorname{arccot}x+C$. 所以求出的结果与答案的形式不同时, 不一定是做错了, 可以求导来检验.
++\begin{example}\label{ex:c3-h1-3d}
++\textnormal{(指定作业: 习题3.1第3题(4)(12)(20))} 求下列不定积分:
++\[
++\begin{aligned}
++&\text{(4)}\ \int\bigl(\sqrt x+1\bigr)\bigl(x-\sqrt x+1\bigr)\dd x;\qquad\text{(12)}\ \int e^x\left(a^x-\frac{e^{-x}}{\sqrt{1-x^2}}\right)\dd x\ (a>0);\\
++&\text{(20)}\ \int(\arcsin x+\arccos x)\,\dd x.
++\end{aligned}
++\]
++\end{example}
++\begin{cnsolution}
++(4) 把 $\sqrt x$ 看作 $t$, 被积函数就是 $(t+1)(t^2-t+1)$. 展开得
++\[
++(t+1)(t^2-t+1)=t^3-t^2+t+t^2-t+1=t^3+1.
++\]
++所以 $\bigl(\sqrt x+1\bigr)\bigl(x-\sqrt x+1\bigr)=x^{\frac32}+1$,
++\[
++\int\bigl(\sqrt x+1\bigr)\bigl(x-\sqrt x+1\bigr)\dd x=\int\bigl(x^{\frac32}+1\bigr)\dd x=\frac25x^{\frac52}+x+C.
++\]
++
++(12) 先把 $e^x$ 乘进括号. 因为 $e^x\cdot a^x=(ae)^x$, $e^x\cdot e^{-x}=1$, 所以被积函数等于
++\[
++(ae)^x-\frac1{\sqrt{1-x^2}}.
++\]
++公式 (4) 要求底数不等于 $1$, 所以分两种情形. 当 $ae\ne1$, 即 $\displaystyle a\ne\frac1e$ 时, 由公式 (4), $\displaystyle\int(ae)^x\,\dd x=\frac{(ae)^x}{\ln(ae)}+C$, 其中 $\ln(ae)=1+\ln a$. 后一项由公式 (12) 得 $-\arcsin x$. 于是
++\[
++\int e^x\left(a^x-\frac{e^{-x}}{\sqrt{1-x^2}}\right)\dd x=\frac{(ae)^x}{1+\ln a}-\arcsin x+C.
++\]
++当 $\displaystyle a=\frac1e$ 时, $(ae)^x=1$, 结果是 $x-\arcsin x+C$.
++
++(20) 前面已经说明 $\arcsin x$ 与 $-\arccos x$ 相差 $\displaystyle\frac\pi2$, 即在 $[-1,1]$ 上 $\displaystyle\arcsin x+\arccos x=\frac\pi2$. 被积函数是常数, 所以
++\[
++\int(\arcsin x+\arccos x)\,\dd x=\int\frac\pi2\,\dd x=\frac\pi2x+C.
++\]
++\end{cnsolution}
+ \par\indent\textbf{方法小结:} 本节求不定积分的方法, 是先把被积函数化成基本积分表中的函数之和, 再逐项积分. 常用的变形有四种:
+ 
+@@ -15466,5 +15500,5 @@
+ \]
+ \begin{example}\label{ex:c3-h2-1a}
+-\textnormal{(选自教材习题3.2第1题(3)(4)(5)(20))} 求下列不定积分:
++\textnormal{(选自教材习题3.2第1题(3)(4)(5)(20), 其中 (20) 为指定作业)} 求下列不定积分:
+ \[
+ \text{(3)}\ \int\frac{\dd x}{4-3x};\qquad\text{(4)}\ \int\sin(5x+1)\,\dd x;\qquad\text{(5)}\ \int\frac{\dd x}{\cos^27x};\qquad\text{(20)}\ \int\frac{\dd x}{9x^2+4}.
+@@ -15510,5 +15544,5 @@
+ \]
+ \begin{example}\label{ex:c3-h2-1b}
+-\textnormal{(选自教材习题3.2第1题(7)(8)(10)(14)(16)(19))} 求下列不定积分:
++\textnormal{(选自教材习题3.2第1题(7)(8)(10)(14)(16)(19), 其中 (8)(14) 为指定作业)} 求下列不定积分:
+ \[
+ \begin{aligned}
+@@ -15840,9 +15874,51 @@
+ \]
+ \end{cnsolution}
+-被积函数含有绝对值时, 先分段去掉绝对值.
++\begin{example}\label{ex:c3-h2-1g}
++\textnormal{(指定作业: 习题3.2第1题(24))} 求 $\displaystyle\int x^5(2-5x^3)^{\frac23}\,\dd x$.
++\end{example}
++\par\indent\textbf{分析:} 括号里是 $2-5x^3$, 它的微分是 $-15x^2\,\dd x$. 把 $x^5$ 写成 $x^3\cdot x^2$, 其中 $x^2\,\dd x$ 用来凑微分. 剩下的 $x^3$ 也要用新变量表示, 可以从 $u=2-5x^3$ 中解出.
++\begin{cnsolution}
++令 $u=2-5x^3$, 则 $\displaystyle x^3=\frac{2-u}5$, $\displaystyle x^2\,\dd x=-\frac1{15}\dd u$. 于是
++\[
++\begin{aligned}
++\int x^5(2-5x^3)^{\frac23}\,\dd x&=\int x^3(2-5x^3)^{\frac23}\cdot x^2\,\dd x=\int\frac{2-u}5\,u^{\frac23}\cdot\left(-\frac1{15}\right)\dd u\\
++&=-\frac1{75}\int\bigl(2u^{\frac23}-u^{\frac53}\bigr)\dd u=-\frac1{75}\left(\frac65u^{\frac53}-\frac38u^{\frac83}\right)+C\\
++&=-\frac2{125}u^{\frac53}+\frac1{200}u^{\frac83}+C.
++\end{aligned}
++\]
++把 $u=2-5x^3$ 代回, 得
++\[
++\int x^5(2-5x^3)^{\frac23}\,\dd x=-\frac2{125}(2-5x^3)^{\frac53}+\frac1{200}(2-5x^3)^{\frac83}+C.
++\]
++\end{cnsolution}
++被积函数含有绝对值时, 先分段去掉绝对值. 原函数可导, 所以连续, 因此相邻两段的原函数在分点处的值要相等.
++\begin{example}\label{ex:c3-h2-3d}
++\textnormal{(指定作业: 习题3.2第3题(11))} 求 $\displaystyle\int\bigl(|1+x|-|1-x|\bigr)\dd x$.
++\end{example}
++\begin{cnsolution}
++分点是 $x=-1$ 和 $x=1$. 分三段去掉绝对值:
++\[
++|1+x|-|1-x|=
++\begin{cases}
++-(1+x)-(1-x)=-2,&x<-1,\\
++(1+x)-(1-x)=2x,&-1\le x\le1,\\
++(1+x)-(x-1)=2,&x>1.
++\end{cases}
++\]
++先求出一个原函数, 最后再加任意常数. 中间一段取 $x^2$. 左边一段的原函数是 $-2x+C_1$, 要定出 $C_1$. 它在 $x=-1$ 处要与 $x^2$ 的值 $1$ 相等, 即 $2+C_1=1$, 所以 $C_1=-1$. 右边一段的原函数是 $2x+C_2$. 它在 $x=1$ 处也要等于 $1$, 即 $2+C_2=1$, 所以 $C_2=-1$. 于是
++\[
++\int\bigl(|1+x|-|1-x|\bigr)\dd x=
++\begin{cases}
++-2x-1+C,&x<-1,\\
++x^2+C,&-1\le x\le1,\\
++2x-1+C,&x>1.
++\end{cases}
++\]
++连续不能保证在分点处可导, 所以还要检验分点处的导数. 在 $x=-1$ 处, 左边一段 $-2x-1$ 的导数是 $-2$, 中间一段 $x^2$ 的导数是 $2\cdot(-1)=-2$. 在 $x=1$ 处, 两段的导数都是 $2$. 它们都等于被积函数在该点的值, 所以这个函数在整个数轴上都是被积函数的原函数.
++\end{cnsolution}
+ \begin{example}\label{ex:c3-h2-3c}
+ \textnormal{(选自教材习题3.2第3题(12))} 求 $\displaystyle\int e^{-|x|}\,\dd x$.
+ \end{example}
+-\par\indent\textbf{分析:} 去掉绝对值要分 $x\ge0$ 和 $x<0$ 两段, 两段各有一个任意常数. 但原函数在整个 $(-\infty,+\infty)$ 上可导, 因而在 $x=0$ 连续, 所以这两个常数不能各自任意取.
++\par\indent\textbf{分析:} 去掉绝对值要分 $x\ge0$ 和 $x<0$ 两段, 两段各有一个任意常数. 与例\ref{ex:c3-h2-3d} 一样, 两个常数要使原函数在 $x=0$ 连续.
+ \begin{cnsolution}
+ $x\ge0$ 时 $e^{-|x|}=e^{-x}$. 由 $\displaystyle\int e^{-x}\,\dd x=-\int e^{-x}\,\dd(-x)$, 原函数是 $-e^{-x}+C_1$. $x<0$ 时 $e^{-|x|}=e^x$, 原函数是 $e^x+C_2$.
+@@ -16068,4 +16144,36 @@
+ \]
+ \end{cnsolution}
++\begin{example}\label{ex:c3-h2-3e}
++\textnormal{(指定作业: 习题3.2第3题(6)(9))} 求下列不定积分:
++\[
++\text{(6)}\ \int x^3\sqrt[3]{1-x}\,\dd x;\qquad\text{(9)}\ \int\frac{\dd x}{\sqrt{2x^2-x+2}}.
++\]
++\end{example}
++\begin{cnsolution}
++(6) 根号里是一次式, 像例\ref{ex:c3-2-9} 那样令整个根式为 $t$, 即 $t=\sqrt[3]{1-x}$. 这时 $x=1-t^3$, $\dd x=-3t^2\,\dd t$. 由完全立方公式, $(1-t^3)^3=1-3t^3+3t^6-t^9$. 于是
++\[
++\begin{aligned}
++\int x^3\sqrt[3]{1-x}\,\dd x&=\int(1-t^3)^3\cdot t\cdot(-3t^2)\,\dd t=-3\int t^3(1-t^3)^3\,\dd t\\
++&=-3\int\bigl(t^3-3t^6+3t^9-t^{12}\bigr)\dd t=-\frac34t^4+\frac97t^7-\frac9{10}t^{10}+\frac3{13}t^{13}+C.
++\end{aligned}
++\]
++把 $t=\sqrt[3]{1-x}$ 代回, 得
++\[
++\int x^3\sqrt[3]{1-x}\,\dd x=-\frac34(1-x)^{\frac43}+\frac97(1-x)^{\frac73}-\frac9{10}(1-x)^{\frac{10}3}+\frac3{13}(1-x)^{\frac{13}3}+C.
++\]
++
++(9) 根号里是二次式. 配方以后可以化成例\ref{ex:c3-2-12} 中 $\sqrt{x^2+a^2}$ 的形式. 先提出二次项系数 $2$:
++\[
++2x^2-x+2=2\left(x^2-\frac x2+1\right)=2\left[\left(x-\frac14\right)^2+\frac{15}{16}\right].
++\]
++所以 $\displaystyle\sqrt{2x^2-x+2}=\sqrt2\cdot\sqrt{\left(x-\frac14\right)^2+\frac{15}{16}}$. 又 $\displaystyle\dd x=\dd\left(x-\frac14\right)$, 于是
++\[
++\int\frac{\dd x}{\sqrt{2x^2-x+2}}=\frac1{\sqrt2}\int\frac{\dd\left(x-\frac14\right)}{\sqrt{\left(x-\frac14\right)^2+\frac{15}{16}}}.
++\]
++在例\ref{ex:c3-2-12} 的结果中把 $x$ 换成 $\displaystyle x-\frac14$, 取 $\displaystyle a^2=\frac{15}{16}$. 因为 $\displaystyle\left(x-\frac14\right)^2+\frac{15}{16}=x^2-\frac x2+1$, 所以
++\[
++\int\frac{\dd x}{\sqrt{2x^2-x+2}}=\frac1{\sqrt2}\ln\left(x-\frac14+\sqrt{x^2-\frac x2+1}\right)+C.
++\]
++\end{cnsolution}
+ \par\indent\textbf{方法小结:} 第二换元积分法主要用来去根号. 根号里是一次式, 或者像 $1+e^{2x}$ 那样容易解出 $x$ 时, 令整个根式为 $t$. 根号里是 $a^2-x^2$, $x^2+a^2$, $x^2-a^2$ 时, 用三角代换. 换元时 $\dd x$ 也要换, 并写明 $t$ 的范围, 用来去掉开方后的绝对值. 能凑微分的, 先用凑微分法. 例如 $\displaystyle\int x\sqrt{x^2+1}\,\dd x$ 用凑微分法一步就能求出 (例\ref{ex:c3-h2-1b}(8)), 不必作三角代换.
+ \subsection{分部积分法}
+@@ -16186,5 +16294,5 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h2-2a}
+-\textnormal{(选自教材习题3.2第2题(4)(9)(10)(11))} 求下列不定积分:
++\textnormal{(选自教材习题3.2第2题(4)(9)(10)(11), 其中 (10) 为指定作业)} 求下列不定积分:
+ \[
+ \text{(4)}\ \int\frac x{\sin^2x}\,\dd x;\quad\text{(9)}\ \int x^2\ln x\,\dd x;\quad\text{(10)}\ \int\ln\bigl(x+\sqrt{1+x^2}\bigr)\dd x;\quad\text{(11)}\ \int\arctan x\,\dd x.
+@@ -16214,4 +16322,37 @@
+ \[
+ \int\arctan x\,\dd x=x\arctan x-\int\frac x{1+x^2}\,\dd x=x\arctan x-\frac12\ln(1+x^2)+C.
++\]
++\end{cnsolution}
++\begin{example}\label{ex:c3-h2-2c}
++\textnormal{(指定作业: 习题3.2第2题(6)(14))} 求下列不定积分:
++\[
++\text{(6)}\ \int x\tan^2x\,\dd x;\qquad\text{(14)}\ \int\sin x\ln(\tan x)\,\dd x.
++\]
++\end{example}
++\begin{cnsolution}
++(6) 由 3.1 节例\ref{ex:c3-h1-3c}(11), $\tan^2x=\sec^2x-1$, 所以
++\[
++\int x\tan^2x\,\dd x=\int x\sec^2x\,\dd x-\int x\,\dd x.
++\]
++前一个积分中, $x$ 求导后变成 $1$, 所以取 $u=x$, $\dd v=\sec^2x\,\dd x$, 则 $v=\tan x$. 由例\ref{ex:c3-2-3}(2),
++\[
++\int x\sec^2x\,\dd x=x\tan x-\int\tan x\,\dd x=x\tan x+\ln|\cos x|+C_1.
++\]
++所以
++\[
++\int x\tan^2x\,\dd x=x\tan x+\ln|\cos x|-\frac{x^2}2+C.
++\]
++
++(14) 被积函数中有 $\ln(\tan x)$, 所以只在 $\tan x>0$ 的区间上讨论. 被积函数中有对数, 取 $u=\ln(\tan x)$, $\dd v=\sin x\,\dd x$, 则 $v=-\cos x$, 并且
++\[
++\dd u=\frac{\sec^2x}{\tan x}\,\dd x=\frac1{\cos^2x}\cdot\frac{\cos x}{\sin x}\,\dd x=\frac{\dd x}{\sin x\cos x}.
++\]
++$\dd u$ 中分母的 $\cos x$ 与 $v=-\cos x$ 约去, 得
++\[
++\int\sin x\ln(\tan x)\,\dd x=-\cos x\ln(\tan x)-\int(-\cos x)\cdot\frac{\dd x}{\sin x\cos x}=-\cos x\ln(\tan x)+\int\csc x\,\dd x.
++\]
++由例\ref{ex:c3-2-7}(1), 得
++\[
++\int\sin x\ln(\tan x)\,\dd x=-\cos x\ln(\tan x)+\ln|\csc x-\cot x|+C.
+ \]
+ \end{cnsolution}
+@@ -16287,5 +16428,5 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h2-2b}
+-\textnormal{(选自教材习题3.2第2题(13))} 求 $\displaystyle\int\sin(\ln x)\,\dd x$.
++\textnormal{(指定作业: 习题3.2第2题(13))} 求 $\displaystyle\int\sin(\ln x)\,\dd x$.
+ \end{example}
+ \begin{cnsolution}
+@@ -16524,5 +16665,5 @@
+ (4) 逐项积分.
+ \begin{example}\label{ex:c3-h3-1a}
+-\textnormal{(选自教材习题3.3第1题(2)(3)(1))} 求下列不定积分:
++\textnormal{(选自教材习题3.3第1题(2)(3)(1), 其中 (1) 为指定作业)} 求下列不定积分:
+ \[
+ \text{(2)}\ \int\frac{\dd x}{(x+1)(x+2)(x+3)};\qquad\text{(3)}\ \int\frac{\dd x}{x(x+1)^2};\qquad\text{(1)}\ \int\frac{x^3-1}{4x^3-x}\,\dd x.
+@@ -16603,5 +16744,5 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h3-1b}
+-\textnormal{(选自教材习题3.3第1题(4))} 求 $\displaystyle\int\frac{3x-7}{x^3+x^2+4x+4}\,\dd x$.
++\textnormal{(指定作业: 习题3.3第1题(4))} 求 $\displaystyle\int\frac{3x-7}{x^3+x^2+4x+4}\,\dd x$.
+ \end{example}
+ \begin{cnsolution}
+@@ -16663,4 +16804,20 @@
+ \]
+ \end{cnsolution}
++\begin{example}\label{ex:c3-h3-1c}
++\textnormal{(指定作业: 习题3.3第1题(6))} 求 $\displaystyle\int\frac{3x+4}{(x^2+1)^2}\,\dd x$.
++\end{example}
++\begin{cnsolution}
++被积函数已经是第四种最简分式, 不用再分解. 与例\ref{ex:c3-3-2} 中第三个积分的做法一样, 分母中 $x^2+1$ 的导数是 $2x$, 把分子写成 $\displaystyle3x+4=\frac32\cdot2x+4$, 拆成两个积分:
++\[
++\int\frac{3x+4}{(x^2+1)^2}\,\dd x=\frac32\int\frac{\dd(x^2+1)}{(x^2+1)^2}+4\int\frac{\dd x}{(x^2+1)^2}.
++\]
++前一个积分等于 $\displaystyle-\frac1{x^2+1}+C_1$. 后一个就是 3.2 节例\ref{ex:c3-2-15}(2) 中 $a=1$ 时的 $I_2$, 等于 $\displaystyle\frac x{2(x^2+1)}+\frac12\arctan x+C_2$. 所以
++\[
++\begin{aligned}
++\int\frac{3x+4}{(x^2+1)^2}\,\dd x&=-\frac32\cdot\frac1{x^2+1}+4\left(\frac x{2(x^2+1)}+\frac12\arctan x\right)+C\\
++&=\frac{4x-3}{2(x^2+1)}+2\arctan x+C.
++\end{aligned}
++\]
++\end{cnsolution}
+ 把有理函数分解成最简分式, 总能求出它的积分, 但计算往往很长, 有时分母也很难分解. 所以求有理函数的积分时, 先看有没有更简便的办法.
+ \begin{example}\label{ex:c3-3-3}
+@@ -16677,5 +16834,8 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h3-4a}
+-\textnormal{(选自教材习题3.3第4题(5)(6))} 求下列不定积分: (5) $\displaystyle\int\frac{x^2+1}{x^4+1}\,\dd x$; (6) $\displaystyle\int\frac{x^2-1}{x^4+1}\,\dd x$.
++\textnormal{(选自教材习题3.3第4题(5)(6), 其中 (5) 为指定作业)} 求下列不定积分:
++\[
++\text{(5)}\ \int\frac{x^2+1}{x^4+1}\,\dd x;\qquad\text{(6)}\ \int\frac{x^2-1}{x^4+1}\,\dd x.
++\]
+ \end{example}
+ \par\indent\textbf{分析:} 分母 $x^4+1$ 只有四次项和常数项. 分子、分母同除以 $x^2$ 后, 分母成为 $\displaystyle x^2+\frac1{x^2}$, 可以配成完全平方加一个常数:
+@@ -16739,5 +16899,5 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h3-2a}
+-\textnormal{(选自教材习题3.3第2题(2)(4))} 求下列不定积分:
++\textnormal{(选自教材习题3.3第2题(2)(4), 其中 (2) 为指定作业)} 求下列不定积分:
+ \[
+ \text{(2)}\ \int\sin^4x\cos^4x\,\dd x;\qquad\text{(4)}\ \int\frac{\sin^3x}{\sqrt[3]{\cos^4x}}\,\dd x.
+@@ -16761,4 +16921,21 @@
+ \[
+ \int\frac{\sin^3x}{\sqrt[3]{\cos^4x}}\,\dd x=\frac35\sqrt[3]{\cos^5x}+\frac3{\sqrt[3]{\cos x}}+C.
++\]
++\end{cnsolution}
++\begin{example}\label{ex:c3-h3-2c}
++\textnormal{(指定作业: 习题3.3第2题(1)(6))} 求下列不定积分:
++\[
++\text{(1)}\ \int\cos^4x\sin^3x\,\dd x;\qquad\text{(6)}\ \int\cos4x\cos7x\,\dd x.
++\]
++\end{example}
++\begin{cnsolution}
++(1) 正弦的次数 $3$ 是奇数. 分出一个 $\sin x$, 剩下的 $\sin^2x$ 写成 $1-\cos^2x$. 令 $u=\cos x$, 则 $\sin x\,\dd x=-\dd u$, 于是
++\[
++\int\cos^4x\sin^3x\,\dd x=-\int u^4(1-u^2)\,\dd u=-\frac{u^5}5+\frac{u^7}7+C=\frac17\cos^7x-\frac15\cos^5x+C.
++\]
++
++(6) 两个余弦的角不同, 用 3.2 节的积化和差公式, $\displaystyle\cos7x\cos4x=\frac12(\cos11x+\cos3x)$, 所以
++\[
++\int\cos4x\cos7x\,\dd x=\frac12\int(\cos11x+\cos3x)\,\dd x=\frac1{22}\sin11x+\frac16\sin3x+C.
+ \]
+ \end{cnsolution}
+@@ -16842,4 +17019,52 @@
+ \]
+ \end{cnsolution}
++\begin{example}\label{ex:c3-h3-2d}
++\textnormal{(指定作业: 习题3.3第2题(7)(10)和第4题(7))} 求下列不定积分:
++\[
++\text{2(7)}\ \int\frac{\dd x}{4-5\sin x};\qquad\text{2(10)}\ \int\frac{\dd x}{8-4\sin x+7\cos x};\qquad\text{4(7)}\ \int\frac{2-\sin x}{2+\cos x}\,\dd x.
++\]
++\end{example}
++\par\indent\textbf{分析:} 2(7) 与 2(10) 的分母都含有 $\sin x$ 或 $\cos x$ 的一次项, 没有现成的 $\cos x\,\dd x$ 或 $\sin x\,\dd x$ 可以凑. 把 $\sin x$, $\cos x$ 同时变号时被积函数也改变, 所以也不能令 $u=\tan x$, 只能用万能代换. 4(7) 的分母 $2+\cos x$ 的导数是 $-\sin x$, 正好是分子中的一项. 这一部分可以凑微分, 只有剩下的 $\displaystyle\frac2{2+\cos x}$ 要用万能代换.
++\begin{cnsolution}
++2(7) 令 $\displaystyle u=\tan\frac x2$, 则
++\[
++4-5\sin x=4-\frac{10u}{1+u^2}=\frac{4u^2-10u+4}{1+u^2},
++\]
++所以
++\[
++\int\frac{\dd x}{4-5\sin x}=\int\frac{1+u^2}{4u^2-10u+4}\cdot\frac2{1+u^2}\,\dd u=\int\frac{\dd u}{2u^2-5u+2}=\int\frac{\dd u}{(2u-1)(u-2)}.
++\]
++设 $\displaystyle\frac1{(2u-1)(u-2)}=\frac A{u-2}+\frac B{2u-1}$, 去分母得 $1=A(2u-1)+B(u-2)$. 令 $u=2$, 得 $\displaystyle A=\frac13$; 令 $\displaystyle u=\frac12$, 得 $\displaystyle B=-\frac23$. 于是
++\[
++\int\frac{\dd u}{(2u-1)(u-2)}=\frac13\int\frac{\dd u}{u-2}-\frac23\cdot\frac12\int\frac{\dd(2u-1)}{2u-1}=\frac13\ln\left|\frac{u-2}{2u-1}\right|+C.
++\]
++把 $\displaystyle u=\tan\frac x2$ 代回, 得
++\[
++\int\frac{\dd x}{4-5\sin x}=\frac13\ln\left|\frac{\tan\frac x2-2}{2\tan\frac x2-1}\right|+C.
++\]
++
++2(10) 令 $\displaystyle u=\tan\frac x2$, 则分母等于
++\[
++\frac{8(1+u^2)-8u+7(1-u^2)}{1+u^2}=\frac{u^2-8u+15}{1+u^2}=\frac{(u-3)(u-5)}{1+u^2}.
++\]
++$u-3$ 与 $u-5$ 的差是 $2$, 所以 $\displaystyle\frac2{(u-3)(u-5)}=\frac{(u-3)-(u-5)}{(u-3)(u-5)}=\frac1{u-5}-\frac1{u-3}$. 于是
++\[
++\int\frac{\dd x}{8-4\sin x+7\cos x}=\int\frac{2\,\dd u}{(u-3)(u-5)}=\ln\left|\frac{u-5}{u-3}\right|+C=\ln\left|\frac{\tan\frac x2-5}{\tan\frac x2-3}\right|+C.
++\]
++
++4(7) 把分子拆开:
++\[
++\int\frac{2-\sin x}{2+\cos x}\,\dd x=2\int\frac{\dd x}{2+\cos x}+\int\frac{\dd(2+\cos x)}{2+\cos x}=2\int\frac{\dd x}{2+\cos x}+\ln(2+\cos x)+C_1.
++\]
++因为 $2+\cos x>0$, 所以对数里不用写绝对值. 对剩下的积分令 $\displaystyle u=\tan\frac x2$, 则 $\displaystyle2+\cos x=\frac{2(1+u^2)+(1-u^2)}{1+u^2}=\frac{3+u^2}{1+u^2}$, 于是
++\[
++2\int\frac{\dd x}{2+\cos x}=2\int\frac{1+u^2}{3+u^2}\cdot\frac{2\,\dd u}{1+u^2}=4\int\frac{\dd u}{3+u^2}=\frac4{\sqrt3}\arctan\frac u{\sqrt3}+C_2.
++\]
++最后一步用了 3.2 节的公式 (18) ($a=\sqrt3$).
++所以
++\[
++\int\frac{2-\sin x}{2+\cos x}\,\dd x=\frac4{\sqrt3}\arctan\left(\frac1{\sqrt3}\tan\frac x2\right)+\ln(2+\cos x)+C.
++\]
++\end{cnsolution}
+ 万能代换虽然总能用, 但得到的有理函数往往次数较高. 能凑微分或能令 $u=\tan x$ 时, 先用这两种办法. 有些积分还可以先用三角公式变形.
+ \begin{example}\label{ex:c3-h3-2b}
+@@ -16893,5 +17118,19 @@
+ 含有 $x$ 的根式, 又不能化成有理函数的函数, 称为\textbf{无理函数}, 例如 $\sqrt x$, $\displaystyle\frac1{\sqrt{x^2+1}}$. 求它们的积分, 先设法用换元去掉根号, 化成有理函数.
+ 
+-先看根号里是一次式的情形. 被积函数中同时有 $\sqrt x$ 与 $\sqrt[3]x$ 时, 要选一个新变量, 使两个根号都能去掉. 因为 $\sqrt x=x^{\frac12}$, $\sqrt[3]x=x^{\frac13}$, 而 $2$ 与 $3$ 的最小公倍数是 $6$, 所以令 $u=\sqrt[6]x$. 这时 $x=u^6$, $\sqrt x=u^3$, $\sqrt[3]x=u^2$.
++先看根号里是一次式的情形.
++\begin{example}\label{ex:c3-h3-3d}
++\textnormal{(指定作业: 习题3.3第3题(2))} 求 $\displaystyle\int\frac{2+x}{\sqrt[3]{3-x}}\,\dd x$.
++\end{example}
++\begin{cnsolution}
++像 3.2 节例\ref{ex:c3-2-9} 那样, 令 $u=\sqrt[3]{3-x}$, 则 $x=3-u^3$, $\dd x=-3u^2\,\dd u$, 分子 $2+x=5-u^3$. 于是
++\[
++\int\frac{2+x}{\sqrt[3]{3-x}}\,\dd x=\int\frac{5-u^3}u\cdot(-3u^2)\,\dd u=-3\int\bigl(5u-u^4\bigr)\dd u=-\frac{15}2u^2+\frac35u^5+C.
++\]
++把 $u=\sqrt[3]{3-x}$ 代回, 得
++\[
++\int\frac{2+x}{\sqrt[3]{3-x}}\,\dd x=-\frac{15}2(3-x)^{\frac23}+\frac35(3-x)^{\frac53}+C.
++\]
++\end{cnsolution}
++被积函数中同时有 $\sqrt x$ 与 $\sqrt[3]x$ 时, 要选一个新变量, 使两个根号都能去掉. 因为 $\sqrt x=x^{\frac12}$, $\sqrt[3]x=x^{\frac13}$, 而 $2$ 与 $3$ 的最小公倍数是 $6$, 所以令 $u=\sqrt[6]x$. 这时 $x=u^6$, $\sqrt x=u^3$, $\sqrt[3]x=u^2$.
+ \begin{example}\label{ex:c3-h3-3a}
+ \textnormal{(选自教材习题3.3第3题(1))} 求 $\displaystyle\int\frac{\sqrt x-1}{\sqrt[3]x+1}\,\dd x$.
+@@ -17082,5 +17321,5 @@
+ \end{cnsolution}
+ \begin{example}\label{ex:c3-h3-3b}
+-\textnormal{(选自教材习题3.3第3题(4)(8))} 求下列不定积分:
++\textnormal{(选自教材习题3.3第3题(4)(8), 其中 (4) 为指定作业)} 求下列不定积分:
+ \[
+ \text{(4)}\ \int\frac{\dd x}{\sqrt{1-2x-3x^2}};\qquad\text{(8)}\ \int\frac{\sqrt{x^2+2x}}x\,\dd x.
+@@ -17109,9 +17348,34 @@
+ \]
+ \end{cnsolution}
++\begin{example}\label{ex:c3-h3-3e}
++\textnormal{(指定作业: 习题3.3第3题(6)(9))} 求下列不定积分:
++\[
++\text{(6)}\ \int\frac{x+3}{\sqrt{4x^2+4x+3}}\,\dd x;\qquad\text{(9)}\ \int\frac{\dd x}{x-\sqrt{x^2-1}}.
++\]
++\end{example}
++\begin{cnsolution}
++(6) 分子是一次式. 与例\ref{ex:c3-3-8}(3) 一样, 先求根号里的二次式的导数, 得 $8x+4$, 再把分子写成它的倍数加一个常数, $\displaystyle x+3=\frac18(8x+4)+\frac52$. 然后配方, $4x^2+4x+3=(2x+1)^2+\bigl(\sqrt2\bigr)^2$. 又 $\displaystyle\dd x=\frac12\dd(2x+1)$, 于是
++\[
++\begin{aligned}
++\int\frac{x+3}{\sqrt{4x^2+4x+3}}\,\dd x&=\frac18\int\frac{\dd(4x^2+4x+3)}{\sqrt{4x^2+4x+3}}+\frac54\int\frac{\dd(2x+1)}{\sqrt{(2x+1)^2+2}}\\
++&=\frac14\sqrt{4x^2+4x+3}+\frac54\ln\left(2x+1+\sqrt{4x^2+4x+3}\right)+C.
++\end{aligned}
++\]
++后一个积分用了公式 (21) ($a=\sqrt2$); 与例\ref{ex:c3-2-12} 一样, 括号里是正数, 不用写绝对值.
++
++(9) 分母是两项之差, 其中一项是根式. 像分母有理化那样, 分子、分母同乘 $x+\sqrt{x^2-1}$. 因为 $\bigl(x-\sqrt{x^2-1}\bigr)\bigl(x+\sqrt{x^2-1}\bigr)=x^2-(x^2-1)=1$, 所以
++\[
++\int\frac{\dd x}{x-\sqrt{x^2-1}}=\int\bigl(x+\sqrt{x^2-1}\bigr)\dd x=\frac{x^2}2+\int\sqrt{x^2-1}\,\dd x.
++\]
++由公式 (23) (取下面的符号, $a=1$), 得
++\[
++\int\frac{\dd x}{x-\sqrt{x^2-1}}=\frac{x^2}2+\frac x2\sqrt{x^2-1}-\frac12\ln\left|x+\sqrt{x^2-1}\right|+C.
++\]
++\end{cnsolution}
+ \par\indent\textbf{方法小结:} 求无理函数的积分, 先设法去掉根号. 根号里是一次式或两个一次式之商时, 令根式为 $u$. 有几个这样的根式时, 新根式的根指数取各根指数的最小公倍数. 根号里是二次式时, 先配方, 再用公式 (20) 至 (23). 分子是一次式时, 先对根号里的二次式求导, 把分子写成这个导数的倍数加一个常数. 根号外还有因子 $x$ 时, 可以令 $\displaystyle u=\frac1x$.
+ 
+ 本节三类以外的函数没有固定的求法, 要看被积函数的特点, 有时先变形再用 3.2 节的方法.
+ \begin{example}\label{ex:c3-h3-4b}
+-\textnormal{(选自教材习题3.3第4题(2)(4))} 求下列不定积分:
++\textnormal{(指定作业: 习题3.3第4题(2)(4))} 求下列不定积分:
+ \[
+ \text{(2)}\ \int\frac x{1-\cos x}\,\dd x;\qquad\text{(4)}\ \int\frac{\ln x-1}{\ln^2x}\,\dd x.
