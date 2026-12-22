@@ -1,0 +1,52 @@
+%% ANCHOR: \begin{example}\label{ex:c3-h8-9a}
+%% MODE: before
+有时题目只告诉 $f(x)+f(-x)$ 是常数, $f$ 本身不能直接积分. 这时也用例\ref{ex:c3-8-6} 中的换元 $x=-u$.
+\begin{example}\label{ex:c3-e23-28}
+\textnormal{(2023 年秋季期末试题)} 设 $a>0$, $f$ 和 $g$ 在 $[-a,a]$ 上连续, $g$ 是偶函数, 并且对任意 $x\in[-a,a]$, $f(x)+f(-x)=A$ ($A$ 是常数).
+
+(1) 证明 $\displaystyle\int_{-a}^af(x)g(x)\,\dd x=A\int_0^ag(x)\,\dd x$;
+
+(2) 计算 $\displaystyle\int_{-1}^1\ln(1+x^2)\arctan e^x\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} (1) 已知条件中有 $f(-x)$. 与例\ref{ex:c3-8-6} 的证明一样, 用 $0$ 把积分区间分开, 对 $[-a,0]$ 上的积分作换元 $x=-u$, 就会出现 $f(-u)$. 两段都化成 $[0,a]$ 上的积分以后合并, 被积函数中就出现 $f(x)+f(-x)$, 它等于 $A$.
+
+(2) $\ln(1+x^2)$ 是偶函数, 可以作 (1) 中的 $g$. $\arctan e^x$ 的原函数不容易求, 把它作为 $f$, 看 $\arctan e^x+\arctan e^{-x}$ 是不是常数. 像 2.6 节例\ref{ex:c2-6-3} 那样, 证明它的导数为零.
+\begin{cnproof}
+(1) 由 3.6 节对区间的可加性,
+\[
+\int_{-a}^af(x)g(x)\,\dd x=\int_{-a}^0f(x)g(x)\,\dd x+\int_0^af(x)g(x)\,\dd x.
+\]
+对右边第一个积分作换元 $x=-u$. 由平移和对称的命题 (2) 和 $g(-u)=g(u)$,
+\[
+\int_{-a}^0f(x)g(x)\,\dd x=\int_0^af(-u)g(-u)\,\dd u=\int_0^af(-u)g(u)\,\dd u=\int_0^af(-x)g(x)\,\dd x.
+\]
+代入第一个等式, 两个 $[0,a]$ 上的积分合并, 得
+\[
+\int_{-a}^af(x)g(x)\,\dd x=\int_0^a\bigl[f(x)+f(-x)\bigr]g(x)\,\dd x=A\int_0^ag(x)\,\dd x.
+\]
+
+(2) 记 $h(x)=\arctan e^x+\arctan e^{-x}$. 由复合函数的求导法则,
+\[
+h'(x)=\frac{e^x}{1+e^{2x}}+\frac{-e^{-x}}{1+e^{-2x}}.
+\]
+第二项的分子、分母同乘 $e^{2x}$, 成为 $\displaystyle-\frac{e^x}{e^{2x}+1}$, 与第一项相消, 所以 $h'(x)=0$. 由 2.6 节拉格朗日中值定理的推论 (1), $h$ 是常数, 并且
+\[
+h(x)=h(0)=2\arctan1=\frac\pi2.
+\]
+取 $f(x)=\arctan e^x$, $g(x)=\ln(1+x^2)$, $a=1$, $\displaystyle A=\frac\pi2$. 两个函数在 $[-1,1]$ 上连续, $g$ 是偶函数. 由 (1),
+\[
+\int_{-1}^1\ln(1+x^2)\arctan e^x\,\dd x=\frac\pi2\int_0^1\ln(1+x^2)\,\dd x.
+\]
+右边的积分用 3.2 节分部积分法. 取 $u=\ln(1+x^2)$, $v=x$, 得
+\[
+\int\ln(1+x^2)\,\dd x=x\ln(1+x^2)-\int\frac{2x^2}{1+x^2}\,\dd x=x\ln(1+x^2)-2\int\left(1-\frac1{1+x^2}\right)\dd x.
+\]
+所以 $x\ln(1+x^2)-2x+2\arctan x$ 是一个原函数, 于是
+\[
+\int_0^1\ln(1+x^2)\,\dd x=\bigl[x\ln(1+x^2)-2x+2\arctan x\bigr]\Big|_0^1=\ln2-2+\frac\pi2.
+\]
+因此
+\[
+\int_{-1}^1\ln(1+x^2)\arctan e^x\,\dd x=\frac\pi2\left(\ln2-2+\frac\pi2\right)=\frac\pi2\ln2-\pi+\frac{\pi^2}4.
+\]
+\end{cnproof}

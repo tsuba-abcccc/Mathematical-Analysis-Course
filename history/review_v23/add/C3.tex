@@ -1,0 +1,37 @@
+%% ANCHOR: 有些积分本来是通常的定积分, 但在计算过程中出现了广义积分.
+%% MODE: before
+积分下限是 $-\infty$、上限是 $x$ 时, 也要像 3.7 节例\ref{ex:c3-e25-31} 那样, 按 $x$ 所在的段分别写出表达式. 每一段还要先找出要取极限的地方.
+\begin{example}\label{ex:c3-e21-23}
+\textnormal{(2021 年秋季期末试题)} 设
+\[
+f(x)=\begin{cases}\displaystyle\frac1{1+x^2}, & x\le0,\\[3mm] \displaystyle\frac1{\sqrt x(1+x)}, & x>0.\end{cases}
+\]
+对 $x\in(-\infty,+\infty)$, 求 $\displaystyle F(x)=\int_{-\infty}^xf(t)\,\dd t$ 的表达式.
+\end{example}
+\begin{cnsolution}
+分段点是 $0$, 所以按 $x\le0$ 与 $x>0$ 分两种情形. 先找要取极限的地方. 下限是 $-\infty$; 又 $t\to0^+$ 时 $\sqrt t(1+t)\to0$, $f(t)\to+\infty$, 所以 $0$ 是瑕点.
+
+(1) $x\le0$. 在 $(-\infty,x]$ 上 $\displaystyle f(t)=\frac1{1+t^2}$, 连续, 只有下限要取极限. 与例\ref{ex:c3-9-2} 一样, $\arctan t$ 是一个原函数, $\displaystyle\lim_{t\to-\infty}\arctan t=-\frac\pi2$, 所以
+\[
+F(x)=\arctan t\Big|_{-\infty}^x=\arctan x-\left(-\frac\pi2\right)=\arctan x+\frac\pi2.
+\]
+
+(2) $x>0$. 积分区间 $(-\infty,x]$ 上有两处要取极限, 即 $-\infty$ 和瑕点 $0$, 所以用 $0$ 把它分成两段:
+\[
+F(x)=\int_{-\infty}^0f(t)\,\dd t+\int_0^x\frac{\dd t}{\sqrt t(1+t)}.
+\]
+由 (1), 第一段等于 $\displaystyle F(0)=\frac\pi2$. 第二段以 $0$ 为瑕点. 先求原函数. 因为 $\displaystyle\frac{\dd t}{\sqrt t}=2\,\dd\bigl(\sqrt t\bigr)$, $t=\bigl(\sqrt t\bigr)^2$, 用凑微分法得
+\[
+\int\frac{\dd t}{\sqrt t(1+t)}=2\int\frac{\dd\bigl(\sqrt t\bigr)}{1+\bigl(\sqrt t\bigr)^2}=2\arctan\sqrt t+C.
+\]
+原函数 $2\arctan\sqrt t$ 在 $[0,x]$ 上连续, 与例\ref{ex:c3-9-8} 一样直接代入:
+\[
+\int_0^x\frac{\dd t}{\sqrt t(1+t)}=2\arctan\sqrt t\Big|_0^x=2\arctan\sqrt x.
+\]
+两段都收敛, 所以 $\displaystyle F(x)=\frac\pi2+2\arctan\sqrt x$.
+
+因此
+\[
+F(x)=\begin{cases}\displaystyle\arctan x+\frac\pi2, & x\le0,\\[3mm] \displaystyle\frac\pi2+2\arctan\sqrt x, & x>0.\end{cases}
+\]
+\end{cnsolution}

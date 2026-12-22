@@ -1,0 +1,20 @@
+%% ANCHOR: \subsection{沃利斯公式}
+%% MODE: before
+被积函数中的 $f$ 是变限积分时, $f$ 一般求不出表达式, 但它的导数可以由变限积分的求导公式直接写出. 这时取 $u=f(x)$, 分部积分以后, $f$ 就换成了 $f'$.
+\begin{example}\label{ex:c3-8-vl}
+设 $\displaystyle f(x)=\int_1^{x^2}\frac{\sin t}t\,\dd t$, 求 $\displaystyle\int_0^1xf(x)\,\dd x$.
+\end{example}
+\begin{cnsolution}
+$\displaystyle\frac{\sin t}t$ 在 $t=0$ 处没有定义. 由第一个重要极限, 补充定义它在 $0$ 处的值为 $1$, 它就在 $(-\infty,+\infty)$ 上连续, $f(x)$ 对一切 $x$ 都有意义. 3.2 节说过 $\displaystyle\int\frac{\sin x}x\,\dd x$ 积不出, 所以 $f$ 求不出表达式, 不能取 $\dd v=f(x)\,\dd x$, 那样要先求 $f$ 的原函数. 而由变限积分的求导公式, 当 $x\ne0$ 时
+\[
+f'(x)=\frac{\sin x^2}{x^2}\cdot2x=\frac{2\sin x^2}x,
+\]
+$x=0$ 时, 被积函数在 $0$ 处的值是 $1$, 所以 $f'(0)=1\cdot(2\cdot0)=0$. 于是取 $u=f(x)$, $\displaystyle\dd v=x\,\dd x=\dd\left(\frac{x^2}2\right)$. 由定理\ref{thm:c3-8-parts},
+\[
+\int_0^1xf(x)\,\dd x=\frac{x^2}2f(x)\Big|_0^1-\int_0^1\frac{x^2}2f'(x)\,\dd x.
+\]
+积分下限是 $1$, 所以 $\displaystyle f(1)=\int_1^1\frac{\sin t}t\,\dd t=0$; 又 $x=0$ 时 $\displaystyle\frac{x^2}2=0$, 所以第一项为 $0$. 当 $x\ne0$ 时 $\displaystyle\frac{x^2}2f'(x)=x\sin x^2$, $x=0$ 时两边都是 $0$. 于是
+\[
+\int_0^1xf(x)\,\dd x=-\int_0^1x\sin x^2\,\dd x=-\frac12\int_0^1\sin x^2\,\dd(x^2)=\frac12\cos x^2\Big|_0^1=\frac{\cos1-1}2.
+\]
+\end{cnsolution}

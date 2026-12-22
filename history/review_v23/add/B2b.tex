@@ -1,0 +1,27 @@
+%% ANCHOR: 有些积分用分部积分以后, 右边又出现原来的积分. 例如记 $\displaystyle I=\int e^x\sin x\,\dd x$. 取 $u=\sin x$, $\dd v=e^x\,\dd x$, 得
+%% MODE: before
+3.1 节例\ref{ex:c3-e25-12} 由 $f'(\cos^2x)$ 求 $f$. 同类的题目中, 求出 $f'$ 的表达式以后, 有时要用分部积分法求 $f$.
+\begin{example}\label{ex:c3-e24-25}
+\textnormal{(2024 年秋季期末试题)} 设 $f'(\ln x)=1+x^2\ln x$, 并且 $f(0)=1$. 求 $f(x)$.
+\end{example}
+\begin{cnsolution}
+与 3.1 节例\ref{ex:c3-e25-12} 一样, 先求出 $f'$ 的表达式. $f'$ 的自变量是 $\ln x$, 所以令 $t=\ln x$, 则 $x=e^t$, $x^2=e^{2t}$. 代入已知的等式, 得
+\[
+f'(t)=1+te^{2t}.
+\]
+$x$ 取遍 $(0,+\infty)$ 时, $t=\ln x$ 取遍全体实数, 所以这个式子对每个实数 $t$ 都成立.
+
+再求 $f'(t)$ 的不定积分. 第二项是多项式 $t$ 与 $e^{2t}$ 的乘积, 用分部积分法. 取 $u=t$, $\dd v=e^{2t}\,\dd t$, 则 $\displaystyle v=\frac12e^{2t}$,
+\[
+\int te^{2t}\,\dd t=\frac12te^{2t}-\frac12\int e^{2t}\,\dd t=\frac12te^{2t}-\frac14e^{2t}+C_1.
+\]
+$f$ 是 $f'$ 的一个原函数, 所以
+\[
+f(t)=t+\frac12te^{2t}-\frac14e^{2t}+C.
+\]
+由 $f(0)=1$, 得 $\displaystyle-\frac14+C=1$, 所以 $\displaystyle C=\frac54$. 把自变量写成 $x$, 得
+\[
+f(x)=x+\frac12xe^{2x}-\frac14e^{2x}+\frac54.
+\]
+\end{cnsolution}
+

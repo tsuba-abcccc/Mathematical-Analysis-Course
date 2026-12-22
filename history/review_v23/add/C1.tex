@@ -1,0 +1,55 @@
+%% ANCHOR: 牛顿-莱布尼茨公式也可以用来证明含有积分的等式. 设 $g$ 连续. 要证明 $\displaystyle\int_0^xg(u)\,\dd u=F(x)$, 只要验证 $F'(x)=g(x)$ 并且 $F(0)=0$. 这是因为由牛顿-莱布尼茨公式, 左边等于 $F(x)-F(0)$.
+%% MODE: before
+由变限积分给出的函数, 也可以像 2.6 节、2.9 节那样用导数讨论单调性、极值和最值. 它的导数由原函数存在定理直接写出, 不必先求出积分; 要算函数值时, 再用牛顿-莱布尼茨公式.
+\begin{example}\label{ex:c3-e22-22}
+\textnormal{(2020 年、2022 年、2024 年秋季期末试题)} (1) 求函数 $\displaystyle y=\int_0^xt(t-1)\,\dd t$ 的极小值;
+
+(2) 设 $\displaystyle F(x)=\int_1^x\left(2-\frac1{\sqrt t}\right)\dd t$ ($x>0$), 求 $F$ 的单调减少区间;
+
+(3) 求函数 $\displaystyle I(x)=\int_e^x\frac{\ln t}{t^2-2t+1}\,\dd t$ 在区间 $[e,e^2]$ 上的最大值.
+\end{example}
+\begin{cnsolution}
+三个函数都是积分上限函数, 被积函数在所讨论的区间上连续. 所以先由原函数存在定理写出导数, 再看导数的符号. (1) 也可以先积出 $\displaystyle y=\frac{x^3}3-\frac{x^2}2$ 再求导; (3) 的被积函数的原函数比较繁, 先求导判断单调性, 只在最后算一个定积分, 计算少得多.
+
+(1) $t(t-1)$ 在 $(-\infty,+\infty)$ 上连续, 由原函数存在定理, $y'=x(x-1)$. 驻点是 $x=0$ 和 $x=1$. 当 $x<0$ 时 $y'>0$, 当 $0<x<1$ 时 $y'<0$, 当 $x>1$ 时 $y'>0$. 由 2.9 节第一充分判别法 (定理\ref{thm:c2-9-first}), $x=0$ 是极大点, $x=1$ 是极小点. 极小值是
+\[
+y(1)=\int_0^1(t^2-t)\,\dd t=\left(\frac{t^3}3-\frac{t^2}2\right)\Big|_0^1=\frac13-\frac12=-\frac16.
+\]
+
+(2) $\displaystyle2-\frac1{\sqrt t}$ 在 $(0,+\infty)$ 上连续, 由原函数存在定理,
+\[
+F'(x)=2-\frac1{\sqrt x}.
+\]
+$F'(x)<0$ 就是 $\displaystyle\sqrt x<\frac12$, 即 $\displaystyle0<x<\frac14$; 当 $\displaystyle x>\frac14$ 时 $F'(x)>0$. $F$ 在 $\displaystyle\frac14$ 处连续, 与 2.6 节例\ref{ex:c2-6-7} 一样, 分点可以并入相邻的区间. 由定理\ref{thm:c2-6-mono}, $F$ 在 $\displaystyle\left(0,\frac14\right]$ 上严格单调减少, 在 $\displaystyle\left[\frac14,+\infty\right)$ 上严格单调增加. 所以单调减少区间是 $\displaystyle\left(0,\frac14\right]$.
+
+(3) 分母 $t^2-2t+1=(t-1)^2$ 在 $[e,e^2]$ 上不为零, 被积函数连续. 由原函数存在定理,
+\[
+I'(x)=\frac{\ln x}{(x-1)^2}.
+\]
+当 $e\le x\le e^2$ 时 $\ln x\ge1$, 所以 $I'(x)>0$. 由定理\ref{thm:c2-6-mono}, $I$ 在 $[e,e^2]$ 上严格单调增加, 最大值是 $I(e^2)$.
+
+下面求 $\displaystyle I(e^2)=\int_e^{e^2}\frac{\ln t}{(t-1)^2}\,\dd t$. 被积函数中有对数函数, 与 3.2 节分部积分法一样, 取 $u=\ln t$, $\displaystyle\dd v=\frac{\dd t}{(t-1)^2}=\dd\left(-\frac1{t-1}\right)$, 先求不定积分:
+\[
+\int\frac{\ln t}{(t-1)^2}\,\dd t=-\frac{\ln t}{t-1}+\int\frac1{t-1}\cdot\frac1t\,\dd t.
+\]
+把分子的 $1$ 写成 $t-(t-1)$, 得
+\[
+\frac1{t(t-1)}=\frac{t-(t-1)}{t(t-1)}=\frac1{t-1}-\frac1t.
+\]
+当 $t>1$ 时, 它的一个原函数是 $\ln(t-1)-\ln t$. 所以
+\[
+G(t)=-\frac{\ln t}{t-1}+\ln(t-1)-\ln t
+\]
+是被积函数在 $[e,e^2]$ 上的一个原函数. 它在两个端点处的值是
+\[
+G(e^2)=-\frac2{e^2-1}+\ln(e^2-1)-2,\qquad G(e)=-\frac1{e-1}+\ln(e-1)-1.
+\]
+由牛顿-莱布尼茨公式, 把两式相减, 并把分式与分式、对数与对数放在一起:
+\[
+I(e^2)=G(e^2)-G(e)=\left(\frac1{e-1}-\frac2{e^2-1}\right)+\bigl[\ln(e^2-1)-\ln(e-1)\bigr]-1.
+\]
+因为 $e^2-1=(e-1)(e+1)$, 第一个括号等于 $\displaystyle\frac{(e+1)-2}{(e-1)(e+1)}=\frac1{e+1}$, 方括号等于 $\ln(e+1)$. 所以最大值是
+\[
+I(e^2)=\frac1{e+1}+\ln(1+e)-1=\ln(1+e)-\frac e{1+e}.
+\]
+\end{cnsolution}

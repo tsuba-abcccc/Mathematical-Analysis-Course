@@ -1,0 +1,35 @@
+%% ANCHOR: \begin{example}\label{ex:c3-h9-4}
+%% MODE: before
+与 3.8 节例\ref{ex:c3-8-vl} 一样, 只知道 $f$ 的导数时, 取 $u=f(x)$ 分部积分. 用于广义积分时, 还要求出端点项的极限.
+\begin{example}\label{ex:c3-e20-25}
+\textnormal{(2020 年秋季期末试题)} 设 $f'(x)=e^{-x^2}$, 并且 $\displaystyle\lim_{x\to+\infty}f(x)=0$. 求 $\displaystyle\int_0^{+\infty}x^2f(x)\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} 3.2 节说过 $\displaystyle\int e^{-x^2}\,\dd x$ 积不出, 所以 $f$ 求不出表达式, 但已知 $f'(x)=e^{-x^2}$. 取 $u=f(x)$, $\displaystyle\dd v=x^2\,\dd x=\dd\left(\frac{x^3}3\right)$, 分部积分后 $f$ 换成 $f'$, 剩下的积分 $\displaystyle\int x^3e^{-x^2}\,\dd x$ 可以求出. 按本小节分部积分的说明, 还要看端点项 $\displaystyle\frac{x^3}3f(x)$ 在 $x\to+\infty$ 时有没有极限. 这是 $\infty\cdot0$ 型, 化成 $\displaystyle\frac00$ 型以后用洛必达法则, 分子求导时 $f$ 也换成了 $f'$.
+\begin{cnsolution}
+$f'(x)=e^{-x^2}$ 在 $[0,+\infty)$ 上连续. 取 $u=f(x)$, $\displaystyle v=\frac{x^3}3$.
+
+(1) 求端点项的极限. $x\to+\infty$ 时 $f(x)\to0$, $x^3\to+\infty$. 把 $x^3f(x)$ 写成 $\displaystyle\frac{f(x)}{x^{-3}}$, 是 $\displaystyle\frac00$ 型. 分母的导数 $-3x^{-4}\ne0$, 由洛必达法则,
+\[
+\lim_{x\to+\infty}x^3f(x)=\lim_{x\to+\infty}\frac{f(x)}{x^{-3}}\overset{0/0}{=}\lim_{x\to+\infty}\frac{e^{-x^2}}{-3x^{-4}}=-\frac13\lim_{x\to+\infty}\frac{x^4}{e^{x^2}}.
+\]
+令 $s=x^2$, 则 $x\to+\infty$ 时 $s\to+\infty$, 并且 $\displaystyle\frac{x^4}{e^{x^2}}=\frac{s^2}{e^s}$. 由 2.7 节例\ref{ex:c2-7-5} ($\mu=2$, $a=e$), 它趋于 $0$. 所以 $\displaystyle\lim_{x\to+\infty}\frac{x^3}3f(x)=0$. 又 $x=0$ 时 $\displaystyle\frac{x^3}3f(x)=0$, 所以端点项 $\displaystyle\frac{x^3}3f(x)\Big|_0^{+\infty}=0$.
+
+(2) 求剩下的积分 $\displaystyle\int_0^{+\infty}\frac{x^3}3e^{-x^2}\,\dd x$. 先求不定积分. 因为 $\displaystyle x\,\dd x=\frac12\dd(x^2)$, 令 $s=x^2$, 得
+\[
+\int x^3e^{-x^2}\,\dd x=\frac12\int se^{-s}\,\dd s.
+\]
+再分部积分, 取 $u=s$, $\dd v=e^{-s}\,\dd s=\dd(-e^{-s})$:
+\[
+\int se^{-s}\,\dd s=-se^{-s}+\int e^{-s}\,\dd s=-(s+1)e^{-s}+C.
+\]
+所以 $\displaystyle-\frac12(x^2+1)e^{-x^2}$ 是 $x^3e^{-x^2}$ 的一个原函数. $x\to+\infty$ 时 $s\to+\infty$, 由例\ref{ex:c2-7-5}, $\displaystyle(x^2+1)e^{-x^2}=\frac s{e^s}+\frac1{e^s}\to0$; $x=0$ 时它等于 $1$. 于是
+\[
+\int_0^{+\infty}x^3e^{-x^2}\,\dd x=-\frac12(x^2+1)e^{-x^2}\Big|_0^{+\infty}=0-\left(-\frac12\right)=\frac12.
+\]
+
+(3) 端点项有极限, 右边的积分收敛, 由本小节分部积分的说明, 原广义积分收敛, 并且
+\[
+\int_0^{+\infty}x^2f(x)\,\dd x=\frac{x^3}3f(x)\Big|_0^{+\infty}-\frac13\int_0^{+\infty}x^3e^{-x^2}\,\dd x=0-\frac13\cdot\frac12=-\frac16.
+\]
+\end{cnsolution}
+由 $f'(x)>0$ 和 $\displaystyle\lim_{x\to+\infty}f(x)=0$, $f$ 严格单调增加, 趋于 $0$, 所以 $f(x)<0$. 积分是负数, 与结果相符.

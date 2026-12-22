@@ -1,0 +1,36 @@
+%% ANCHOR: \begin{example}\label{ex:c3-7-9}
+%% MODE: before
+求乘积的极限时, 先取对数, 把乘积化成和式.
+\begin{example}\label{ex:c3-e24-12}
+\textnormal{(据 2024 年秋季期末试题改编)} 把极限
+\[
+\lim_{n\to\infty}\ln\left[\left(1+\frac1n\right)^2\left(1+\frac2n\right)^2\cdots\left(1+\frac nn\right)^2\right]^{\frac1n}
+\]
+写成定积分, 并求出它的值.
+\end{example}
+\par\indent\textbf{分析:} 极限号后面是乘积的对数. 幂的对数等于指数乘以底数的对数, 积的对数等于对数之和, 所以它就是和式
+\[
+\frac1n\left[2\ln\left(1+\frac1n\right)+2\ln\left(1+\frac2n\right)+\cdots+2\ln\left(1+\frac nn\right)\right].
+\]
+提出因子 $\displaystyle\frac1n$ 后, 第 $k$ 项是 $\displaystyle2\ln\left(1+\frac kn\right)$, 可以像例\ref{ex:c3-h7-11} 那样取 $f(x)=2\ln(1+x)$.
+\begin{cnsolution}
+记 $f(x)=2\ln(1+x)$, 它在 $[0,1]$ 上连续, 因而可积. 由对数的运算性质,
+\[
+\ln\left[\left(1+\frac1n\right)^2\cdots\left(1+\frac nn\right)^2\right]^{\frac1n}=\frac1n\left[f\left(\frac1n\right)+f\left(\frac2n\right)+\cdots+f\left(\frac nn\right)\right].
+\]
+所以所求极限等于 $\displaystyle\int_0^12\ln(1+x)\,\dd x$. 用 3.2 节分部积分法, 把 $\dd x$ 写成 $\dd(1+x)$, 取 $u=\ln(1+x)$, $v=1+x$, 得
+\[
+\int\ln(1+x)\,\dd x=(1+x)\ln(1+x)-\int(1+x)\cdot\frac1{1+x}\,\dd x=(1+x)\ln(1+x)-x+C.
+\]
+于是
+\[
+\int_0^12\ln(1+x)\,\dd x=2\bigl[(1+x)\ln(1+x)-x\bigr]\Big|_0^1=2(2\ln2-1)=4\ln2-2.
+\]
+
+也可以把 $\displaystyle1+\frac kn$ 看作一个整体. $\displaystyle1+\frac1n,1+\frac2n,\ldots,1+\frac nn$ 是把 $[1,2]$ 分成 $n$ 等份后各小区间的右端点, 每个小区间长 $\displaystyle\frac1n$. 所以上面的和式也是 $2\ln x$ 在 $[1,2]$ 上的积分和. 由本小节开头所说的结论, 所求极限也等于 $\displaystyle2\int_1^2\ln x\,\dd x$. 由 3.2 节例\ref{ex:c3-2-15}, $x\ln x-x$ 是 $\ln x$ 的一个原函数, 所以
+\[
+2\int_1^2\ln x\,\dd x=2(x\ln x-x)\Big|_1^2=2\bigl[(2\ln2-2)-(0-1)\bigr]=4\ln2-2,
+\]
+结果相同.
+\end{cnsolution}
+同一个极限可以写成不同的定积分, 但被积函数和积分区间要一起变. 被积函数写成 $2\ln(1+x)$ 时, 积分区间是 $[0,1]$; 写成 $2\ln x$ 时, 积分区间是 $[1,2]$. 写成 $\displaystyle2\int_1^2\ln(1+x)\,\dd x$ 就错了, 它把两种写法混在了一起.

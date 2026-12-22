@@ -3552,6 +3552,54 @@ t=\frac{x+a}{x-a}-1=\frac{(x+a)-(x-a)}{x-a}=\frac{2a}{x-a},
 \]
 由 $e^{2a}=9$ 得 $2a=\ln9=2\ln3$, 即 $a=\ln3$.
 \end{cnsolution}
+
+\begin{example}\label{ex:c1-e20-1}
+\textnormal{(据 2020 年秋季期末试题改编)} (1) 对固定的实数 $x$, 求 $\displaystyle\lim_{n\to\infty}\cos\frac x2\cos\frac x4\cdots\cos\frac x{2^n}$;
+
+(2) 设 $\displaystyle f(x)=\lim_{n\to\infty}x\cos x\cos\frac x2\cos\frac x4\cdots\cos\frac x{2^n}$ ($x>0$), 证明 $\displaystyle f(x)=\frac12\sin2x$.
+\end{example}
+\par\indent\textbf{分析:} 这里变化的是 $n$, $x$ 是固定的数. 记
+\[
+P_n=\cos\frac x2\cos\frac x4\cdots\cos\frac x{2^n}.
+\]
+$P_n$ 是 $n$ 个因子的积, 因子的个数随 $n$ 增加. 积的法则只用于个数固定的几个因子, 所以不能对每个因子分别求极限. 要先把 $P_n$ 化成只有几个因子的式子.
+
+各因子的角从左到右依次减半, 由此想到二倍角公式 $\sin2\alpha=2\sin\alpha\cos\alpha$, 即
+\[
+\sin\alpha\cos\alpha=\frac12\sin2\alpha.
+\]
+同角的正弦与余弦相乘, 等于角加倍的正弦的一半. 先看 $n=2$. 乘以角最小的正弦 $\displaystyle\sin\frac x4$, 用两次二倍角公式, 得
+\[
+\cos\frac x2\cos\frac x4\sin\frac x4=\cos\frac x2\cdot\frac12\sin\frac x2=\frac14\sin x.
+\]
+每用一次公式, 就少一个余弦因子, 正弦的角加倍, 前面多一个因子 $\displaystyle\frac12$. 一般的 $n$ 也是这样. 乘以 $\displaystyle\sin\frac x{2^n}$ 后, 从最后一个因子起依次用 $n$ 次公式, 余弦因子全部消去, 得到 $\displaystyle\frac1{2^n}\sin x$. 再除以 $\displaystyle\sin\frac x{2^n}$, 分母 $\displaystyle2^n\sin\frac x{2^n}$ 中正弦的角是 $\displaystyle\frac x{2^n}$, 它趋于零, 可以用第一个重要极限.
+\begin{cnsolution}
+(1) 若 $x=0$, 每个因子都是 $1$, 极限为 $1$.
+
+设 $x\ne0$. 当 $2^n>|x|$ 时, $\displaystyle0<\left|\frac x{2^n}\right|<1<\pi$, 所以 $\displaystyle\sin\frac x{2^n}\ne0$. 从最后一个因子起依次用二倍角公式, 得
+\[
+\begin{aligned}
+P_n\sin\frac x{2^n}&=\cos\frac x2\cdots\cos\frac x{2^{n-1}}\cdot\frac12\sin\frac x{2^{n-1}}\\
+&=\cos\frac x2\cdots\cos\frac x{2^{n-2}}\cdot\frac14\sin\frac x{2^{n-2}}\\
+&=\cdots=\frac1{2^n}\sin x.
+\end{aligned}
+\]
+记 $\displaystyle u_n=\frac x{2^n}$, 则 $\displaystyle2^n=\frac x{u_n}$, $\sin u_n\ne0$. 两边除以 $\sin u_n$, 得
+\[
+P_n=\frac{\sin x}{2^n\sin u_n}=\frac{\sin x}x\cdot\frac{u_n}{\sin u_n}.
+\]
+因为 $\displaystyle u_n=x\left(\frac12\right)^n$, 由 1.2 节例\ref{ex:h12-4}, $\displaystyle\left(\frac12\right)^n\to0$, 所以 $u_n\to0$, 并且 $u_n\ne0$. 由第一个重要极限及海涅定理, $\displaystyle\frac{\sin u_n}{u_n}\to1$. 于是
+\[
+\lim_{n\to\infty}P_n=\frac{\sin x}x\cdot\frac1{\displaystyle\lim_{n\to\infty}\frac{\sin u_n}{u_n}}=\frac{\sin x}x.
+\]
+所以所求极限在 $x\ne0$ 时等于 $\displaystyle\frac{\sin x}x$, 在 $x=0$ 时等于 $1$.
+
+(2) $x\cos x$ 与 $n$ 无关. 当 $x>0$ 时, 由 (1) 及积的法则,
+\[
+f(x)=x\cos x\cdot\lim_{n\to\infty}P_n=x\cos x\cdot\frac{\sin x}x=\sin x\cos x=\frac12\sin2x.
+\]
+\end{cnsolution}
+
 \section{无穷小和无穷大}
 1.6 节求过
 \[
@@ -9319,6 +9367,60 @@ F'(\xi)=e^{g(\xi)}\bigl[f'(\xi)+g'(\xi)f(\xi)\bigr]=0.
 由 $e^{g(\xi)}>0$ 得 $f'(\xi)+g'(\xi)f(\xi)=0$.
 \end{cnproof}
 
+\begin{example}\label{ex:c2-e20-1}
+\textnormal{(2020 年秋季期末试题)} 设 $f\in C[0,1]$, 在 $(0,1)$ 内可导, $f(0)=f(1)=0$, 并且 $\displaystyle\lim_{x\to\frac12}\frac{f(x)-1}{\left(x-\frac12\right)^2}=1$. 证明:
+
+(1) $f$ 在 $[0,1]$ 上的最大值大于 $1$;
+
+(2) 存在 $\eta\in(0,1)$, 使 $f(\eta)=\eta$;
+
+(3) 对任意实数 $\lambda$, 存在 $\xi\in(0,\eta)$, 使 $f'(\xi)-\lambda\bigl(f(\xi)-\xi\bigr)=1$.
+\end{example}
+\par\indent\textbf{分析:} (1) 条件只有一个极限. 分母 $\displaystyle\left(x-\frac12\right)^2$ 趋于零, 而商有极限, 所以分子 $f(x)-1$ 也趋于零. 由 $f$ 连续得 $\displaystyle f\left(\frac12\right)=1$. 这只说明最大值不小于 $1$. 要找函数值大于 $1$ 的点, 还要用到极限值 $1$ 是正数. 由保号性, 在 $\displaystyle\frac12$ 附近 (不含 $\displaystyle\frac12$) 商为正, 而分母为正, 所以 $f(x)>1$.
+
+(2) $f(\eta)=\eta$ 就是 $f(\eta)-\eta=0$, 所以找函数 $\varphi(x)=f(x)-x$ 的零点. $\varphi(1)=-1<0$. 由 (1) 中的 $\displaystyle f\left(\frac12\right)=1$, $\displaystyle\varphi\left(\frac12\right)=\frac12>0$. 在 $\displaystyle\left[\frac12,1\right]$ 上用零点定理.
+
+(3) 要证存在一点使含导数的等式成立, 想到罗尔定理. 把要证的等式写成
+\[
+\bigl(f'(\xi)-1\bigr)-\lambda\bigl(f(\xi)-\xi\bigr)=0.
+\]
+用 (2) 中的 $\varphi$, 有 $\varphi'(x)=f'(x)-1$, 所以等式就是 $\varphi'(\xi)-\lambda\varphi(\xi)=0$.
+
+这与例\ref{ex:c2-h6-11} 中的方程 $f'(x)+g'(x)f(x)=0$ 形式相同, 其中 $f$ 换成 $\varphi$, $g'(x)=-\lambda$. 按那里的做法, 取 $g(x)=-\lambda x$, 令
+\[
+F(x)=e^{-\lambda x}\varphi(x),\qquad F'(x)=e^{-\lambda x}\bigl(\varphi'(x)-\lambda\varphi(x)\bigr).
+\]
+罗尔定理还要求 $F$ 在区间两端的值相等. $\varphi$ 有两个零点, 即 $\varphi(0)=f(0)-0=0$ 与 (2) 中的 $\varphi(\eta)=0$, 所以在 $[0,\eta]$ 上用罗尔定理.
+\begin{cnproof}
+(1) 当 $\displaystyle x\ne\frac12$ 时,
+\[
+f(x)-1=\frac{f(x)-1}{\left(x-\frac12\right)^2}\cdot\left(x-\frac12\right)^2.
+\]
+令 $\displaystyle x\to\frac12$, 由积的法则, 右端趋于 $1\cdot0=0$, 所以 $\displaystyle\lim_{x\to\frac12}f(x)=1$. 又 $f$ 在 $\displaystyle\frac12$ 连续, 所以 $\displaystyle f\left(\frac12\right)=1$.
+
+已知的极限 $1$ 是正数. 由保号性, 存在 $\delta>0$, 使 $\displaystyle0<\left|x-\frac12\right|<\delta$ 时
+\[
+\frac{f(x)-1}{\left(x-\frac12\right)^2}>0.
+\]
+取 $\displaystyle x_0\in\left(\frac12,1\right)$, 使 $\displaystyle x_0-\frac12<\delta$. 这时分母为正, 所以 $f(x_0)>1$. 由最值定理, $f$ 在 $[0,1]$ 上有最大值 $M$, 并且 $M\ge f(x_0)>1$.
+
+(2) 令 $\varphi(x)=f(x)-x$, 则 $\varphi\in C[0,1]$. 由 (1),
+\[
+\varphi\left(\frac12\right)=1-\frac12=\frac12>0,\qquad\varphi(1)=0-1=-1<0.
+\]
+由零点定理, 存在 $\displaystyle\eta\in\left(\frac12,1\right)\subseteq(0,1)$, 使 $\varphi(\eta)=0$, 即 $f(\eta)=\eta$.
+
+(3) 设 $\lambda$ 是任意实数. 令 $F(x)=e^{-\lambda x}\varphi(x)=e^{-\lambda x}\bigl(f(x)-x\bigr)$. 则 $F$ 在 $[0,\eta]$ 上连续, 在 $(0,\eta)$ 内可导, 并且
+\[
+F(0)=e^0\bigl(f(0)-0\bigr)=0,\qquad F(\eta)=e^{-\lambda\eta}\bigl(f(\eta)-\eta\bigr)=0.
+\]
+由罗尔定理, 存在 $\xi\in(0,\eta)$, 使
+\[
+F'(\xi)=-\lambda e^{-\lambda\xi}\bigl(f(\xi)-\xi\bigr)+e^{-\lambda\xi}\bigl(f'(\xi)-1\bigr)=e^{-\lambda\xi}\Bigl[f'(\xi)-1-\lambda\bigl(f(\xi)-\xi\bigr)\Bigr]=0.
+\]
+由 $e^{-\lambda\xi}>0$ 得 $f'(\xi)-1-\lambda\bigl(f(\xi)-\xi\bigr)=0$, 即 $f'(\xi)-\lambda\bigl(f(\xi)-\xi\bigr)=1$.
+\end{cnproof}
+
 罗尔定理要求 $f(a)=f(b)$. 下面看两端的函数值不相等时的情形. 以后把连接曲线上两点的线段称为曲线的\textbf{弦}.
 
 以 $f(x)=\sqrt x$ 在 $[0,4]$ 上为例. 下图中, 弦 $AB$ 连接曲线的两个端点 $A(0,0)$ 与 $B(4,2)$, 斜率为 $\displaystyle\frac12$. 切线与弦 $AB$ 平行的点, 就是导数等于 $\displaystyle\frac12$ 的点. 由
@@ -9668,6 +9770,54 @@ $k$ 是常数, 要证的等式去分母后成为 $f'(\xi)-kg'(\xi)=0$, 左端是
 \]
 因为 $f'(\eta)\ne0$, 两边除以 $f'(\eta)$ 再乘以 $e^\xi$, 就得到所证等式.
 \end{cnproof}
+
+\begin{example}\label{ex:c2-e24-1}
+\textnormal{(2024 年秋季期末试题)} 设 $f\in C[0,1]$, 在 $(0,1)$ 内可导, $f(0)=0$, $f(1)=1$, 常数 $a>0$, $b>0$. 证明:
+
+(1) 存在 $\xi\in(0,1)$, 使 $\displaystyle f(\xi)=\frac a{a+b}$;
+
+(2) 存在 $\eta,\zeta\in(0,1)$, $\eta\ne\zeta$, 使 $\displaystyle\frac a{f'(\eta)}+\frac b{f'(\zeta)}=a+b$.
+\end{example}
+\par\indent\textbf{分析:} (1) 因为 $\displaystyle0<\frac a{a+b}<1$, 这个数介于 $f(0)=0$ 与 $f(1)=1$ 之间, 用介值定理.
+
+(2) 等式中有两点处的导数值 $f'(\eta)$ 与 $f'(\zeta)$, 已知的是函数值 $f(0)$ 与 $f(1)$, 所以想到拉格朗日中值定理. 与例\ref{ex:c2-6-5} 不同, 这里要求 $\eta\ne\zeta$. 如果在整个 $[0,1]$ 上用中值定理, 得到 $f'(\eta)=f(1)-f(0)=1$, 取 $\zeta=\eta$, 等式就成立, 但不满足 $\eta\ne\zeta$. 要得到两个不同的点, 就取一个分点 $c\in(0,1)$, 在 $[0,c]$ 与 $[c,1]$ 上各用一次. 这时 $\eta<c<\zeta$, 两点一定不同.
+
+在两段上分别用中值定理, 得
+\[
+f(c)-f(0)=f'(\eta)c,\qquad f(1)-f(c)=f'(\zeta)(1-c),
+\]
+所以 $\displaystyle f'(\eta)=\frac{f(c)}c$, $\displaystyle f'(\zeta)=\frac{1-f(c)}{1-c}$. 代入要证等式的左端, 得
+\[
+\frac a{f'(\eta)}+\frac b{f'(\zeta)}=\frac a{f(c)}\cdot c+\frac b{1-f(c)}\cdot(1-c).
+\]
+
+分点 $c$ 取哪里, 要由这个式子来定. 两项中的 $c$ 与 $1-c$ 之和是 $1$. 如果它们前面的系数都等于 $a+b$, 右端就是 $(a+b)\bigl[c+(1-c)\bigr]=a+b$. 由 $\displaystyle\frac a{f(c)}=a+b$ 得 $\displaystyle f(c)=\frac a{a+b}$, 这时
+\[
+1-f(c)=\frac b{a+b},\qquad\frac b{1-f(c)}=a+b,
+\]
+第二个系数也等于 $a+b$. 所以分点就取 (1) 中的 $\xi$.
+\begin{cnproof}
+(1) 令 $\displaystyle\mu=\frac a{a+b}$. 由 $a>0$, $b>0$ 得 $0<\mu<1$, 即 $\mu$ 严格介于 $f(0)=0$ 与 $f(1)=1$ 之间. 由介值定理, 存在 $\xi\in(0,1)$, 使 $f(\xi)=\mu$.
+
+(2) 取 (1) 中的 $\xi$. $f$ 在 $[0,\xi]$ 与 $[\xi,1]$ 上都满足拉格朗日中值定理的条件, 所以存在 $\eta\in(0,\xi)$, $\zeta\in(\xi,1)$, 使
+\[
+f(\xi)-f(0)=f'(\eta)\xi,\qquad f(1)-f(\xi)=f'(\zeta)(1-\xi).
+\]
+由 $f(0)=0$, $f(1)=1$, $\displaystyle f(\xi)=\frac a{a+b}$, 得
+\[
+f(\xi)-f(0)=\frac a{a+b},\qquad f(1)-f(\xi)=1-\frac a{a+b}=\frac b{a+b},
+\]
+所以
+\[
+f'(\eta)=\frac a{(a+b)\xi},\qquad f'(\zeta)=\frac b{(a+b)(1-\xi)}.
+\]
+因为 $a>0$, $b>0$, $0<\xi<1$, 它们都不为零, 所以
+\[
+\frac a{f'(\eta)}+\frac b{f'(\zeta)}=(a+b)\xi+(a+b)(1-\xi)=a+b.
+\]
+又 $\eta<\xi<\zeta$, 所以 $\eta\ne\zeta$.
+\end{cnproof}
+
 \begin{example}\label{ex:c2-h6-7}
 \textnormal{(指定作业: 习题2.6第7题)} 设 $f\in C[a,b]$, 在 $(a,b)$ 内可导, $0<a<b$. 证明存在 $\xi\in(a,b)$, 使
 \[
@@ -9730,9 +9880,9 @@ $f$ 可导, 因而连续. 在 $[x',x_0]$ 上 $f(x')<c<f(x_0)$, 由介值定理, 
 \end{cnproof}
 \par\indent\textbf{方法小结:} 用中值定理证明时, 常用下面的做法.
 
-(1) 要证明存在一点 $\xi$ 使某个等式成立, 先把等式整理成 $H(\xi)=0$ 的形式. 再找函数 $F$, 使 $F'$ 等于 $H$ 乘一个不为零的因子, 并且 $F$ 在两个端点的值相等, 然后对 $F$ 用罗尔定理. 找 $F$ 时, 先看 $H$ 是否像乘积的导数 (例\ref{ex:c2-6-2}、例\ref{ex:c2-h6-11}).
+(1) 要证明存在一点 $\xi$ 使某个等式成立, 先把等式整理成 $H(\xi)=0$ 的形式. 再找函数 $F$, 使 $F'$ 等于 $H$ 乘一个不为零的因子, 并且 $F$ 在两个端点的值相等, 然后对 $F$ 用罗尔定理. 找 $F$ 时, 先看 $H$ 是否像乘积的导数 (例\ref{ex:c2-6-2}、例\ref{ex:c2-h6-11}、例\ref{ex:c2-e20-1}).
 
-(2) 等式中出现 $\displaystyle\frac{f(b)-f(a)}{b-a}$ 或 $\displaystyle\frac{f(b)-f(a)}{g(b)-g(a)}$ 时, 用拉格朗日中值定理或柯西中值定理 (例\ref{ex:c2-h6-7}). 有两个中值点时, 先把它们分到等式两边, 再分别用中值定理 (例\ref{ex:c2-6-5}).
+(2) 等式中出现 $\displaystyle\frac{f(b)-f(a)}{b-a}$ 或 $\displaystyle\frac{f(b)-f(a)}{g(b)-g(a)}$ 时, 用拉格朗日中值定理或柯西中值定理 (例\ref{ex:c2-h6-7}). 有两个中值点时, 先把它们分到等式两边, 再分别用中值定理 (例\ref{ex:c2-6-5}). 要求两个中值点不相等时, 取一个分点把区间分成两段, 在每一段上各用一次拉格朗日中值定理, 分点由要证的等式确定 (例\ref{ex:c2-e24-1}).
 
 (3) 证明不等式时, 把其中一部分看作某个函数 $f$ 在两点的增量, 写成 $f'(\xi)$ 乘区间长度, 再由 $\xi$ 的范围得出 $f'(\xi)$ 的范围 (例\ref{ex:c2-6-4}、例\ref{ex:c2-h6-6}).
 
@@ -12942,6 +13092,8 @@ f\bigl(\lambda x_1+(1-\lambda)x_2\bigr)\ge\lambda f(x_1)+(1-\lambda)f(x_2),
 
 凸函数的图像向下凸出, 如 $y=x^2$ 的图像; 凹函数的图像向上凸出, 如 $y=\sqrt x$ 的图像 (后面将证明 $\sqrt x$ 在 $[0,+\infty)$ 上是凹函数). 凸函数图像的形状与汉字“凸”正好相反, 要按定义中的不等式来记. 有的书把这里的凸函数称为凹函数, 把凹函数称为凸函数, 读别的书时要先看它的定义.
 
+本课程历年期末试卷的参考答案把曲线上凸的函数称为凸函数, 与本书正好相反. 后面将证明, $f''>0$ 时曲线下凸, $f''<0$ 时曲线上凸. 所以答题时写“曲线上凸”或“曲线下凸”, 并写出二阶导数的符号, 就不会引起误会.
+
 把定义中的不等式两边同乘以 $-1$ 可以看出, $f$ 在 $I$ 上是凹函数的充分必要条件是 $-f$ 在 $I$ 上是凸函数. 所以下面主要讨论凸函数, 凹函数的结论只需把不等号反向.
 
 一次函数的图像是直线, 弦就在直线上, 定义中的两个不等式都成为等式. 所以一次函数既是凸函数, 也是凹函数.
@@ -15141,6 +15293,29 @@ y=\frac k4x^4+C.
 \]
 后一式减去前一式, 得 $\displaystyle\frac{15}4k=-15$, 所以 $k=-4$, 再由前一式得 $C=7$. 曲线的方程为 $y=-x^4+7$.
 \end{cnsolution}
+
+下面的题目也是由导数和已知的函数值求函数, 但已知的不是 $f'(x)$ 的表达式, 而是 $f'(\cos^2x)$.
+\begin{example}\label{ex:c3-e25-12}
+\textnormal{(2025 年秋季期末试题)} 设 $f'(\cos^2x)=\sin^2x$, 并且 $f(0)=0$. 求 $f(x)$.
+\end{example}
+\begin{cnsolution}
+$f'$ 的自变量是 $\cos^2x$, 所以先把右边也用 $\cos^2x$ 表示:
+\[
+f'(\cos^2x)=1-\cos^2x.
+\]
+令 $t=\cos^2x$, 就得到 $f'(t)=1-t$. 当 $x$ 取遍全体实数时, $t=\cos^2x$ 取遍 $[0,1]$, 所以这个式子对 $[0,1]$ 上的每个 $t$ 都成立.
+
+函数的自变量用什么字母表示都可以, 所以在 $[0,1]$ 上 $f'(x)=1-x$, 即 $f$ 是 $1-x$ 在 $[0,1]$ 上的一个原函数. 因为 $\displaystyle\left(x-\frac{x^2}2\right)'=1-x$, 由原函数的一般形式,
+\[
+f(x)=x-\frac{x^2}2+C.
+\]
+由 $f(0)=0$ 得 $C=0$. 所以在 $[0,1]$ 上
+\[
+f(x)=x-\frac{x^2}2.
+\]
+题目只给出了 $f'$ 在 $[0,1]$ 上的值, 所以只能确定 $f$ 在 $[0,1]$ 上的表达式.
+\end{cnsolution}
+
 \subsection{不定积分的性质}
 求不定积分的运算称为\textbf{积分运算}, 简称积分. 求导和积分是两个相反的运算, 就像加法和减法一样. 例如, 对 $\cos x$ 先积分得 $\sin x+C$, 再求导, 又得到 $\cos x$. 反过来, 对 $\sin x$ 先求导得 $\cos x$, 再积分, 得到 $\sin x+C$, 比原来的函数多一个任意常数.
 \begin{proposition}\label{prop:c3-1-inv}
@@ -15583,6 +15758,26 @@ x\sqrt x=x^{\frac32},\qquad\sqrt{x\sqrt x}=x^{\frac34},\qquad x\sqrt{x\sqrt x}=x
 \]
 $3+4e^x>0$, 所以不用写绝对值.
 \end{cnsolution}
+
+已知一个不定积分, 也可以反过来求被积函数. 由 3.1 节命题\ref{prop:c3-1-inv} (1), 对不定积分求导, 就得到被积函数.
+\begin{example}\label{ex:c3-e20-18}
+\textnormal{(2020 年秋季期末试题)} 设 $\displaystyle\int xf(x)\,\dd x=\arcsin x+C$, 求 $\displaystyle\int\frac{\dd x}{f(x)}$.
+\end{example}
+\begin{cnsolution}
+要求 $\displaystyle\int\frac{\dd x}{f(x)}$, 先要知道 $f(x)$. 已知等式的左边是 $xf(x)$ 的不定积分, 两边求导, 得
+\[
+xf(x)=(\arcsin x)'=\frac1{\sqrt{1-x^2}}.
+\]
+这个等式在 $x=0$ 处不成立, 因为左边 $0\cdot f(0)=0$, 右边等于 $1$. 所以题目中的不定积分只能是在不含 $0$ 的区间上说的, 例如 $(0,1)$ 或 $(-1,0)$. 在这样的区间上 $x\ne0$, 两边除以 $x$, 得
+\[
+f(x)=\frac1{x\sqrt{1-x^2}},\qquad\text{即}\quad\frac1{f(x)}=x\sqrt{1-x^2}.
+\]
+根号里面 $1-x^2$ 的微分是 $-2x\,\dd x$, 外面有 $x\,\dd x$, 只差因子 $-2$. 与例\ref{ex:c3-h2-1b} (8) 一样凑微分, 得
+\[
+\int\frac{\dd x}{f(x)}=\int x\sqrt{1-x^2}\,\dd x=-\frac12\int(1-x^2)^{\frac12}\,\dd(1-x^2)=-\frac12\cdot\frac23(1-x^2)^{\frac32}+C=-\frac13(1-x^2)^{\frac32}+C.
+\]
+\end{cnsolution}
+
 \begin{example}\label{ex:c3-2-2}
 \textnormal{(教材例2.2)} 求下列不定积分:
 \[
@@ -16356,6 +16551,48 @@ $\dd u$ 中分母的 $\cos x$ 与 $v=-\cos x$ 约去, 得
 \int\sin x\ln(\tan x)\,\dd x=-\cos x\ln(\tan x)+\ln|\csc x-\cot x|+C.
 \]
 \end{cnsolution}
+
+3.1 节例\ref{ex:c3-e25-12} 由 $f'(\cos^2x)$ 求 $f$. 同类的题目中, 求出 $f'$ 的表达式以后, 有时要用分部积分法求 $f$.
+\begin{example}\label{ex:c3-e24-25}
+\textnormal{(2024 年秋季期末试题)} 设 $f'(\ln x)=1+x^2\ln x$, 并且 $f(0)=1$. 求 $f(x)$.
+\end{example}
+\begin{cnsolution}
+先求出 $f'$ 的表达式. $f'$ 的自变量是 $\ln x$, 所以令 $t=\ln x$, 则 $x=e^t$, $x^2=e^{2t}$. 代入已知的等式, 得
+\[
+f'(t)=1+te^{2t}.
+\]
+$x$ 取遍 $(0,+\infty)$ 时, $t=\ln x$ 取遍全体实数, 所以这个式子对每个实数 $t$ 都成立.
+
+再求 $f'(t)$ 的不定积分. 第二项是多项式 $t$ 与 $e^{2t}$ 的乘积, 用分部积分法. 取 $u=t$, $\dd v=e^{2t}\,\dd t$, 则 $\displaystyle v=\frac12e^{2t}$,
+\[
+\int te^{2t}\,\dd t=\frac12te^{2t}-\frac12\int e^{2t}\,\dd t=\frac12te^{2t}-\frac14e^{2t}+C_1.
+\]
+$f$ 是 $f'$ 的一个原函数, 所以
+\[
+f(t)=t+\frac12te^{2t}-\frac14e^{2t}+C.
+\]
+由 $f(0)=1$, 得 $\displaystyle-\frac14+C=1$, 所以 $\displaystyle C=\frac54$. 把自变量写成 $x$, 得
+\[
+f(x)=x+\frac12xe^{2x}-\frac14e^{2x}+\frac54.
+\]
+\end{cnsolution}
+
+被积函数中有一个只知道条件、不知道表达式的函数时, 也常用分部积分法.
+\begin{example}\label{ex:c3-e21-19}
+\textnormal{(2021 年秋季期末试题)} 设 $f(x)$ 的一个原函数是 $\sin x$, 求 $\displaystyle\int xf'(x)\,\dd x$.
+\end{example}
+\begin{cnsolution}
+被积函数是 $x$ 与 $f'(x)$ 的乘积. 因为 $f'(x)\,\dd x=\dd f(x)$, 所以取 $u=x$, $v=f(x)$, 用分部积分公式:
+\[
+\int xf'(x)\,\dd x=\int x\,\dd f(x)=xf(x)-\int f(x)\,\dd x.
+\]
+右边只剩下 $f(x)$ 和 $f(x)$ 的不定积分, 都能由已知条件得到. $\sin x$ 是 $f(x)$ 的一个原函数, 所以 $f(x)=(\sin x)'=\cos x$, 并且 $\displaystyle\int f(x)\,\dd x=\sin x+C$. 代入得
+\[
+\int xf'(x)\,\dd x=x\cos x-\sin x+C.
+\]
+\end{cnsolution}
+本题也可以先求出 $f'(x)=-\sin x$, 再用本小节开头求出的 $\displaystyle\int x\sin x\,\dd x=-x\cos x+\sin x+C$, 得到同样的结果. 但如果只知道 $F(x)$ 是 $f(x)$ 的一个原函数, 不知道 $F$ 的表达式, 就只能用上面的做法, 结果是 $xf(x)-F(x)+C$.
+
 有些积分用分部积分以后, 右边又出现原来的积分. 例如记 $\displaystyle I=\int e^x\sin x\,\dd x$. 取 $u=\sin x$, $\dd v=e^x\,\dd x$, 得
 \[
 I=e^x\sin x-\int e^x\cos x\,\dd x.
@@ -16505,7 +16742,7 @@ I_2=\frac1{2a^2}\left(\frac x{x^2+a^2}+I_1\right)=\frac x{2a^2(x^2+a^2)}+\frac1{
 \int\frac{\arcsin x}{x^2}\cdot\frac{1+x^2}{\sqrt{1-x^2}}\,\dd x=\frac12(\arcsin x)^2-\frac{\sqrt{1-x^2}}x\arcsin x+\ln|x|+C.
 \]
 \end{cnsolution}
-\par\indent\textbf{方法小结:} 用分部积分法时, 选求导后变简单的函数作 $u$. 多项式乘指数函数或三角函数, 取多项式为 $u$. 含对数函数、反三角函数时, 取对数函数、反三角函数为 $u$, 只有这一个因子时取 $\dd v=\dd x$. 分部积分后又出现原来的积分, 就解方程求出. 含有 $n$ 次幂时, 可以建立递推公式.
+\par\indent\textbf{方法小结:} 用分部积分法时, 选求导后变简单的函数作 $u$. 多项式乘指数函数或三角函数, 取多项式为 $u$. 含对数函数、反三角函数时, 取对数函数、反三角函数为 $u$, 只有这一个因子时取 $\dd v=\dd x$. 分部积分后又出现原来的积分, 就解方程求出. 含有 $n$ 次幂时, 可以建立递推公式. 已知 $f'(\varphi(x))$ 求 $f$ 时, 先令 $t=\varphi(x)$ 求出 $f'(t)$, 再积分, 由已知的函数值定常数 (例\ref{ex:c3-e24-25}).
 \subsection{补充的积分公式}
 本节求出的一些结果以后经常用到, 可以补充到基本积分表中 ($a>0$):
 \[
@@ -18946,6 +19183,72 @@ $g-f$ 连续, 不小于 $0$, 并且在 $x_0$ 处大于 $0$. 由例\ref{ex:c3-6-4
 \int_0^\pi\sin x\,\dd x>\int_0^{2\pi}\sin x\,\dd x.
 \]
 \end{cnsolution}
+
+矩形和梯形的面积也能写成定积分. 把它们的被积函数与 $f$ 比较, 就能比较定积分与矩形、梯形面积的大小.
+\begin{example}\label{ex:c3-e23-13}
+\textnormal{(2023 年秋季期末试题)} 设 $f$ 在 $[a,b]$ 上满足 $f(x)>0$, $f'(x)<0$, $f''(x)<0$. 记
+\[
+S_1=\int_a^bf(x)\,\dd x,\qquad S_2=f(b)(b-a),\qquad S_3=\frac{f(a)+f(b)}2(b-a).
+\]
+比较 $S_1$, $S_2$, $S_3$ 的大小.
+\end{example}
+\par\indent\textbf{分析:} 先画图. 因为 $f(x)>0$, 所以 $S_1$ 是曲线 $y=f(x)$ 下方曲边梯形的面积. $S_2$ 是以 $[a,b]$ 为底、高为 $f(b)$ 的矩形的面积. $S_3$ 是梯形的面积, 梯形的两底是 $f(a)$ 与 $f(b)$, 高是 $b-a$, 上边是连接 $A(a,f(a))$ 与 $B(b,f(b))$ 的弦.
+
+下图画的是 $f(x)=3-x^2$, $a=0.4$, $b=1.6$ 的情形, 这时 $S_1=2.256$, $S_2=0.528$, $S_3=1.968$. 深色矩形的面积是 $S_2$. 深色与浅色合起来是梯形, 面积是 $S_3$. 再加上弦 $AB$ 与曲线之间的白色部分, 就是曲边梯形, 面积是 $S_1$.
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=1.1cm,font=\small]
+\fill[c36light] (0.4,0)--(0.4,2.84)--(1.6,0.44)--(1.6,0)--cycle;
+\fill[c36dark] (0.4,0) rectangle (1.6,0.44);
+\draw[->] (-0.1,0)--(2,0) node[right] {$x$};
+\draw[->] (0,-0.2)--(0,3.4) node[above] {$y$};
+\draw[thick,domain=0.3:1.72,samples=60] plot (\x,{3-\x*\x});
+\draw (0.4,0)--(0.4,2.84)--(1.6,0.44)--(1.6,0);
+\draw (0.4,0.44)--(1.6,0.44);
+\fill (0.4,2.84) circle (1.3pt) node[below left] {$A$};
+\fill (1.6,0.44) circle (1.3pt) node[above right] {$B$};
+\node[below] at (0.4,0) {$a$};
+\node[below] at (1.6,0) {$b$};
+\node[below left] at (0,0) {$O$};
+\node[above right] at (1.05,1.9) {$y=f(x)$};
+\end{tikzpicture}
+\end{center}
+
+由 $f'(x)<0$, $f$ 单调减少, 曲线在直线 $y=f(b)$ 的上方, 所以 $S_2<S_1$. 由 $f''(x)<0$, $f$ 是凹函数, 曲线在弦 $AB$ 的上方, 所以 $S_3<S_1$. 又 $f(b)<f(a)$, 矩形的高 $f(b)$ 小于梯形两底的平均值, 所以 $S_2<S_3$. 证明时把 $S_2$, $S_3$ 也写成定积分, 再用推论\ref{cor:c3-6-strict}.
+\begin{cnsolution}
+$f$ 在 $[a,b]$ 上二阶可导, 所以 $f$ 和 $f'$ 都在 $[a,b]$ 上连续.
+
+(1) 比较 $S_1$ 与 $S_2$. 由 $f'(x)<0$ 和 2.6 节定理\ref{thm:c2-6-mono}, $f$ 在 $[a,b]$ 上严格单调减少. 所以每个 $x\in[a,b]$ 都满足 $f(x)\ge f(b)$, 并且 $f(a)>f(b)$. 把 $S_2$ 写成常数 $f(b)$ 的积分, 由推论\ref{cor:c3-6-strict}, 得
+\[
+S_2=\int_a^bf(b)\,\dd x<\int_a^bf(x)\,\dd x=S_1.
+\]
+
+(2) 比较 $S_1$ 与 $S_3$. 弦 $AB$ 所在直线的方程是
+\[
+y=L(x)=f(a)+k(x-a),\qquad\text{其中}\quad k=\frac{f(b)-f(a)}{b-a}.
+\]
+下面说明 $L$ 的积分就是 $S_3$. 为此要先求 $\displaystyle\int_a^b(x-a)\,\dd x$. 被积函数连续, 因而可积. 与 3.5 节例\ref{ex:c3-h5-7a} (1) 一样, 把 $[a,b]$ 分成 $n$ 等份, 记 $\displaystyle h=\frac{b-a}n$, $\xi_k$ 取右端点 $a+kh$, 则 $\xi_k-a=kh$, 积分和是
+\[
+h\cdot h+2h\cdot h+\cdots+nh\cdot h=h^2\cdot\frac{n(n+1)}2=\frac{(b-a)^2}{n^2}\cdot\frac{n(n+1)}2=\frac{(b-a)^2}2\left(1+\frac1n\right).
+\]
+令 $n\to\infty$, 得 $\displaystyle\int_a^b(x-a)\,\dd x=\frac{(b-a)^2}2$. 又 $k(b-a)=f(b)-f(a)$, 由线性性质,
+\[
+\int_a^bL(x)\,\dd x=f(a)(b-a)+k\cdot\frac{(b-a)^2}2=f(a)(b-a)+\frac{f(b)-f(a)}2(b-a)=\frac{f(a)+f(b)}2(b-a)=S_3.
+\]
+
+再比较 $f$ 与 $L$. 由 $f''(x)<0$ 和 2.10 节用二阶导数判断凸性的推论, $f$ 在 $[a,b]$ 上严格凹, 曲线 $y=f(x)$ 是上凸的. 由严格凹的定义, 曲线在 $A$ 与 $B$ 之间的部分在弦 $AB$ 的上方, 即 $a<x<b$ 时 $f(x)>L(x)$; 在两端 $f(a)=L(a)$, $f(b)=L(b)$. $f$ 与 $L$ 都连续, 由推论\ref{cor:c3-6-strict}, 得
+\[
+S_3=\int_a^bL(x)\,\dd x<\int_a^bf(x)\,\dd x=S_1.
+\]
+
+(3) 比较 $S_2$ 与 $S_3$. 由 (1), $f(a)>f(b)$, 所以
+\[
+S_3-S_2=\frac{f(a)+f(b)}2(b-a)-f(b)(b-a)=\frac{f(a)-f(b)}2(b-a)>0.
+\]
+
+综上, $S_2<S_3<S_1$.
+\end{cnsolution}
+证明中没有用到 $f(x)>0$. 这个条件只是使 $S_1$, $S_2$, $S_3$ 都能看成面积, 便于画图.
+
 \begin{example}\label{ex:c3-h6-3}
 \textnormal{(选自教材习题3.6第3题, 教材没有写明 $n$ 是正整数)} 设 $n$ 是正整数. 证明
 \[
@@ -19224,7 +19527,7 @@ m\le\frac{\displaystyle\int_a^bf(x)g(x)\,\dd x}{\displaystyle\int_a^bg(x)\,\dd x
 \]
 因为 $0\le\xi\le1$, 所以这个积分在 $\displaystyle\frac16$ 与 $\displaystyle\frac13$ 之间. 学了 3.7 节以后, 可以求出它等于 $\displaystyle\ln2-\frac12\approx0.193$.
 
-\par\indent\textbf{方法小结:} (1) 比较两个定积分的大小. 积分区间相同时, 比较两个被积函数在积分区间上的大小. 被积函数都连续, 前一个处处不大于后一个, 并且至少在一点小于后一个时, 前一个的积分小于后一个的积分 (推论\ref{cor:c3-6-strict}, 例\ref{ex:c3-h6-1}、例\ref{ex:c3-h6-3}). 积分区间不同时, 先用对区间的可加性分段 (例\ref{ex:c3-h6-1} (4)).
+\par\indent\textbf{方法小结:} (1) 比较两个定积分的大小. 积分区间相同时, 比较两个被积函数在积分区间上的大小. 被积函数都连续, 前一个处处不大于后一个, 并且至少在一点小于后一个时, 前一个的积分小于后一个的积分 (推论\ref{cor:c3-6-strict}, 例\ref{ex:c3-h6-1}、例\ref{ex:c3-h6-3}). 积分区间不同时, 先用对区间的可加性分段 (例\ref{ex:c3-h6-1} (4)). 与矩形、梯形的面积比较时, 把它们也写成定积分, 再由单调性和凸性比较被积函数 (例\ref{ex:c3-e23-13}).
 
 (2) 估计积分值. 先求被积函数在积分区间上的最小值 $m$ 和最大值 $M$, 常用单调性来求, 再由估值定理得到 $\displaystyle m(b-a)\le\int_a^bf(x)\,\dd x\le M(b-a)$ (例\ref{ex:c3-6-1}、例\ref{ex:c3-h6-2}).
 
@@ -19485,6 +19788,40 @@ e^{y^2}y'-2x\cos x=0,
 \frac{\dd y}{\dd x}=2xe^{-y^2}\cos x.
 \]
 \end{cnsolution}
+
+参数方程中含有变限积分时, 先由变限积分的求导公式求出 $x$, $y$ 对参数的导数, 再用 2.3 节、2.4 节参数方程的求导法则.
+\begin{example}\label{ex:c3-e24-32}
+\textnormal{(2024 年秋季期末试题)} 设函数 $y=y(x)$ 由参数方程
+\[
+x=1+2t^2,\qquad y=\int_1^{1+2\ln t}\frac{e^u}u\,\dd u\qquad(t>1)
+\]
+确定, 求 $\displaystyle\frac{\dd^2y}{\dd x^2}\bigg|_{x=9}$.
+\end{example}
+\begin{cnsolution}
+$y$ 的积分上限 $1+2\ln t$ 是 $t$ 的函数. 当 $t>1$ 时 $1+2\ln t>1$, 积分区间在 $(0,+\infty)$ 中, 被积函数 $\displaystyle\frac{e^u}u$ 在 $(0,+\infty)$ 上连续. 由变限积分的求导公式, 把上限代入被积函数, 再乘以上限的导数 $\displaystyle\frac2t$:
+\[
+\frac{\dd y}{\dd t}=\frac{e^{1+2\ln t}}{1+2\ln t}\cdot\frac2t.
+\]
+因为 $e^{1+2\ln t}=e\cdot e^{2\ln t}=et^2$, 所以 $\displaystyle\frac{\dd y}{\dd t}=\frac{2et}{1+2\ln t}$.
+
+又 $\displaystyle\frac{\dd x}{\dd t}=4t$, 当 $t>1$ 时 $4t>0$, 所以 $x=1+2t^2$ 严格单调增加. 由参数方程的求导法则,
+\[
+\frac{\dd y}{\dd x}=\frac{2et}{1+2\ln t}\cdot\frac1{4t}=\frac e{2(1+2\ln t)}.
+\]
+与 2.4 节例\ref{ex:c2-4-4} 一样, 把它对 $t$ 求导, 再除以 $\displaystyle\frac{\dd x}{\dd t}=4t$. 由复合函数的求导法则,
+\[
+\frac{\dd}{\dd t}\left(\frac e{2(1+2\ln t)}\right)=-\frac e{2(1+2\ln t)^2}\cdot\frac2t=-\frac e{t(1+2\ln t)^2},
+\]
+所以
+\[
+\frac{\dd^2y}{\dd x^2}=-\frac e{t(1+2\ln t)^2}\cdot\frac1{4t}=-\frac e{4t^2(1+2\ln t)^2}.
+\]
+$x=9$ 时 $1+2t^2=9$, $t^2=4$. 由 $t>1$ 得 $t=2$. 所以
+\[
+\frac{\dd^2y}{\dd x^2}\bigg|_{x=9}=-\frac e{16(1+2\ln2)^2}.
+\]
+\end{cnsolution}
+
 含有变限积分的分式求极限时, 常常是 $\displaystyle\frac00$ 型或 $\displaystyle\frac\infty\infty$ 型. 变限积分的导数可以由原函数存在定理直接写出, 所以可以用 2.7 节的洛必达法则.
 \begin{example}\label{ex:c3-h7-6}
 \textnormal{(选自教材习题3.7第6题(1)(3), 其中 (3) 为指定作业)} 求下列极限:
@@ -19753,6 +20090,61 @@ $\displaystyle\frac1x$ 的原函数是 $\ln|x|$, 在 $[1,2]$ 上 $x>0$, 可以�
 \int_1^e\frac{1+\ln x}x\,\dd x=\left(\ln x+\frac12\ln^2x\right)\Big|_1^e=\left(1+\frac12\right)-0=\frac32.
 \]
 \end{cnsolution}
+
+由变限积分给出的函数, 也可以像 2.6 节、2.9 节那样用导数讨论单调性、极值和最值. 它的导数由原函数存在定理直接写出, 不必先求出积分; 要算函数值时, 再用牛顿-莱布尼茨公式.
+\begin{example}\label{ex:c3-e22-22}
+\textnormal{(第 (1) 题为 2020 年秋季期末试题, 第 (2) 题为 2022 年秋季期末试题, 第 (3) 题为 2022 年、2024 年秋季期末试题)} (1) 求函数 $\displaystyle y=\int_0^xt(t-1)\,\dd t$ 的极小值;
+
+(2) 设 $\displaystyle F(x)=\int_1^x\left(2-\frac1{\sqrt t}\right)\dd t$ ($x>0$), 求 $F$ 的单调减少区间;
+
+(3) 求函数 $\displaystyle I(x)=\int_e^x\frac{\ln t}{t^2-2t+1}\,\dd t$ 在区间 $[e,e^2]$ 上的最大值.
+\end{example}
+\begin{cnsolution}
+三个小题都先写出导数, 再看导数的符号. (1) 也可以先积出 $\displaystyle y=\frac{x^3}3-\frac{x^2}2$ 再求导. (3) 的被积函数的原函数比较繁, 先由导数判断单调性, 最后只算一个定积分, 计算少得多.
+
+(1) $t(t-1)$ 在 $(-\infty,+\infty)$ 上连续, 由原函数存在定理, $y'=x(x-1)$. 驻点是 $x=0$ 和 $x=1$. 当 $x<0$ 时 $y'>0$, 当 $0<x<1$ 时 $y'<0$, 当 $x>1$ 时 $y'>0$. 由 2.9 节第一充分判别法 (定理\ref{thm:c2-9-first}), $x=0$ 是极大点, $x=1$ 是极小点. 极小值是
+\[
+y(1)=\int_0^1(t^2-t)\,\dd t=\left(\frac{t^3}3-\frac{t^2}2\right)\Big|_0^1=\frac13-\frac12=-\frac16.
+\]
+
+(2) $\displaystyle2-\frac1{\sqrt t}$ 在 $(0,+\infty)$ 上连续, 由原函数存在定理,
+\[
+F'(x)=2-\frac1{\sqrt x}.
+\]
+$F'(x)<0$ 就是 $\displaystyle\sqrt x<\frac12$, 即 $\displaystyle0<x<\frac14$; 当 $\displaystyle x>\frac14$ 时 $F'(x)>0$. $F$ 在 $\displaystyle\frac14$ 处连续, 与 2.6 节例\ref{ex:c2-6-7} 一样, 分点可以并入相邻的区间. 由定理\ref{thm:c2-6-mono}, $F$ 在 $\displaystyle\left(0,\frac14\right]$ 上严格单调减少, 在 $\displaystyle\left[\frac14,+\infty\right)$ 上严格单调增加. 所以单调减少区间是 $\displaystyle\left(0,\frac14\right]$.
+
+(3) 分母 $t^2-2t+1=(t-1)^2$ 在 $[e,e^2]$ 上不为零, 被积函数连续. 由原函数存在定理,
+\[
+I'(x)=\frac{\ln x}{(x-1)^2}.
+\]
+当 $e\le x\le e^2$ 时 $\ln x\ge1$, 所以 $I'(x)>0$. 由定理\ref{thm:c2-6-mono}, $I$ 在 $[e,e^2]$ 上严格单调增加, 最大值是 $I(e^2)$.
+
+下面求 $\displaystyle I(e^2)=\int_e^{e^2}\frac{\ln t}{(t-1)^2}\,\dd t$. 被积函数中有对数函数, 与 3.2 节分部积分法一样, 取 $u=\ln t$, $\displaystyle\dd v=\frac{\dd t}{(t-1)^2}=\dd\left(-\frac1{t-1}\right)$, 先求不定积分:
+\[
+\int\frac{\ln t}{(t-1)^2}\,\dd t=-\frac{\ln t}{t-1}+\int\frac1{t-1}\cdot\frac1t\,\dd t.
+\]
+把分子的 $1$ 写成 $t-(t-1)$, 得
+\[
+\frac1{t(t-1)}=\frac{t-(t-1)}{t(t-1)}=\frac1{t-1}-\frac1t.
+\]
+当 $t>1$ 时, 它的一个原函数是 $\ln(t-1)-\ln t$. 所以
+\[
+G(t)=-\frac{\ln t}{t-1}+\ln(t-1)-\ln t
+\]
+是被积函数在 $[e,e^2]$ 上的一个原函数. 它在两个端点处的值是
+\[
+G(e^2)=-\frac2{e^2-1}+\ln(e^2-1)-2,\qquad G(e)=-\frac1{e-1}+\ln(e-1)-1.
+\]
+由牛顿-莱布尼茨公式, 把两式相减, 并把分式与分式、对数与对数放在一起:
+\[
+I(e^2)=G(e^2)-G(e)=\left(\frac1{e-1}-\frac2{e^2-1}\right)+\bigl[\ln(e^2-1)-\ln(e-1)\bigr]-1.
+\]
+因为 $e^2-1=(e-1)(e+1)$, 第一个括号等于 $\displaystyle\frac{(e+1)-2}{(e-1)(e+1)}=\frac1{e+1}$, 方括号等于 $\ln(e+1)$. 所以最大值是
+\[
+I(e^2)=\frac1{e+1}+\ln(1+e)-1=\ln(1+e)-\frac e{1+e}.
+\]
+\end{cnsolution}
+
 牛顿-莱布尼茨公式也可以用来证明含有积分的等式. 设 $g$ 连续. 要证明 $\displaystyle\int_0^xg(u)\,\dd u=F(x)$, 只要验证 $F'(x)=g(x)$ 并且 $F(0)=0$. 这是因为由牛顿-莱布尼茨公式, 左边等于 $F(x)-F(0)$.
 \begin{example}\label{ex:c3-7-10}
 \textnormal{(教材例7.10)} 设 $f$ 在 $(-\infty,+\infty)$ 上连续. 证明
@@ -19838,6 +20230,47 @@ f(x)=\begin{cases}x^2, & 0\le x<1,\\ 1+x, & 1\le x<2.\end{cases}
 \int_{\frac12}^{\frac32}f(x)\,\dd x=\frac7{24}+\frac98=\frac7{24}+\frac{27}{24}=\frac{17}{12}.
 \]
 \end{cnsolution}
+
+积分上限是 $x$ 时, 积分区间 $[0,x]$ 是否越过分段点, 要看 $x$ 的大小. 所以分段函数的积分上限函数, 要按 $x$ 所在的段分别写出表达式.
+\begin{example}\label{ex:c3-e25-31}
+\textnormal{(2025 年秋季期末试题)} 设
+\[
+f(x)=\begin{cases}x^2, & 0\le x<1,\\ 2x, & 1\le x\le2.\end{cases}
+\]
+(1) 求 $\displaystyle F(x)=\int_0^xf(t)\,\dd t$ 在 $[0,2]$ 上的表达式;
+
+(2) 讨论 $F$ 在 $x=1$ 处的连续性和可导性.
+\end{example}
+\begin{cnsolution}
+(1) 分两种情形.
+
+当 $0\le x<1$ 时, 在 $[0,x]$ 上 $f(t)=t^2$, 所以
+\[
+F(x)=\int_0^xt^2\,\dd t=\frac{x^3}3.
+\]
+
+当 $1\le x\le2$ 时, 用 $1$ 把 $[0,x]$ 分成两段. 与例\ref{ex:c3-h7-9} 一样, 在 $[0,1]$ 上 $f$ 只有 $t=1$ 处的值与 $t^2$ 不同, 由 3.5 节例\ref{ex:c3-h5-2}, $f$ 在 $[0,1]$ 上的积分等于 $t^2$ 在 $[0,1]$ 上的积分. 在 $[1,x]$ 上 $f(t)=2t$. 由 3.6 节定理\ref{thm:c3-6-add} (3),
+\[
+F(x)=\int_0^1t^2\,\dd t+\int_1^x2t\,\dd t=\frac13+(x^2-1)=x^2-\frac23.
+\]
+所以
+\[
+F(x)=\begin{cases}\displaystyle\frac{x^3}3, & 0\le x<1,\\[3mm] \displaystyle x^2-\frac23, & 1\le x\le2.\end{cases}
+\]
+
+(2) 先看连续性. $\displaystyle F(1)=1-\frac23=\frac13$. 当 $x\to1^-$ 时 $\displaystyle F(x)=\frac{x^3}3\to\frac13$; 当 $x\to1^+$ 时 $\displaystyle F(x)=x^2-\frac23\to\frac13$. 左、右极限都等于 $F(1)$, 所以 $F$ 在 $x=1$ 处连续.
+
+再看可导性. $f$ 在 $x=1$ 处的左极限是 $1$, 函数值是 $2$, 所以 $f$ 在 $x=1$ 处不连续, 不能用原函数存在定理. 按 2.1 节导数的定义分别求左、右导数. 因为 $x^3-1=(x-1)(x^2+x+1)$, 所以左导数是
+\[
+\lim_{x\to1^-}\frac{F(x)-F(1)}{x-1}=\lim_{x\to1^-}\frac{\frac{x^3}3-\frac13}{x-1}=\lim_{x\to1^-}\frac{x^2+x+1}3=1.
+\]
+右导数是
+\[
+\lim_{x\to1^+}\frac{F(x)-F(1)}{x-1}=\lim_{x\to1^+}\frac{x^2-\frac23-\frac13}{x-1}=\lim_{x\to1^+}\frac{x^2-1}{x-1}=\lim_{x\to1^+}(x+1)=2.
+\]
+左、右导数不相等, 所以 $F$ 在 $x=1$ 处不可导. 左导数 $1$ 是 $f$ 在 $1$ 处的左极限, 右导数 $2$ 是 $f$ 在 $1$ 处的右极限. 本题中 $f$ 在 $1$ 处的左、右极限不相等, 所以 $F$ 在这一点虽然连续, 却不可导.
+\end{cnsolution}
+
 根号里面能化成完全平方时, 先用 $\sqrt{u^2}=|u|$ 去掉根号, 再像 3.6 节例\ref{ex:c3-6-abs} 那样, 用绝对值里面的式子变号的点把积分区间分开.
 \begin{example}\label{ex:c3-h7-8a}
 \textnormal{(选自教材习题3.7第7题(8)和第8题(1)(3), 其中 8(1)、8(3) 为指定作业)} 计算下列定积分:
@@ -19999,6 +20432,42 @@ $p=2$ 时, 这就是 3.4 节例\ref{ex:c3-4-parab} 中的极限 $\displaystyle\f
 \lim_{n\to\infty}\left(\frac n{n^2+1^2}+\frac n{n^2+2^2}+\cdots+\frac n{n^2+n^2}\right)=\int_0^1\frac{\dd x}{1+x^2}=\arctan x\Big|_0^1=\frac\pi4.
 \]
 \end{cnsolution}
+
+乘积的对数可以化成和式, 所以它的极限也能用定积分来求.
+\begin{example}\label{ex:c3-e24-12}
+\textnormal{(据 2024 年秋季期末试题改编)} 把极限
+\[
+\lim_{n\to\infty}\ln\left[\left(1+\frac1n\right)^2\left(1+\frac2n\right)^2\cdots\left(1+\frac nn\right)^2\right]^{\frac1n}
+\]
+写成定积分, 并求出它的值.
+\end{example}
+\par\indent\textbf{分析:} 极限号后面是乘积的对数. 幂的对数等于指数乘以底数的对数, 积的对数等于对数之和, 所以它就是和式
+\[
+\frac1n\left[2\ln\left(1+\frac1n\right)+2\ln\left(1+\frac2n\right)+\cdots+2\ln\left(1+\frac nn\right)\right].
+\]
+提出因子 $\displaystyle\frac1n$ 后, 第 $k$ 项是 $\displaystyle2\ln\left(1+\frac kn\right)$, 可以像例\ref{ex:c3-h7-11} 那样取 $f(x)=2\ln(1+x)$.
+\begin{cnsolution}
+记 $f(x)=2\ln(1+x)$, 它在 $[0,1]$ 上连续, 因而可积. 由对数的运算性质,
+\[
+\ln\left[\left(1+\frac1n\right)^2\cdots\left(1+\frac nn\right)^2\right]^{\frac1n}=\frac1n\left[f\left(\frac1n\right)+f\left(\frac2n\right)+\cdots+f\left(\frac nn\right)\right].
+\]
+右边是 $f$ 在 $[0,1]$ 上 $n$ 等分、取右端点的积分和. 由本小节开头的等式, 所求极限等于 $\displaystyle\int_0^12\ln(1+x)\,\dd x$. 用 3.2 节分部积分法, 把 $\dd x$ 写成 $\dd(1+x)$, 取 $u=\ln(1+x)$, $v=1+x$, 得
+\[
+\int\ln(1+x)\,\dd x=(1+x)\ln(1+x)-\int(1+x)\cdot\frac1{1+x}\,\dd x=(1+x)\ln(1+x)-x+C.
+\]
+于是
+\[
+\int_0^12\ln(1+x)\,\dd x=2\bigl[(1+x)\ln(1+x)-x\bigr]\Big|_0^1=2(2\ln2-1)=4\ln2-2.
+\]
+
+也可以把 $\displaystyle1+\frac kn$ 看作一个整体. $\displaystyle1+\frac1n,1+\frac2n,\ldots,1+\frac nn$ 是把 $[1,2]$ 分成 $n$ 等份后各小区间的右端点, 每个小区间长 $\displaystyle\frac1n$. 所以上面的和式也是 $2\ln x$ 在 $[1,2]$ 上的积分和. $2\ln x$ 在 $[1,2]$ 上连续, 因而可积, 所以所求极限也等于 $\displaystyle2\int_1^2\ln x\,\dd x$. 由 3.2 节例\ref{ex:c3-2-15}, $x\ln x-x$ 是 $\ln x$ 的一个原函数, 所以
+\[
+2\int_1^2\ln x\,\dd x=2(x\ln x-x)\Big|_1^2=2\bigl[(2\ln2-2)-(0-1)\bigr]=4\ln2-2,
+\]
+结果相同.
+\end{cnsolution}
+同一个极限可以写成不同的定积分, 但被积函数和积分区间要一起变. 被积函数写成 $2\ln(1+x)$ 时, 积分区间是 $[0,1]$; 写成 $2\ln x$ 时, 积分区间是 $[1,2]$. 写成 $\displaystyle2\int_1^2\ln(1+x)\,\dd x$ 就错了, 它把两种写法混在了一起.
+
 \begin{example}\label{ex:c3-7-9}
 \textnormal{(教材例7.9)} 求极限
 \[
@@ -20076,7 +20545,7 @@ F(b)-F(a)=f(\xi_1)\Delta x_1+f(\xi_2)\Delta x_2+\cdots+f(\xi_n)\Delta x_n=S(T,\x
 \end{cnsolution}
 由定积分的几何意义, 这个积分是以原点为圆心、$a$ 为半径的上半圆的面积. 结果是 3.4 节例\ref{ex:c3-h4-2} 求出的圆面积 $\pi a^2$ 的一半, 两者一致.
 
-\par\indent\textbf{方法小结:} (1) 求变限积分的导数. 积分上限是 $x$ 时, 导数是被积函数在 $x$ 处的值 (定理\ref{thm:c3-7-deriv} 和原函数存在定理). 上限、下限是 $x$ 的函数时, 用变限积分的求导公式, 不要漏掉上限、下限的导数 (例\ref{ex:c3-7-2}、例\ref{ex:c3-h7-2}). 被积函数中含有 $x$ 时, 先把 $x$ 提到积分号外面, 再求导 (例\ref{ex:c3-7-1} (3)、例\ref{ex:c3-7-10}).
+\par\indent\textbf{方法小结:} (1) 求变限积分的导数. 积分上限是 $x$ 时, 导数是被积函数在 $x$ 处的值 (定理\ref{thm:c3-7-deriv} 和原函数存在定理). 上限、下限是 $x$ 的函数时, 用变限积分的求导公式, 不要漏掉上限、下限的导数 (例\ref{ex:c3-7-2}、例\ref{ex:c3-h7-2}). 被积函数中含有 $x$ 时, 先把 $x$ 提到积分号外面, 再求导 (例\ref{ex:c3-7-1} (3)、例\ref{ex:c3-7-10}). 讨论变限积分所给函数的单调性、极值和最值时, 由原函数存在定理写出导数, 不必先求出积分 (例\ref{ex:c3-e22-22}).
 
 (2) 含变限积分的极限, 先判断是 $\displaystyle\frac00$ 型还是 $\displaystyle\frac\infty\infty$ 型, 再用洛必达法则, 变限积分的导数由原函数存在定理写出 (例\ref{ex:c3-h7-6}、例\ref{ex:c3-7-4}). 能作等价无穷小替换的, 先替换, 再用洛必达法则 (例\ref{ex:c3-h7-6} (3)).
 
@@ -20392,6 +20861,44 @@ $x\in[0,\pi]$ 时 $\sin x\in[0,1]$, 所以 $f(\sin x)$ 在 $[0,\pi]$ 上连续. 
 \]
 \end{cnproof}
 教材这道例题没有写 $f$ 满足的条件. 这里补上 $f$ 在 $[0,1]$ 上连续, 这样才能用定理\ref{thm:c3-8-sub}.
+
+例\ref{ex:c3-8-2} 用换元 $\displaystyle x=\frac\pi2-u$ 把 $\sin x$ 与 $\cos x$ 互换. 这个换元也能用来比较两个积分的大小.
+\begin{example}\label{ex:c3-e22-26}
+\textnormal{(2022 年秋季期末试题)} 设常数 $\alpha>0$,
+\[
+I_1=\int_0^{\frac\pi2}\frac{\cos x}{1+x^\alpha}\,\dd x,\qquad I_2=\int_0^{\frac\pi2}\frac{\sin x}{1+x^\alpha}\,\dd x.
+\]
+比较 $I_1$ 与 $I_2$ 的大小, 并说明结论是否与 $\alpha$ 有关.
+\end{example}
+\par\indent\textbf{分析:} 两个积分的区间相同, 先看被积函数之差
+\[
+\frac{\cos x-\sin x}{1+x^\alpha}.
+\]
+在 $\displaystyle\left[0,\frac\pi4\right)$ 上 $\cos x>\sin x$, 在 $\displaystyle\left(\frac\pi4,\frac\pi2\right]$ 上 $\cos x<\sin x$. 差有正有负, 不能直接用 3.6 节推论\ref{cor:c3-6-strict}.
+
+在 $\displaystyle\frac\pi4$ 处把积分区间分开. 令 $\displaystyle x=\frac\pi2-u$, 后一段 $\displaystyle\left[\frac\pi4,\frac\pi2\right]$ 就换到前一段 $\displaystyle\left[0,\frac\pi4\right]$ 上, 分子 $\cos x-\sin x$ 换成 $\sin u-\cos u$, 恰好是前一段分子的相反数. 这样两段可以合并成一个积分, 再看合并后的被积函数的符号.
+\begin{cnsolution}
+由 3.6 节的线性性质和定理\ref{thm:c3-6-add} (3),
+\[
+I_1-I_2=\int_0^{\frac\pi2}\frac{\cos x-\sin x}{1+x^\alpha}\,\dd x=\int_0^{\frac\pi4}\frac{\cos x-\sin x}{1+x^\alpha}\,\dd x+\int_{\frac\pi4}^{\frac\pi2}\frac{\cos x-\sin x}{1+x^\alpha}\,\dd x.
+\]
+对后一个积分令 $\displaystyle x=\frac\pi2-u$, 则 $\displaystyle x=\frac\pi4$ 时 $\displaystyle u=\frac\pi4$, $\displaystyle x=\frac\pi2$ 时 $u=0$, $\dd x=-\dd u$. 由诱导公式, $\cos x=\sin u$, $\sin x=\cos u$, 所以
+\[
+\int_{\frac\pi4}^{\frac\pi2}\frac{\cos x-\sin x}{1+x^\alpha}\,\dd x=\int_{\frac\pi4}^0\frac{\sin u-\cos u}{1+\left(\frac\pi2-u\right)^\alpha}\,(-\dd u)=-\int_0^{\frac\pi4}\frac{\cos u-\sin u}{1+\left(\frac\pi2-u\right)^\alpha}\,\dd u.
+\]
+把积分变量 $u$ 写成 $x$, 与前一个积分合并, 得
+\[
+I_1-I_2=\int_0^{\frac\pi4}(\cos x-\sin x)\left[\frac1{1+x^\alpha}-\frac1{1+\left(\frac\pi2-x\right)^\alpha}\right]\dd x.
+\]
+
+再看被积函数的符号. 在 $\displaystyle\left[0,\frac\pi4\right]$ 上 $\cos x-\sin x\ge0$. 又 $\displaystyle0\le x\le\frac\pi2-x$, 而 $\alpha>0$ 时 $x^\alpha$ 在 $[0,+\infty)$ 上单调增加, 所以 $\displaystyle x^\alpha\le\left(\frac\pi2-x\right)^\alpha$. 两边加 $1$ 后取倒数, 不等号反向, 所以方括号中的差不小于 $0$. 被积函数在 $\displaystyle\left[0,\frac\pi4\right]$ 上连续, 并且不小于 $0$. 在 $x=0$ 处它等于
+\[
+1-\frac1{1+\left(\frac\pi2\right)^\alpha}>0.
+\]
+由 3.6 节例\ref{ex:c3-6-4}, $I_1-I_2>0$. 所以对每个 $\alpha>0$ 都有 $I_1>I_2$, 结论与 $\alpha$ 无关.
+\end{cnsolution}
+被积函数之差在积分区间上变号时, 可以像本题这样, 用换元把变号的两段换到同一个区间上, 合并以后再看符号.
+
 \subsection{对称区间上奇函数和偶函数的积分}
 先看两个简单的积分. 由牛顿-莱布尼茨公式,
 \[
@@ -20520,6 +21027,58 @@ f(-x)=\ln\frac{1-x}{1+x}=-\ln\frac{1+x}{1-x}=-f(x),
 f(x)=\frac12\bigl[f(x)+f(-x)\bigr]+\frac12\bigl[f(x)-f(-x)\bigr].
 \]
 把 $x$ 换成 $-x$, 可以看出右边第一项是偶函数, 第二项是奇函数. 所以 $f$ 可积时, $f$ 的积分等于第一项的积分. 对 (2) 中的函数, 第一项是 $\displaystyle\frac12\left(\frac1{1+\sin x}+\frac1{1-\sin x}\right)=\frac1{\cos^2x}$, 与上面得到的偶函数相同.
+
+有时题目只告诉 $f(x)+f(-x)$ 是常数, $f$ 本身不能直接积分. 这时也用例\ref{ex:c3-8-6} 中的换元 $x=-u$.
+\begin{example}\label{ex:c3-e23-28}
+\textnormal{(2023 年秋季期末试题)} 设 $a>0$, $f$ 和 $g$ 在 $[-a,a]$ 上连续, $g$ 是偶函数, 并且对任意 $x\in[-a,a]$, $f(x)+f(-x)=A$ ($A$ 是常数).
+
+(1) 证明 $\displaystyle\int_{-a}^af(x)g(x)\,\dd x=A\int_0^ag(x)\,\dd x$;
+
+(2) 计算 $\displaystyle\int_{-1}^1\ln(1+x^2)\arctan e^x\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} (1) 已知条件中有 $f(-x)$. 与例\ref{ex:c3-8-6} 的证明一样, 用 $0$ 把积分区间分开, 对 $[-a,0]$ 上的积分作换元 $x=-u$, 就会出现 $f(-u)$. 两段都化成 $[0,a]$ 上的积分以后合并, 被积函数中就出现 $f(x)+f(-x)$, 它等于 $A$.
+
+(2) $\ln(1+x^2)$ 是偶函数, 可以作 (1) 中的 $g$. $\arctan e^x$ 的原函数不容易求, 把它作为 $f$, 看 $\arctan e^x+\arctan e^{-x}$ 是不是常数. 像 2.6 节例\ref{ex:c2-6-3} 那样, 证明它的导数为零.
+\begin{cnproof}
+(1) 由 3.6 节对区间的可加性,
+\[
+\int_{-a}^af(x)g(x)\,\dd x=\int_{-a}^0f(x)g(x)\,\dd x+\int_0^af(x)g(x)\,\dd x.
+\]
+对右边第一个积分作换元 $x=-u$. 由平移和对称的命题 (2) 和 $g(-u)=g(u)$,
+\[
+\int_{-a}^0f(x)g(x)\,\dd x=\int_0^af(-u)g(-u)\,\dd u=\int_0^af(-u)g(u)\,\dd u=\int_0^af(-x)g(x)\,\dd x.
+\]
+代入第一个等式, 两个 $[0,a]$ 上的积分合并, 得
+\[
+\int_{-a}^af(x)g(x)\,\dd x=\int_0^a\bigl[f(x)+f(-x)\bigr]g(x)\,\dd x=A\int_0^ag(x)\,\dd x.
+\]
+
+(2) 记 $h(x)=\arctan e^x+\arctan e^{-x}$. 由复合函数的求导法则,
+\[
+h'(x)=\frac{e^x}{1+e^{2x}}+\frac{-e^{-x}}{1+e^{-2x}}.
+\]
+第二项的分子、分母同乘 $e^{2x}$, 成为 $\displaystyle-\frac{e^x}{e^{2x}+1}$, 与第一项相消, 所以 $h'(x)=0$. 由 2.6 节拉格朗日中值定理的推论 (1), $h$ 是常数, 并且
+\[
+h(x)=h(0)=2\arctan1=\frac\pi2.
+\]
+取 $f(x)=\arctan e^x$, $g(x)=\ln(1+x^2)$, $a=1$, $\displaystyle A=\frac\pi2$. 两个函数在 $[-1,1]$ 上连续, $g$ 是偶函数. 由 (1),
+\[
+\int_{-1}^1\ln(1+x^2)\arctan e^x\,\dd x=\frac\pi2\int_0^1\ln(1+x^2)\,\dd x.
+\]
+右边的积分用 3.2 节分部积分法. 取 $u=\ln(1+x^2)$, $v=x$, 得
+\[
+\int\ln(1+x^2)\,\dd x=x\ln(1+x^2)-\int\frac{2x^2}{1+x^2}\,\dd x=x\ln(1+x^2)-2\int\left(1-\frac1{1+x^2}\right)\dd x.
+\]
+所以 $x\ln(1+x^2)-2x+2\arctan x$ 是一个原函数, 于是
+\[
+\int_0^1\ln(1+x^2)\,\dd x=\bigl[x\ln(1+x^2)-2x+2\arctan x\bigr]\Big|_0^1=\ln2-2+\frac\pi2.
+\]
+因此
+\[
+\int_{-1}^1\ln(1+x^2)\arctan e^x\,\dd x=\frac\pi2\left(\ln2-2+\frac\pi2\right)=\frac\pi2\ln2-\pi+\frac{\pi^2}4.
+\]
+\end{cnproof}
+
 \begin{example}\label{ex:c3-h8-9a}
 \textnormal{(选自教材习题3.8第9题(1)(2)(3)(5)(6), 其中 (2)(3)(6) 为指定作业)} 计算下列定积分:
 \[
@@ -20716,6 +21275,59 @@ F'(x)=f(x+1)\cdot1-f(x)\cdot1=f(x+1)-f(x).
 \int_1^2f(x)\,\dd x=\frac12\left(\frac12+1\right)=\frac34.
 \]
 \end{cnsolution}
+
+被积函数中 $x$ 在 $f$ 的里面时, 用换元把 $x$ 从 $f$ 中移出以后, 还可以讨论这个变限积分的奇偶性和单调性.
+\begin{example}\label{ex:c3-e20-24}
+\textnormal{(2020 年秋季期末试题)} 设 $f$ 在 $(-\infty,+\infty)$ 上连续,
+\[
+F(x)=\int_0^x(x-2t)f(x-t)\,\dd t.
+\]
+证明: (1) 如果 $f$ 是偶函数, 那么 $F$ 也是偶函数; (2) 如果 $f$ 单调增加, 那么 $F$ 也单调增加.
+\end{example}
+\par\indent\textbf{分析:} $x$ 在 $f$ 的里面, 先像例\ref{ex:c3-h8-4} 那样令 $u=x-t$, 把 $x$ 移到积分限上.
+
+(1) 要比较 $F(-x)$ 与 $F(x)$. $F(-x)$ 的积分限是 $0$ 和 $-x$. 再令 $u=-v$, 积分限就变回 $0$ 和 $x$, 同时出现 $f(-v)$, 可以用 $f$ 是偶函数.
+
+(2) 由 2.6 节定理\ref{thm:c2-6-mono}, 只要证明 $F'(x)\ge0$. 求导后会出现 $\displaystyle xf(x)-\int_0^xf(u)\,\dd u$. 用 3.6 节积分中值定理把积分写成 $xf(\xi)$, 就可以比较 $f(x)$ 与 $f(\xi)$ 的大小.
+\begin{cnproof}
+先换元. 积分变量是 $t$, $x$ 看作常数. 令 $u=x-t$, 则 $t=x-u$, $\dd t=-\dd u$, $x-2t=2u-x$. $t=0$ 时 $u=x$, $t=x$ 时 $u=0$. 于是
+\[
+F(x)=\int_x^0(2u-x)f(u)\,(-\dd u)=\int_0^x(2u-x)f(u)\,\dd u.
+\]
+
+(1) 把 $x$ 换成 $-x$, 得
+\[
+F(-x)=\int_0^{-x}(2u+x)f(u)\,\dd u.
+\]
+令 $u=-v$, 则 $\dd u=-\dd v$, $u=0$ 时 $v=0$, $u=-x$ 时 $v=x$. 又 $f(-v)=f(v)$, 所以
+\[
+F(-x)=\int_0^x(-2v+x)f(-v)\,(-\dd v)=\int_0^x(2v-x)f(v)\,\dd v=F(x).
+\]
+因此 $F$ 是偶函数.
+
+(2) 把被积函数拆成两项, $x$ 提到积分号外面:
+\[
+F(x)=2\int_0^xuf(u)\,\dd u-x\int_0^xf(u)\,\dd u.
+\]
+由原函数存在定理和乘积的求导法则,
+\[
+F'(x)=2xf(x)-\int_0^xf(u)\,\dd u-xf(x)=xf(x)-\int_0^xf(u)\,\dd u.
+\]
+下面分三种情形说明 $F'(x)\ge0$.
+
+当 $x>0$ 时, 由积分中值定理, 存在 $\xi\in[0,x]$, 使 $\displaystyle\int_0^xf(u)\,\dd u=xf(\xi)$, 于是
+\[
+F'(x)=x\bigl[f(x)-f(\xi)\bigr].
+\]
+$f$ 单调增加, $\xi\le x$, 所以 $f(\xi)\le f(x)$. 又 $x>0$, 所以 $F'(x)\ge0$.
+
+当 $x<0$ 时, 对区间 $[x,0]$ 用积分中值定理, 存在 $\xi\in[x,0]$, 使 $\displaystyle\int_x^0f(u)\,\dd u=-xf(\xi)$. 交换上下限, 积分变号, 得 $\displaystyle\int_0^xf(u)\,\dd u=xf(\xi)$, 所以仍有 $F'(x)=x\bigl[f(x)-f(\xi)\bigr]$. 这时 $x\le\xi$, $f$ 单调增加, 所以 $f(x)-f(\xi)\le0$. 又 $x<0$, 两个因子都不大于 $0$, 所以 $F'(x)\ge0$.
+
+当 $x=0$ 时, $F'(0)=0$.
+
+所以在 $(-\infty,+\infty)$ 上 $F'(x)\ge0$. 由 2.6 节定理\ref{thm:c2-6-mono}, $F$ 单调增加.
+\end{cnproof}
+
 例\ref{ex:c3-8-10} 中积分限含有 $x$, 积分是 $x$ 的函数, 所以两边对 $x$ 求导. 如果积分的上限、下限都是常数, 积分就是一个数, 可以先把它记作一个字母.
 \begin{example}\label{ex:c3-h8-11}
 \textnormal{(指定作业: 习题3.8第11题)} 求连续函数 $f$, 使
@@ -20898,6 +21510,28 @@ f(\pi)+f(0)=3.
 \]
 $f^2$ 在 $[a,b]$ 上连续, 并且 $f^2(x)\ge0$. $f$ 不恒为零, 所以存在 $x_0\in[a,b]$, 使 $f^2(x_0)>0$. 由 3.6 节例\ref{ex:c3-6-4}, $\displaystyle\int_a^bf^2(x)\,\dd x>0$. 所以 $\displaystyle\int_a^bxf(x)f'(x)\,\dd x<0$.
 \end{cnproof}
+
+被积函数中的 $f$ 是变限积分时, $f$ 一般求不出表达式, 但它的导数可以由变限积分的求导公式直接写出. 这时取 $u=f(x)$, 分部积分以后, $f$ 就换成了 $f'$.
+\begin{example}\label{ex:c3-8-vl}
+设 $\displaystyle f(x)=\int_1^{x^2}\frac{\sin t}t\,\dd t$, 求 $\displaystyle\int_0^1xf(x)\,\dd x$.
+\end{example}
+\begin{cnsolution}
+$\displaystyle\frac{\sin t}t$ 在 $t=0$ 处没有定义. 由第一个重要极限, 补充定义它在 $0$ 处的值为 $1$, 它就在 $(-\infty,+\infty)$ 上连续, $f(x)$ 对一切 $x$ 都有意义.
+
+3.2 节说过 $\displaystyle\int\frac{\sin x}x\,\dd x$ 积不出, 所以 $f$ 求不出表达式, 不能取 $\dd v=f(x)\,\dd x$, 那样要先求 $f$ 的原函数. 而 $f'$ 可以由变限积分的求导公式直接写出, 即把上限 $x^2$ 代入被积函数, 再乘以上限的导数 $2x$. 当 $x\ne0$ 时
+\[
+f'(x)=\frac{\sin x^2}{x^2}\cdot2x=\frac{2\sin x^2}x;
+\]
+$x=0$ 时被积函数在 $0$ 处的值是 $1$, 所以 $f'(0)=1\cdot0=0$. 补充定义后的被积函数连续, $f'(x)$ 是它在 $x^2$ 处的值乘以 $2x$, 所以 $f'$ 在 $[0,1]$ 上连续, 可以用分部积分公式. 于是取 $u=f(x)$, $\displaystyle\dd v=x\,\dd x=\dd\left(\frac{x^2}2\right)$. 由定理\ref{thm:c3-8-parts},
+\[
+\int_0^1xf(x)\,\dd x=\frac{x^2}2f(x)\Big|_0^1-\int_0^1\frac{x^2}2f'(x)\,\dd x.
+\]
+积分下限是 $1$, 所以 $\displaystyle f(1)=\int_1^1\frac{\sin t}t\,\dd t=0$; 又 $x=0$ 时 $\displaystyle\frac{x^2}2=0$, 所以第一项为 $0$. 当 $x\ne0$ 时 $\displaystyle\frac{x^2}2f'(x)=x\sin x^2$, $x=0$ 时两边都是 $0$. 于是
+\[
+\int_0^1xf(x)\,\dd x=-\int_0^1x\sin x^2\,\dd x=-\frac12\int_0^1\sin x^2\,\dd(x^2)=\frac12\cos x^2\Big|_0^1=\frac{\cos1-1}2.
+\]
+\end{cnsolution}
+
 \subsection{沃利斯公式}
 3.2 节用降低次数和凑微分求 $\sin^nx$ 的不定积分, $n$ 大时很麻烦. 积分区间是 $\displaystyle\left[0,\frac\pi2\right]$ 时, 用分部积分可以得到一个简单的公式.
 \begin{example}\label{ex:c3-8-13}
@@ -21013,7 +21647,7 @@ $x<x_0$ 时, 先交换上下限, 在 $[x,x_0]$ 上用积分第一中值定理, �
 
 (5) 被积函数含有 $f(x+t)$, $f(2x-u)$ 这样的项时, 先换元, 把 $x$ 移到积分限上, 再求导 (例\ref{ex:c3-h8-4}、例\ref{ex:c3-8-10}). 等式中的积分上限、下限都是常数时, 积分是一个数, 先把它记作一个字母, 再代回等式求出这个数 (例\ref{ex:c3-h8-11}).
 
-(6) 分部积分时, $uv$ 这一项先代入上下限. 被积函数含有没有给出表达式的函数 $f$ 的导数时, 把 $f$ 的导数与 $\dd x$ 凑成 $\dd v$, 分部积分以后 $f$ 的导数少一阶 (例\ref{ex:c3-h8-6}、例\ref{ex:c3-h8-12}). $\sin^nx$, $\cos^nx$ 在 $\displaystyle\left[0,\frac\pi2\right]$ 上的积分用沃利斯公式.
+(6) 分部积分时, $uv$ 这一项先代入上下限. 被积函数含有没有给出表达式的函数 $f$ 的导数时, 把 $f$ 的导数与 $\dd x$ 凑成 $\dd v$, 分部积分以后 $f$ 的导数少一阶 (例\ref{ex:c3-h8-6}、例\ref{ex:c3-h8-12}). $f$ 是变限积分时, 取 $u=f(x)$, 分部积分后 $f$ 换成 $f'$ (例\ref{ex:c3-8-vl}). $\sin^nx$, $\cos^nx$ 在 $\displaystyle\left[0,\frac\pi2\right]$ 上的积分用沃利斯公式.
 \section{广义积分}
 3.4 节定义定积分时, 积分区间 $[a,b]$ 是有限区间. 由 3.4 节可积的必要条件, 可积的函数在 $[a,b]$ 上有界. 但是许多问题中, 积分区间是无穷区间, 或者被积函数无界. 例如本节例\ref{ex:c3-9-5} 求点电荷电场中的电位时, 要把单位正电荷移到无穷远处, 积分区间是无穷区间. 本节把定积分推广到这两种情形, 推广后的积分称为广义积分.
 \definecolor{c39light}{gray}{0.9}
@@ -21157,7 +21791,7 @@ $\displaystyle\int_c^{c'}f(x)\,\dd x$ 是一个确定的数, 与 $a$, $b$ 无关
 \]
 差和常数倍也是这样. 但拆开后各项的广义积分可能发散, 这时就不能逐项积分.
 \begin{example}\label{ex:c3-h9-1}
-\textnormal{(选自教材习题3.9(1))} 判断广义积分 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^2(1+x)}$ 的敛散性, 收敛时求出它的值.
+\textnormal{(指定作业: 习题3.9(1))} 判断广义积分 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^2(1+x)}$ 的敛散性, 收敛时求出它的值.
 \end{example}
 \begin{cnsolution}
 先拆成最简分式之和. 因为 $1=(1+x)-x$, 所以
@@ -21357,8 +21991,43 @@ I=-e^{-x}\sin x+\int e^{-x}\cos x\,\dd x=-e^{-x}\sin x-e^{-x}\cos x-I.
 \]
 \end{cnsolution}
 (5) 先求不定积分, 再取极限. 如果直接对广义积分分部积分两次, 再像解方程一样求出它, 要事先知道这个广义积分收敛, 否则它不表示数, 不能移项.
+
+与 3.8 节例\ref{ex:c3-8-vl} 一样, $f$ 求不出表达式、但 $f'$ 能写出时, 取 $u=f(x)$ 分部积分. 用于广义积分时, 还要求出 $x\to+\infty$ 时 $uv$ 的极限.
+\begin{example}\label{ex:c3-e20-25}
+\textnormal{(2020 年秋季期末试题)} 设 $f'(x)=e^{-x^2}$, 并且 $\displaystyle\lim_{x\to+\infty}f(x)=0$. 求 $\displaystyle\int_0^{+\infty}x^2f(x)\,\dd x$.
+\end{example}
+\par\indent\textbf{分析:} 3.2 节说过 $\displaystyle\int e^{-x^2}\,\dd x$ 积不出, 所以 $f$ 求不出表达式, 但已知 $f'(x)=e^{-x^2}$. 取 $u=f(x)$, $\displaystyle\dd v=x^2\,\dd x=\dd\left(\frac{x^3}3\right)$, 分部积分后 $f$ 换成 $f'$, 剩下的积分 $\displaystyle\int x^3e^{-x^2}\,\dd x$ 可以求出. 按本小节分部积分的说明, 还要看 $\displaystyle uv=\frac{x^3}3f(x)$ 在 $x\to+\infty$ 时有没有极限. 这是 $\infty\cdot0$ 型, 化成 $\displaystyle\frac00$ 型以后用洛必达法则, 分子求导时 $f$ 也换成了 $f'$.
+\begin{cnsolution}
+$f'(x)=e^{-x^2}$ 在 $[0,+\infty)$ 上连续. 取 $u=f(x)$, $\displaystyle v=\frac{x^3}3$.
+
+(1) 求 $uv$ 的极限. $x\to+\infty$ 时 $f(x)\to0$, $x^3\to+\infty$. 把 $x^3f(x)$ 写成 $\displaystyle\frac{f(x)}{x^{-3}}$, 是 $\displaystyle\frac00$ 型. 分母的导数 $-3x^{-4}\ne0$, 由洛必达法则,
+\[
+\lim_{x\to+\infty}x^3f(x)=\lim_{x\to+\infty}\frac{f(x)}{x^{-3}}\overset{0/0}{=}\lim_{x\to+\infty}\frac{e^{-x^2}}{-3x^{-4}}=-\frac13\lim_{x\to+\infty}\frac{x^4}{e^{x^2}}.
+\]
+令 $s=x^2$, 则 $x\to+\infty$ 时 $s\to+\infty$, 并且 $\displaystyle\frac{x^4}{e^{x^2}}=\frac{s^2}{e^s}$. 由 2.7 节例\ref{ex:c2-7-5} ($\mu=2$, $a=e$), 它趋于 $0$. 所以 $\displaystyle\lim_{x\to+\infty}\frac{x^3}3f(x)=0$. 又 $x=0$ 时 $\displaystyle\frac{x^3}3f(x)=0$, 所以 $\displaystyle\frac{x^3}3f(x)\Big|_0^{+\infty}=0$.
+
+(2) 求剩下的积分 $\displaystyle\int_0^{+\infty}\frac{x^3}3e^{-x^2}\,\dd x$. 先求不定积分. 因为 $\displaystyle x\,\dd x=\frac12\dd(x^2)$, 令 $s=x^2$, 得
+\[
+\int x^3e^{-x^2}\,\dd x=\frac12\int se^{-s}\,\dd s.
+\]
+再分部积分, 取 $u=s$, $\dd v=e^{-s}\,\dd s=\dd(-e^{-s})$:
+\[
+\int se^{-s}\,\dd s=-se^{-s}+\int e^{-s}\,\dd s=-(s+1)e^{-s}+C.
+\]
+所以 $\displaystyle-\frac12(x^2+1)e^{-x^2}$ 是 $x^3e^{-x^2}$ 的一个原函数. $x\to+\infty$ 时 $s\to+\infty$, 由例\ref{ex:c2-7-5}, $\displaystyle(x^2+1)e^{-x^2}=\frac s{e^s}+\frac1{e^s}\to0$; $x=0$ 时它等于 $1$. 于是
+\[
+\int_0^{+\infty}x^3e^{-x^2}\,\dd x=-\frac12(x^2+1)e^{-x^2}\Big|_0^{+\infty}=0-\left(-\frac12\right)=\frac12.
+\]
+
+(3) $x\to+\infty$ 时 $uv$ 有极限, 右边的积分收敛, 由本小节分部积分的说明, 原广义积分收敛, 并且
+\[
+\int_0^{+\infty}x^2f(x)\,\dd x=\frac{x^3}3f(x)\Big|_0^{+\infty}-\frac13\int_0^{+\infty}x^3e^{-x^2}\,\dd x=0-\frac13\cdot\frac12=-\frac16.
+\]
+\end{cnsolution}
+由 $f'(x)>0$ 和 $\displaystyle\lim_{x\to+\infty}f(x)=0$, $f$ 严格单调增加, 趋于 $0$, 所以 $f(x)<0$. 积分是负数, 与结果相符.
+
 \begin{example}\label{ex:c3-h9-4}
-\textnormal{(选自教材习题3.9(4))} 已知 $\displaystyle\int_0^{+\infty}\frac{\sin x}x\,\dd x=\frac\pi2$, 计算 $\displaystyle\int_0^{+\infty}\frac{\sin^2x}{x^2}\,\dd x$.
+\textnormal{(指定作业: 习题3.9(4))} 已知 $\displaystyle\int_0^{+\infty}\frac{\sin x}x\,\dd x=\frac\pi2$, 计算 $\displaystyle\int_0^{+\infty}\frac{\sin^2x}{x^2}\,\dd x$.
 \end{example}
 \par\indent\textbf{分析:} 被积函数是 $\sin^2x$ 与 $\displaystyle\frac1{x^2}$ 的积. 取 $u=\sin^2x$, $\displaystyle\dd v=\frac{\dd x}{x^2}=\dd\left(-\frac1x\right)$. $\sin^2x$ 的导数是 $2\sin x\cos x=\sin2x$, 分部积分后出现 $\displaystyle\frac{\sin2x}x$, 令 $t=2x$ 就是已知积分的被积函数. 但 $\displaystyle v=-\frac1x$ 在 $x=0$ 处没有定义, 所以在 $[\varepsilon,b]$ 上分部积分, 两端都取极限.
 \begin{cnsolution}
@@ -21546,7 +22215,7 @@ $p\ne1$ 时,
 \end{cnsolution}
 (7) 中原函数 $F$ 在 $[a,b]$ 上连续, 两段相加就是 $F(b)-F(a)$. 所以瑕点只在端点处并且原函数在端点处连续时, 可以像定积分那样直接代入上限和下限. 瑕点在区间内部时就不行了.
 \begin{example}\label{ex:c3-h9-8}
-\textnormal{(选自教材习题3.9(8))} 判断广义积分 $\displaystyle\int_{-\frac12}^{\frac12}\frac{\dd x}{x^2\sqrt{1-x^2}}$ 的敛散性, 收敛时求出它的值.
+\textnormal{(指定作业: 习题3.9(8))} 判断广义积分 $\displaystyle\int_{-\frac12}^{\frac12}\frac{\dd x}{x^2\sqrt{1-x^2}}$ 的敛散性, 收敛时求出它的值.
 \end{example}
 \par\indent\textbf{分析:} 被积函数在 $x=0$ 处没有定义, $x\to0$ 时趋于 $+\infty$, 瑕点 $0$ 在积分区间内部. 按定义\ref{def:c3-9-unb2} (2), 要分成 $\displaystyle\left[-\frac12,0\right]$ 与 $\displaystyle\left[0,\frac12\right]$ 两段, 只要有一段发散, 原积分就发散. 因为 $0<\sqrt{1-x^2}<1$, 被积函数比 $\displaystyle\frac1{x^2}$ 大. 由命题\ref{prop:c3-9-p2} ($p=2$), $\displaystyle\int_0^{\frac12}\frac{\dd x}{x^2}$ 发散, 所以拿 $\displaystyle\frac1{x^2}$ 来比较.
 \begin{cnsolution}
@@ -21564,7 +22233,7 @@ $\varepsilon\to0^+$ 时右边趋于 $+\infty$, 所以左边也趋于 $+\infty$, 
 
 积分区间是无穷区间、被积函数又有瑕点时, 要像 $\displaystyle\int_0^{+\infty}\frac{\dd x}{x^p}$ 那样先用分点把积分区间分开.
 \begin{example}\label{ex:c3-h9-9}
-\textnormal{(选自教材习题3.9(9))} 判断广义积分 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x\sqrt{x^2-1}}$ 的敛散性, 收敛时求出它的值.
+\textnormal{(指定作业: 习题3.9(9), 教材下限误印为 $0$)} 判断广义积分 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x\sqrt{x^2-1}}$ 的敛散性, 收敛时求出它的值.
 \end{example}
 \begin{cnsolution}
 积分区间是无穷区间, 并且 $x\to1^+$ 时被积函数趋于 $+\infty$, $x=1$ 是瑕点. 有两处要取极限, 所以在 $x=2$ 处分开, 分别看 $[1,2]$ 与 $[2,+\infty)$ 上的积分.
@@ -21583,6 +22252,43 @@ x\sqrt{x^2-1}=\frac1t\sqrt{\frac1{t^2}-1}=\frac1t\cdot\frac{\sqrt{1-t^2}}t=\frac
 \]
 两段都收敛, 所以广义积分收敛, 值为 $\displaystyle\frac\pi3+\frac\pi6=\frac\pi2$.
 \end{cnsolution}
+
+分段函数从 $-\infty$ 积到 $x$ 时, 也要像 3.7 节例\ref{ex:c3-e25-31} 那样, 按 $x$ 所在的段分别写出表达式. 每一段还要先找出要取极限的地方.
+\begin{example}\label{ex:c3-e21-23}
+\textnormal{(2021 年秋季期末试题)} 设
+\[
+f(x)=\begin{cases}\displaystyle\frac1{1+x^2}, & x\le0,\\[3mm] \displaystyle\frac1{\sqrt x(1+x)}, & x>0.\end{cases}
+\]
+对 $x\in(-\infty,+\infty)$, 求 $\displaystyle F(x)=\int_{-\infty}^xf(t)\,\dd t$ 的表达式.
+\end{example}
+\begin{cnsolution}
+分段点是 $0$, 所以按 $x\le0$ 与 $x>0$ 分两种情形. 先找要取极限的地方. 下限是 $-\infty$; 又 $t\to0^+$ 时 $\sqrt t(1+t)\to0$, $f(t)\to+\infty$, 所以 $0$ 是瑕点.
+
+(1) $x\le0$. 在 $(-\infty,x]$ 上 $\displaystyle f(t)=\frac1{1+t^2}$, 连续, 只有下限要取极限. 与例\ref{ex:c3-9-2} 一样, $\arctan t$ 是一个原函数, $\displaystyle\lim_{t\to-\infty}\arctan t=-\frac\pi2$, 所以
+\[
+F(x)=\arctan t\Big|_{-\infty}^x=\arctan x-\left(-\frac\pi2\right)=\arctan x+\frac\pi2.
+\]
+
+(2) $x>0$. 积分区间 $(-\infty,x]$ 上有两处要取极限, 即 $-\infty$ 和瑕点 $0$, 所以用 $0$ 把它分成两段:
+\[
+F(x)=\int_{-\infty}^0f(t)\,\dd t+\int_0^x\frac{\dd t}{\sqrt t(1+t)}.
+\]
+由 (1), 第一段等于 $\displaystyle F(0)=\frac\pi2$. 第二段以 $0$ 为瑕点. 先求原函数. 因为 $\displaystyle\frac{\dd t}{\sqrt t}=2\,\dd\bigl(\sqrt t\bigr)$, $t=\bigl(\sqrt t\bigr)^2$, 用凑微分法得
+\[
+\int\frac{\dd t}{\sqrt t(1+t)}=2\int\frac{\dd\bigl(\sqrt t\bigr)}{1+\bigl(\sqrt t\bigr)^2}=2\arctan\sqrt t+C.
+\]
+原函数 $2\arctan\sqrt t$ 在 $[0,x]$ 上连续, 与例\ref{ex:c3-9-8} 一样直接代入:
+\[
+\int_0^x\frac{\dd t}{\sqrt t(1+t)}=2\arctan\sqrt t\Big|_0^x=2\arctan\sqrt x.
+\]
+两段都收敛, 所以 $\displaystyle F(x)=\frac\pi2+2\arctan\sqrt x$.
+
+因此
+\[
+F(x)=\begin{cases}\displaystyle\arctan x+\frac\pi2, & x\le0,\\[3mm] \displaystyle\frac\pi2+2\arctan\sqrt x, & x>0.\end{cases}
+\]
+\end{cnsolution}
+
 有些积分本来是通常的定积分, 但在计算过程中出现了广义积分.
 \begin{example}\label{ex:c3-9-9}
 \textnormal{(教材例9.9)} 计算 $\displaystyle\int_0^1x\arcsin\bigl(2\sqrt{x(1-x)}\bigr)\,\dd x$.
@@ -21641,7 +22347,7 @@ I=\frac12\int_0^{\frac12}\frac{\dd\bigl[x(1-x)\bigr]}{\sqrt{x(1-x)}}=\sqrt{x(1-x
 
 (3) 要记住 $p$ 积分的结论. $\displaystyle\int_a^{+\infty}\frac{\dd x}{x^p}$ ($a>0$) 当且仅当 $p>1$ 时收敛; $\displaystyle\int_a^b\frac{\dd x}{(x-a)^p}$ ($p>0$) 当且仅当 $p<1$ 时收敛 (命题\ref{prop:c3-9-p1}、命题\ref{prop:c3-9-p2}). 被积函数大于一个发散的 $p$ 积分的被积函数时, 用保序性说明它发散 (例\ref{ex:c3-h9-8}).
 
-(4) 换元和分部积分都先在不含瑕点的有限闭区间上做, 再取极限. 换元的函数严格单调时, 可以把 $\pm\infty$ 和瑕点对应的值直接作为新的积分限 (例\ref{ex:c3-9-3}、例\ref{ex:c3-9-9}). 分部积分时, $uv$ 在要取极限的端点处必须有极限 (例\ref{ex:c3-h9-2}、例\ref{ex:c3-h9-4}、例\ref{ex:c3-9-8} (2)).
+(4) 换元和分部积分都先在不含瑕点的有限闭区间上做, 再取极限. 换元的函数严格单调时, 可以把 $\pm\infty$ 和瑕点对应的值直接作为新的积分限 (例\ref{ex:c3-9-3}、例\ref{ex:c3-9-9}). 分部积分时, $uv$ 在要取极限的端点处必须有极限 (例\ref{ex:c3-h9-2}、例\ref{ex:c3-h9-4}、例\ref{ex:c3-9-8} (2)). 只知道 $f'$ 时取 $u=f(x)$, $uv$ 的极限常用洛必达法则求 (例\ref{ex:c3-e20-25}).
 
 (5) 拆成几项以后, 如果各项的广义积分发散, 就不能分开积分. 这时先在有限区间上求出原函数, 把对数合并, 再取极限 (例\ref{ex:c3-h9-1}、例\ref{ex:c3-h9-2} (2)).
 \section{定积分的应用}
@@ -21789,9 +22495,71 @@ S=\int_a^b\bigl[f(x)-g(x)\bigr]\dd x.
 
 这个公式不要求 $f$, $g$ 非负. 图中 $g$ 的一部分在 $x$ 轴下方. 把两条曲线同时向上平移同一段距离, 图形的面积不变, $f(x)-g(x)$ 也不变. 平移到 $g(x)\ge0$ 以后, 图形是 $y=f(x)$ 下方的曲边梯形去掉 $y=g(x)$ 下方的曲边梯形, 面积为 $\displaystyle\int_a^bf(x)\,\dd x-\int_a^bg(x)\,\dd x$, 与公式一致.
 
+\begin{example}\label{ex:c3-h10-1c}
+\textnormal{(指定作业: 习题3.10第1题(1)(3))} 求下列曲线所围成的图形的面积:
+\[
+\text{(1)}\ 2y=x^2\ \text{与}\ x=y-1;\qquad\text{(3)}\ \sqrt x+\sqrt y=1,\ x=0\ \text{和}\ y=0.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 抛物线是 $\displaystyle y=\frac{x^2}2$, 直线是 $y=x+1$. 两式联立, 得 $x^2-2x-2=0$, 所以交点的横坐标是 $x=1\pm\sqrt3$. 两个函数的差是
+\[
+(x+1)-\frac{x^2}2=-\frac12\bigl(x^2-2x-2\bigr).
+\]
+当 $1-\sqrt3<x<1+\sqrt3$ 时 $x^2-2x-2<0$, 这个差大于 $0$, 所以图形的上边是直线, 下边是抛物线. 下图中浅色部分是所求的图形.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.75cm,font=\small]
+\fill[c310light] plot[domain=-0.7321:2.7321,samples=60] (\x,{\x*\x/2})--cycle;
+\draw[->] (-1.5,0)--(3.6,0) node[right] {$x$};
+\draw[->] (0,-0.6)--(0,4.7) node[above] {$y$};
+\draw[thick,domain=-1.3:2.9,samples=60] plot (\x,{\x*\x/2});
+\draw[thick] (-1.3,-0.3)--(3.1,4.1) node[right] {$y=x+1$};
+\fill (-0.7321,0.2679) circle (1.2pt);
+\fill (2.7321,3.7321) circle (1.2pt);
+\node[below right] at (0,0) {$O$};
+\node[left] at (-1.3,0.845) {$\displaystyle y=\frac{x^2}2$};
+\end{tikzpicture}
+\end{center}
+
+由“上边减下边”,
+\[
+S=\int_{1-\sqrt3}^{1+\sqrt3}\left(x+1-\frac{x^2}2\right)\dd x.
+\]
+积分限是 $1\pm\sqrt3$, 直接代入 $x^2$, $x^3$ 计算比较麻烦. 所以先配方, 把被积函数写成 $x-1$ 的式子:
+\[
+x+1-\frac{x^2}2=-\frac12\bigl(x^2-2x-2\bigr)=-\frac12\bigl[(x-1)^2-3\bigr]=\frac32-\frac{(x-1)^2}2.
+\]
+$\displaystyle\frac{(x-1)^2}2$ 的一个原函数是 $\displaystyle\frac{(x-1)^3}6$. 代入积分限时 $x-1=\pm\sqrt3$, 而 $\bigl(\pm\sqrt3\bigr)^3=\pm3\sqrt3$. 于是
+\[
+S=\left(\frac32x-\frac{(x-1)^3}6\right)\Big|_{1-\sqrt3}^{1+\sqrt3}=\frac32\cdot2\sqrt3-\frac{3\sqrt3-\bigl(-3\sqrt3\bigr)}6=3\sqrt3-\sqrt3=2\sqrt3.
+\]
+
+(3) 方程中有 $\sqrt x$ 与 $\sqrt y$, 所以 $x\ge0$, $y\ge0$. 由 $\sqrt y=1-\sqrt x\ge0$ 得 $0\le x\le1$, 两边平方, 得
+\[
+y=\bigl(1-\sqrt x\bigr)^2\quad(0\le x\le1).
+\]
+曲线从 $(0,1)$ 连到 $(1,0)$, 与两条坐标轴围成下图中的浅色部分.
+\begin{center}
+\begin{tikzpicture}[scale=2.4,font=\small]
+\fill[c310light] (0,0)--plot[domain=0:1,samples=60] ({\x*\x},{(1-\x)^2})--cycle;
+\draw[->] (-0.2,0)--(1.3,0) node[right] {$x$};
+\draw[->] (0,-0.2)--(0,1.3) node[above] {$y$};
+\draw[thick,domain=0:1,samples=60] plot ({\x*\x},{(1-\x)^2});
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,1) {$1$};
+\node[above right] at (0.3,0.3) {$\sqrt x+\sqrt y=1$};
+\end{tikzpicture}
+\end{center}
+
+图形的上边是这条曲线, 下边是 $x$ 轴, 所以
+\[
+S=\int_0^1\bigl(1-\sqrt x\bigr)^2\,\dd x=\int_0^1\bigl(1-2\sqrt x+x\bigr)\dd x=\left(x-\frac43x^{\frac32}+\frac{x^2}2\right)\Big|_0^1=1-\frac43+\frac12=\frac16.
+\]
+\end{cnsolution}
 图形的上边或下边由几段不同的曲线组成时, 要在分界点把积分区间分开.
 \begin{example}\label{ex:c3-h10-2}
-\textnormal{(选自教材习题3.10第2题)} 求抛物线 $y=-x^2+4x-3$ 与它在点 $A(0,-3)$ 和 $B(3,0)$ 处的切线所围成的图形的面积.
+\textnormal{(指定作业: 习题3.10第2题)} 求抛物线 $y=-x^2+4x-3$ 与它在点 $A(0,-3)$ 和 $B(3,0)$ 处的切线所围成的图形的面积.
 \end{example}
 \begin{cnsolution}
 先求两条切线. $y'=-2x+4$, 在 $A$ 处 $y'=4$, 在 $B$ 处 $y'=-2$, 所以两条切线分别是
@@ -21993,7 +22761,7 @@ S=\frac12\int_\alpha^\beta r^2(\theta)\,\dd\theta.
 
 例如圆 $r=a$ ($0\le\theta\le2\pi$) 的面积是 $\displaystyle\frac12\int_0^{2\pi}a^2\,\dd\theta=\pi a^2$, 与圆的面积公式一致.
 \begin{example}\label{ex:c3-h10-1a}
-\textnormal{(选自教材习题3.10第1题(9))} 求心形线 $r=a(1+\cos\theta)$ ($a>0$) 所围成的图形的面积.
+\textnormal{(指定作业: 习题3.10第1题(9))} 求心形线 $r=a(1+\cos\theta)$ ($a>0$) 所围成的图形的面积.
 \end{example}
 \begin{cnsolution}
 $\theta$ 从 $0$ 变到 $2\pi$ 时, $r\ge0$, 点从 $(2a,0)$ 出发绕极点一周, 回到出发点, 画出整条曲线. 下图画的是 $a=1$ 的情形.
@@ -22181,7 +22949,7 @@ S=\int_0^{2\pi}a(1-\cos t)\cdot a(1-\cos t)\,\dd t=a^2\int_0^{2\pi}\bigl(1-2\cos
 与例\ref{ex:c3-h10-1a} 一样, 三项的积分分别是 $2\pi$, $0$, $\pi$, 所以 $S=3\pi a^2$. 摆线是半径为 $a$ 的圆沿 $x$ 轴滚动时, 圆周上一个定点的轨迹 (2.3 节例\ref{ex:c2-3-7}), 所以这个面积是滚动的圆的面积的 $3$ 倍.
 \end{cnsolution}
 \begin{example}\label{ex:c3-h10-1b}
-\textnormal{(选自教材习题3.10第1题(6))} 求星形线 $x=a\cos^3t$, $y=a\sin^3t$ ($a>0$, $0\le t\le2\pi$) 所围成的图形的面积.
+\textnormal{(指定作业: 习题3.10第1题(6))} 求星形线 $x=a\cos^3t$, $y=a\sin^3t$ ($a>0$, $0\le t\le2\pi$) 所围成的图形的面积.
 \end{example}
 \begin{cnsolution}
 把 $t$ 换成 $-t$, 点 $(x,y)$ 变为 $(x,-y)$; 把 $t$ 换成 $\pi-t$, 点 $(x,y)$ 变为 $(-x,y)$. 所以曲线关于两条坐标轴都对称, 所求面积是第一象限部分 (下图中的深色部分) 的 $4$ 倍. 图中 $a=1$.
@@ -22243,7 +23011,7 @@ s=2\left[\frac14\cdot\frac{\sqrt2}2+\frac18\ln\frac{1+\sqrt2}2-\frac18\ln\frac12
 \]
 它在 2.11 节估计的范围内, 也比那里算出的内接折线的长度 $1.474$ 略大, 与弧长是内接折线长度的上确界相符.
 \begin{example}\label{ex:c3-h10-3a}
-\textnormal{(选自教材习题3.10第3题(2))} 求曲线 $y=\ln x$ 从 $x=\sqrt3$ 到 $x=\sqrt8$ 一段的弧长.
+\textnormal{(指定作业: 习题3.10第3题(2))} 求曲线 $y=\ln x$ 从 $x=\sqrt3$ 到 $x=\sqrt8$ 一段的弧长.
 \end{example}
 \begin{cnsolution}
 $\displaystyle y'=\frac1x$, 所以
@@ -22259,6 +23027,78 @@ s=\int_2^3\frac t{\sqrt{t^2-1}}\cdot\frac t{\sqrt{t^2-1}}\,\dd t=\int_2^3\frac{t
 s=1+\frac12\ln\frac{t-1}{t+1}\Big|_2^3=1+\frac12\left(\ln\frac12-\ln\frac13\right)=1+\frac12\ln\frac32.
 \]
 \end{cnsolution}
+
+曲线由变限积分给出时, 弧长公式中只用到 $y'$, 而 $y'$ 可以由 3.7 节定理\ref{thm:c3-7-deriv} 直接写出, 不必先求出 $y$.
+\begin{example}\label{ex:c3-e21-25}
+\textnormal{(2021 年秋季期末试题)} 求曲线 $\displaystyle y=\int_0^x\tan t\,\dd t$ $\displaystyle\left(0\le x\le\frac\pi4\right)$ 的弧长.
+\end{example}
+\begin{cnsolution}
+$\tan t$ 在 $\displaystyle\left[0,\frac\pi4\right]$ 上连续, 由 3.7 节定理\ref{thm:c3-7-deriv}, $y'=\tan x$, 它在这个区间上连续. 于是
+\[
+1+y'^2=1+\tan^2x=\frac{\cos^2x+\sin^2x}{\cos^2x}=\sec^2x.
+\]
+开方得 $|\sec x|$. 在 $\displaystyle\left[0,\frac\pi4\right]$ 上 $\cos x>0$, 所以 $|\sec x|=\sec x$. 由 3.2 节例\ref{ex:c3-2-7}(2) 的 $\displaystyle\int\sec x\,\dd x=\ln|\sec x+\tan x|+C$,
+\[
+s=\int_0^{\frac\pi4}\sec x\,\dd x=\ln|\sec x+\tan x|\Big|_0^{\frac\pi4}=\ln\bigl(\sqrt2+1\bigr)-\ln1=\ln\bigl(1+\sqrt2\bigr).
+\]
+\end{cnsolution}
+下面一题的曲线也由变限积分给出, 根号下的式子要先化成完全平方.
+\begin{example}\label{ex:c3-e23-26}
+\textnormal{(2023 年秋季期末试题)} 已知曲线 $\displaystyle y=\int_0^x\sqrt{\sin t}\,\dd t$ ($0\le x\le\pi$).
+
+(1) 求这段曲线的弧长;
+
+(2) 证明这段曲线与直线 $y=0$ 和 $x=\pi$ 所围成的图形的面积不小于 $\pi$.
+\end{example}
+\begin{cnsolution}
+(1) 在 $[0,\pi]$ 上 $\sin t\ge0$, 所以 $\sqrt{\sin t}$ 有意义, 并且连续. 与例\ref{ex:c3-e21-25} 一样, $y'=\sqrt{\sin x}$, 所以
+\[
+s=\int_0^\pi\sqrt{1+\sin x}\,\dd x.
+\]
+要去掉根号, 就要把 $1+\sin x$ 写成完全平方. 由 $\displaystyle1=\sin^2\frac x2+\cos^2\frac x2$ 和二倍角公式 $\displaystyle\sin x=2\sin\frac x2\cos\frac x2$, 得
+\[
+1+\sin x=\sin^2\frac x2+2\sin\frac x2\cos\frac x2+\cos^2\frac x2=\left(\sin\frac x2+\cos\frac x2\right)^2.
+\]
+开方得 $\displaystyle\left|\sin\frac x2+\cos\frac x2\right|$. 当 $0\le x\le\pi$ 时 $\displaystyle0\le\frac x2\le\frac\pi2$, 这时 $\displaystyle\sin\frac x2\ge0$, $\displaystyle\cos\frac x2\ge0$, 所以绝对值可以直接去掉. 于是
+\[
+s=\int_0^\pi\left(\sin\frac x2+\cos\frac x2\right)\dd x=\left(-2\cos\frac x2+2\sin\frac x2\right)\Big|_0^\pi=(0+2)-(-2+0)=4.
+\]
+
+(2) 被积函数 $\sqrt{\sin t}\ge0$, 所以在 $[0,\pi]$ 上 $y\ge0$, 曲线在 $x$ 轴上方, 从原点出发. 图形就是曲线 $y=y(x)$, 直线 $x=\pi$ 和 $x$ 轴围成的曲边梯形 (下图中的浅色部分), 它的面积
+\[
+A=\int_0^\pi y\,\dd x=\int_0^\pi\left(\int_0^x\sqrt{\sin t}\,\dd t\right)\dd x.
+\]
+$\displaystyle\int\sqrt{\sin t}\,\dd t$ 积不出, 求不出 $y$ 的表达式, 也就求不出 $A$ 的值. 要证明的是 $A\ge\pi$, 所以把 $\sqrt{\sin t}$ 换成比它小、又积得出的函数. 因为 $0\le\sin t\le1$, 所以
+\[
+\sin t=\sqrt{\sin t}\cdot\sqrt{\sin t}\le\sqrt{\sin t}.
+\]
+对 $[0,\pi]$ 中的每个 $x$, 在 $[0,x]$ 上用 3.6 节的保序性 (定理\ref{thm:c3-6-order}), 得
+\[
+y=\int_0^x\sqrt{\sin t}\,\dd t\ge\int_0^x\sin t\,\dd t=1-\cos x.
+\]
+下图中的虚线是 $y=1-\cos x$, 它在曲线的下方.
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,font=\small]
+\fill[c310light] plot coordinates {(0.0000,0.0000) (0.0982,0.0205) (0.1963,0.0579) (0.2945,0.1062) (0.3927,0.1632) (0.4909,0.2273) (0.5890,0.2977) (0.6872,0.3734) (0.7854,0.4538) (0.8836,0.5383) (0.9817,0.6263) (1.0799,0.7172) (1.1781,0.8105) (1.2763,0.9057) (1.3744,1.0024) (1.4726,1.1000) (1.5708,1.1981) (1.6690,1.2962) (1.7671,1.3939) (1.8653,1.4905) (1.9635,1.5858) (2.0617,1.6791) (2.1598,1.7700) (2.2580,1.8580) (2.3562,1.9424) (2.4544,2.0229) (2.5525,2.0986) (2.6507,2.1690) (2.7489,2.2331) (2.8471,2.2901) (2.9452,2.3384) (3.0434,2.3758) (3.1416,2.3963)}--(3.1416,0)--cycle;
+\draw[thick] plot[smooth] coordinates {(0.0000,0.0000) (0.0982,0.0205) (0.1963,0.0579) (0.2945,0.1062) (0.3927,0.1632) (0.4909,0.2273) (0.5890,0.2977) (0.6872,0.3734) (0.7854,0.4538) (0.8836,0.5383) (0.9817,0.6263) (1.0799,0.7172) (1.1781,0.8105) (1.2763,0.9057) (1.3744,1.0024) (1.4726,1.1000) (1.5708,1.1981) (1.6690,1.2962) (1.7671,1.3939) (1.8653,1.4905) (1.9635,1.5858) (2.0617,1.6791) (2.1598,1.7700) (2.2580,1.8580) (2.3562,1.9424) (2.4544,2.0229) (2.5525,2.0986) (2.6507,2.1690) (2.7489,2.2331) (2.8471,2.2901) (2.9452,2.3384) (3.0434,2.3758) (3.1416,2.3963)};
+\draw[densely dashed,domain=0:3.1416,samples=60] plot (\x,{1-cos(deg(\x))});
+\draw (3.1416,0)--(3.1416,2.3963);
+\draw[->] (-0.3,0)--(3.7,0) node[right] {$x$};
+\draw[->] (0,-0.3)--(0,2.8) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (3.1416,0) {$\pi$};
+\node[right] at (3.2,2.4) {$\displaystyle y=\int_0^x\sqrt{\sin t}\,\dd t$};
+\draw (2.8,1.942)--(3.5,1.4) node[right] {$y=1-\cos x$};
+\end{tikzpicture}
+\end{center}
+
+在 $[0,\pi]$ 上再用一次保序性, 得
+\[
+A=\int_0^\pi y\,\dd x\ge\int_0^\pi(1-\cos x)\,\dd x=(x-\sin x)\Big|_0^\pi=\pi.
+\]
+\end{cnsolution}
+用数值计算可以得到 $A\approx3.76$, 比 $\pi$ 大一些. 证明积分不等式时, 如果被积函数积不出, 常把它换成比它大或比它小、又积得出的函数, 再用保序性.
+
 \begin{example}\label{ex:c3-10-10}
 \textnormal{(教材例10.10)} 求曲线 $y^3=x^2$ 从 $x=-1$ 到 $x=1$ 一段的弧长.
 \end{example}
@@ -22297,6 +23137,27 @@ s=2\cdot\frac49\int_0^1\left(1+\frac94y\right)^{\frac12}\dd\left(1+\frac94y\righ
 \end{cnsolution}
 结果约为 $2.879$. 图中虚线是由 $(-1,1)$, $O$, $(1,1)$ 组成的内接折线, 长 $2\sqrt2\approx2.828$, 比弧长略小.
 
+\begin{example}\label{ex:c3-e22-24}
+\textnormal{(2022 年秋季期末试题)} 求曲线 $\displaystyle x=\frac14y^2-\frac12\ln y$ ($1\le y\le e$) 的弧长.
+\end{example}
+\begin{cnsolution}
+方程把 $x$ 写成了 $y$ 的函数, 所以与例\ref{ex:c3-10-10} 一样, 用公式 $\displaystyle s=\int_c^d\sqrt{1+x'^2}\,\dd y$, 这里 $x'$ 表示 $x$ 对 $y$ 的导数.
+
+$\displaystyle x'=\frac y2-\frac1{2y}$. 平方时, 两项的乘积 $\displaystyle\frac y2\cdot\frac1{2y}=\frac14$ 是常数, 所以
+\[
+x'^2=\frac{y^2}4-2\cdot\frac14+\frac1{4y^2}=\frac{y^2}4-\frac12+\frac1{4y^2}.
+\]
+加上 $1$ 以后, 中间一项由 $\displaystyle-\frac12$ 变成 $\displaystyle+\frac12$, 正好是两项之和的平方:
+\[
+1+x'^2=\frac{y^2}4+\frac12+\frac1{4y^2}=\left(\frac y2+\frac1{2y}\right)^2.
+\]
+因为 $y>0$, 所以 $\displaystyle\frac y2+\frac1{2y}>0$, 开方得 $\displaystyle\sqrt{1+x'^2}=\frac y2+\frac1{2y}$. 于是
+\[
+s=\int_1^e\left(\frac y2+\frac1{2y}\right)\dd y=\left(\frac{y^2}4+\frac12\ln y\right)\Big|_1^e=\frac{e^2}4+\frac12-\frac14=\frac{e^2+1}4.
+\]
+\end{cnsolution}
+$1+x'^2$ 能化成完全平方, 是因为 $(a-b)^2+4ab=(a+b)^2$. 当 $\displaystyle ab=\frac14$ 时 $4ab=1$, 所以 $1+(a-b)^2=(a+b)^2$. 求弧长时, 如果导数是两项之差, 可以先看这两项的乘积是不是 $\displaystyle\frac14$.
+
 曲线由参数方程 $x=\varphi(t)$, $y=\psi(t)$ ($\alpha\le t\le\beta$) 给出时, 在 $[\alpha,\beta]$ 中取分点 $\alpha=t_0<t_1<\cdots<t_n=\beta$, 依次连接曲线上对应的点, 得到内接折线. 与 2.11 节一样, 把所有内接折线长度的上确界规定为这段曲线的弧长.
 
 设 $\varphi'$, $\psi'$ 在 $[\alpha,\beta]$ 上连续, $|\varphi'|$, $|\psi'|$ 的最大值分别为 $A$, $B$. 内接折线中参数从 $t_{k-1}$ 到 $t_k$ 的一段, 记 $\Delta x=\varphi(t_k)-\varphi(t_{k-1})$, $\Delta y=\psi(t_k)-\psi(t_{k-1})$, 它的长度 $\sqrt{(\Delta x)^2+(\Delta y)^2}\le|\Delta x|+|\Delta y|$. 由拉格朗日中值定理, $|\Delta x|\le A\Delta t_k$, $|\Delta y|\le B\Delta t_k$. 所以每条内接折线的长度都不超过 $(A+B)(\beta-\alpha)$, 由确界原理, 弧长存在. 与 2.11 节定理\ref{thm:c2-11-arc}(2) 的证明相同, 这样定义的弧长也可以分段相加.
@@ -22322,6 +23183,21 @@ s=\int_0^{2\pi}2a\sin\frac t2\,\dd t=-4a\cos\frac t2\Big|_0^{2\pi}=8a.
 \]
 在两个端点处 $x'$, $y'$ 同时为零, 摆线在这两点形成尖角. 由参数方程弧长公式后面的说明, 公式仍然成立. 一拱的长是滚动的圆的直径的 $4$ 倍, 曲线的形状见例\ref{ex:c3-10-8} 中的图.
 \end{cnsolution}
+\begin{example}\label{ex:c3-h10-3c}
+\textnormal{(指定作业: 习题3.10第3题(3))} 求曲线 $x=a(\cos t+t\sin t)$, $y=a(\sin t-t\cos t)$ ($a>0$, $0\le t\le2\pi$) 的弧长.
+\end{example}
+\begin{cnsolution}
+曲线由参数方程给出, 先求 $x'(t)$, $y'(t)$. 由乘积的求导法则, $(t\sin t)'=\sin t+t\cos t$, $(t\cos t)'=\cos t-t\sin t$, 所以
+\[
+x'(t)=a(-\sin t+\sin t+t\cos t)=at\cos t,\qquad y'(t)=a(\cos t-\cos t+t\sin t)=at\sin t.
+\]
+于是 $x'^2+y'^2=a^2t^2\bigl(\cos^2t+\sin^2t\bigr)=a^2t^2$. 因为 $a>0$, $t\ge0$, 开方得 $at$. $x'$, $y'$ 只在 $t=0$ 处同时为零, 由参数方程弧长公式后面的说明, 公式仍然成立. 所以
+\[
+s=\int_0^{2\pi}at\,\dd t=\frac a2t^2\Big|_0^{2\pi}=2\pi^2a.
+\]
+\end{cnsolution}
+教材题目没有写 $a$ 的符号. 这里补上 $a>0$, 这样开方才得到 $at$. 如果 $a<0$, 开方得 $|a|t$, 弧长是 $2\pi^2|a|$.
+
 曲线由极坐标方程 $r=r(\theta)$ ($\alpha\le\theta\le\beta$) 给出, 并且 $r'(\theta)$ 连续时, 把它看作以 $\theta$ 为参数的参数方程 $x=r(\theta)\cos\theta$, $y=r(\theta)\sin\theta$. 2.11 节已经算出 $\displaystyle\left(\frac{\dd x}{\dd\theta}\right)^2+\left(\frac{\dd y}{\dd\theta}\right)^2=r^2+r'^2$, 所以
 \[
 s=\int_\alpha^\beta\sqrt{r^2+r'^2}\,\dd\theta,
@@ -22355,6 +23231,34 @@ $r$ 与 $r'$ 只在 $\theta=0$ 处同时为零, 所以公式仍然成立. 下图
 \end{center}
 
 
+\end{cnsolution}
+\begin{example}\label{ex:c3-h10-3d}
+\textnormal{(指定作业: 习题3.10第3题(4))} 求曲线 $r=a\theta$ ($a>0$, $0\le\theta\le2\pi$) 的弧长.
+\end{example}
+\begin{cnsolution}
+$r'=a$, 所以 $r^2+r'^2=a^2\theta^2+a^2=a^2\bigl(\theta^2+1\bigr)$, 开方得 $a\sqrt{\theta^2+1}$. 由极坐标的弧长公式,
+\[
+s=a\int_0^{2\pi}\sqrt{\theta^2+1}\,\dd\theta.
+\]
+与例\ref{ex:c3-10-9} 一样, 用 3.2 节补充公式 (23), 取上面的符号. 公式 (23) 中的常数 $a$ 与本题的 $a$ 无关, 这里取为 $1$, 得
+\[
+\int\sqrt{\theta^2+1}\,\dd\theta=\frac\theta2\sqrt{\theta^2+1}+\frac12\ln\Bigl(\theta+\sqrt{\theta^2+1}\Bigr)+C.
+\]
+这里 $\theta+\sqrt{\theta^2+1}>0$, 所以对数里不用加绝对值. $\theta=0$ 时原函数的值是 $\displaystyle0+\frac12\ln1=0$, 所以
+\[
+s=a\left[\pi\sqrt{4\pi^2+1}+\frac12\ln\Bigl(2\pi+\sqrt{4\pi^2+1}\Bigr)\right]=\frac a2\left[2\pi\sqrt{4\pi^2+1}+\ln\Bigl(2\pi+\sqrt{4\pi^2+1}\Bigr)\right].
+\]
+结果约为 $21.26a$. 下图画的是 $a=1$ 的情形, 曲线从极点出发, 绕极点转一周, 离极点越来越远.
+\begin{center}
+\begin{tikzpicture}[scale=0.4,font=\small]
+\draw[->] (-4.3,0)--(7.4,0) node[right] {$x$};
+\draw[->] (0,-5.4)--(0,2.8) node[above] {$y$};
+\draw[thick,domain=0:6.2832,samples=150] plot ({\x*cos(deg(\x))},{\x*sin(deg(\x))});
+\fill (6.2832,0) circle (3pt) node[below right] {$2\pi$};
+\node[below left] at (0,0) {$O$};
+\node[below left] at (-2.9,-2.9) {$r=a\theta$};
+\end{tikzpicture}
+\end{center}
 \end{cnsolution}
 \begin{example}\label{ex:c3-h10-3b}
 \textnormal{(选自教材习题3.10第3题(5))} 求曲线 $\displaystyle r=a\sin^3\frac\theta3$ ($a>0$) 的全长.
@@ -22552,6 +23456,25 @@ V=\pi\int_a^b\bigl[f(x)\bigr]^2\,\dd x.
 \[
 \pi\left(R^2s-R^2s+Rs^2-\frac{s^3}3\right)=\pi s^2\left(R-\frac s3\right).
 \]
+\begin{example}\label{ex:c3-h10-5a}
+\textnormal{(指定作业: 习题3.10第5题(1)(2))} 求下列曲线所围成的图形绕 $x$ 轴旋转一周所成的旋转体的体积:
+\[
+\text{(1)}\ y=x^3,\ x=2,\ y=0;\qquad\text{(2)}\ xy=4,\ x=1,\ x=4,\ y=0.
+\]
+\end{example}
+\begin{cnsolution}
+两题的图形都是曲边梯形, 直接用旋转体的体积公式 $\displaystyle V=\pi\int_a^b\bigl[f(x)\bigr]^2\,\dd x$.
+
+(1) 曲线 $y=x^3$ 与 $x$ 轴交于原点, 所以图形是曲线 $y=x^3$, 直线 $x=2$ 和 $x$ 轴在 $[0,2]$ 上围成的曲边梯形. 于是
+\[
+V=\pi\int_0^2\bigl(x^3\bigr)^2\,\dd x=\pi\int_0^2x^6\,\dd x=\pi\cdot\frac{x^7}7\Big|_0^2=\frac{128}7\pi.
+\]
+
+(2) 曲线是 $\displaystyle y=\frac4x$, 图形是它与直线 $x=1$, $x=4$ 和 $x$ 轴围成的曲边梯形. 于是
+\[
+V=\pi\int_1^4\frac{16}{x^2}\,\dd x=\pi\left(-\frac{16}x\right)\Big|_1^4=\pi(-4+16)=12\pi.
+\]
+\end{cnsolution}
 \begin{example}\label{ex:c3-10-15}
 \textnormal{(教材例10.15)} 求星形线 $x^{\frac23}+y^{\frac23}=1$ 绕 $x$ 轴旋转一周所成的旋转体的体积.
 \end{example}
@@ -22589,7 +23512,7 @@ V&=2\pi\int_0^1\bigl(1-3x^{\frac23}+3x^{\frac43}-x^2\bigr)\dd x=2\pi\left(x-\fra
 \end{cnsolution}
 图形在两条曲线之间时, 截面是圆环.
 \begin{example}\label{ex:c3-h10-5}
-\textnormal{(选自教材习题3.10第5题(3))} 求曲线 $y=x^2$, $y=\sqrt x$ 所围成的图形绕 $x$ 轴旋转一周所成的旋转体的体积.
+\textnormal{(指定作业: 习题3.10第5题(3))} 求曲线 $y=x^2$, $y=\sqrt x$ 所围成的图形绕 $x$ 轴旋转一周所成的旋转体的体积.
 \end{example}
 \begin{cnsolution}
 这就是例\ref{ex:c3-10-1} 中的图形, $0\le x\le1$, 上边是 $y=\sqrt x$, 下边是 $y=x^2$. 过 $x$ 处作垂直于 $x$ 轴的平面, 截面是外半径为 $\sqrt x$、内半径为 $x^2$ 的圆环 (下图中 $x=0.6$ 处的深色部分), 面积为
@@ -22685,6 +23608,91 @@ V=-\pi a^2b\int_0^a\left(1-\frac{x^2}{a^2}\right)^{\frac12}\dd\left(1-\frac{x^2}
 \[
 V=\pi\int_0^ba^2\left(1-\frac{y^2}{b^2}\right)\dd y=\pi a^2\left(b-\frac b3\right)=\frac23\pi a^2b.
 \]
+
+\begin{example}\label{ex:c3-e22-23}
+\textnormal{(第 (1) 题为 2022 年秋季期末试题, 第 (2) 题为 2021 年秋季期末试题)} 求下列平面图形绕 $y$ 轴旋转一周所成的旋转体的体积:
+
+(1) 曲线 $y=x^2-2x$ 与直线 $y=0$, $x=1$, $x=3$ 所围成的图形;
+
+(2) 平面图形 $(x-2)^2+y^2\le1$.
+\end{example}
+\begin{cnsolution}
+(1) $y=x^2-2x=x(x-2)$. 在 $[1,2]$ 上 $y\le0$, 在 $[2,3]$ 上 $y\ge0$, 所以图形一部分在 $x$ 轴下方, 一部分在 $x$ 轴上方 (下图中的浅色部分).
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.7cm,font=\small]
+\fill[c310light] (1,0)--plot[domain=1:3,samples=60] (\x,{\x*\x-2*\x})--(3,0)--cycle;
+\fill[c310dark] (1.4,0)--plot[domain=1.4:1.55,samples=5] (\x,{\x*\x-2*\x})--(1.55,0)--cycle;
+\fill[c310dark] (2.5,0)--plot[domain=2.5:2.65,samples=5] (\x,{\x*\x-2*\x})--(2.65,0)--cycle;
+\draw[thick,domain=-0.2:3.15,samples=60] plot (\x,{\x*\x-2*\x});
+\draw (1,0)--(1,-1);
+\draw (3,0)--(3,3);
+\draw[->] (-0.5,0)--(3.8,0) node[right] {$x$};
+\draw[->] (0,-1.5)--(0,3.8) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\node[above left,inner sep=1pt] at (1,0) {$1$};
+\node[below,inner sep=2pt] at (2.05,0) {$2$};
+\node[below right,inner sep=1pt] at (3,0) {$3$};
+\node[right] at (3.1,2.6) {$y=x^2-2x$};
+\end{tikzpicture}
+\end{center}
+
+如果用垂直于 $y$ 轴的平面去截, 要从 $y=x^2-2x$ 解出 $x$, 还要分成两块计算, 比较麻烦. 所以用柱壳法, 仍以 $x$ 为积分变量.
+
+柱壳法的公式是在 $f(x)\ge0$ 时推出的, 那时竖直窄条的高是 $f(x)$. 这里在 $[1,2]$ 上窄条在 $x$ 轴下方, 高是 $-(x^2-2x)$; 在 $[2,3]$ 上窄条在 $x$ 轴上方, 高是 $x^2-2x$. 两种情形下高都是 $|x^2-2x|$, 窄条绕 $y$ 轴旋转得到的薄圆筒的体积近似于 $2\pi x|x^2-2x|\,\dd x$. 图中两个深色窄条分别是两种情形.
+
+$x$ 轴下方的部分转成的立体在 $-1\le y\le0$ 中, 上方的部分转成的立体在 $0\le y\le3$ 中, 两者不重叠, 所以体积相加:
+\[
+V=2\pi\int_1^3x\bigl|x^2-2x\bigr|\,\dd x=2\pi\int_1^2\bigl(2x^2-x^3\bigr)\dd x+2\pi\int_2^3\bigl(x^3-2x^2\bigr)\dd x.
+\]
+分别计算两个积分:
+\[
+\int_1^2\bigl(2x^2-x^3\bigr)\dd x=\left(\frac23x^3-\frac{x^4}4\right)\Big|_1^2=\left(\frac{16}3-4\right)-\left(\frac23-\frac14\right)=\frac{11}{12},
+\]
+\[
+\int_2^3\bigl(x^3-2x^2\bigr)\dd x=\left(\frac{x^4}4-\frac23x^3\right)\Big|_2^3=\left(\frac{81}4-18\right)-\left(4-\frac{16}3\right)=\frac{43}{12}.
+\]
+于是
+\[
+V=2\pi\left(\frac{11}{12}+\frac{43}{12}\right)=9\pi.
+\]
+
+也可以用垂直于 $y$ 轴的平面去截. 由 $y=x^2-2x$ 得 $(x-1)^2=1+y$, 图形中 $x\ge1$, 所以曲线是 $x=1+\sqrt{1+y}$. 当 $-1\le y\le0$ 时, 截面是内半径为 $1$、外半径为 $1+\sqrt{1+y}$ 的圆环; 当 $0\le y\le3$ 时, 截面是内半径为 $1+\sqrt{1+y}$、外半径为 $3$ 的圆环. 两块的体积分别是
+\[
+\pi\int_{-1}^0\Bigl[\bigl(1+\sqrt{1+y}\bigr)^2-1\Bigr]\dd y\qquad\text{与}\qquad\pi\int_0^3\Bigl[9-\bigl(1+\sqrt{1+y}\bigr)^2\Bigr]\dd y,
+\]
+算出来是 $\displaystyle\frac{11}6\pi$ 和 $\displaystyle\frac{43}6\pi$, 与上面的两项相同.
+
+(2) 图形是以 $(2,0)$ 为圆心、$1$ 为半径的圆及其内部, 在 $y$ 轴的右侧. 旋转体是一个环形的立体, 用垂直于 $y$ 轴的平面去截. 设 $-1\le y\le1$. 由 $(x-2)^2\le1-y^2$ 得
+\[
+2-\sqrt{1-y^2}\le x\le2+\sqrt{1-y^2}.
+\]
+所以图形在高度 $y$ 处是一条水平线段 (下图中的粗线), 它绕 $y$ 轴旋转, 得到外半径为 $2+\sqrt{1-y^2}$、内半径为 $2-\sqrt{1-y^2}$ 的圆环.
+\begin{center}
+\begin{tikzpicture}[scale=1.2,font=\small]
+\fill[c310light] (2,0) circle (1);
+\draw (2,0) circle (1);
+\draw[densely dotted] (0,0.6)--(1.2,0.6);
+\draw[very thick] (1.2,0.6)--(2.8,0.6);
+\draw[->] (-1.6,0)--(3.6,0) node[right] {$x$};
+\draw[->] (0,-1.4)--(0,1.9) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\node[below,inner sep=2pt] at (2,0) {$2$};
+\node[left] at (0,0.6) {$y$};
+\draw (1.2,0.6)--(-0.3,1.4) node[left] {$x=2-\sqrt{1-y^2}$};
+\draw (2.8,0.6)--(3.3,1.4) node[right] {$x=2+\sqrt{1-y^2}$};
+\end{tikzpicture}
+\end{center}
+
+由 $(a+b)^2-(a-b)^2=4ab$, 圆环的面积是
+\[
+S(y)=\pi\left(2+\sqrt{1-y^2}\right)^2-\pi\left(2-\sqrt{1-y^2}\right)^2=4\pi\cdot2\sqrt{1-y^2}=8\pi\sqrt{1-y^2}.
+\]
+由 3.7 节例\ref{ex:c3-7-11} ($a=1$), $\displaystyle\int_{-1}^1\sqrt{1-y^2}\,\dd y=\frac\pi2$, 所以
+\[
+V=\int_{-1}^18\pi\sqrt{1-y^2}\,\dd y=8\pi\cdot\frac\pi2=4\pi^2.
+\]
+\end{cnsolution}
+
 \subsection{旋转体的侧面积}
 高中学过圆柱、圆锥、圆台和球的表面积公式. 例如上、下底面半径为 $r_1$, $r_2$, 母线长为 $l$ 的圆台, 侧面积是 $\pi(r_1+r_2)l$. 一般的曲线绕一条直线旋转所成的曲面, 面积也用微元法来求.
 
@@ -22742,7 +23750,7 @@ $x=\varphi(t)$ 不单调时 (例如整个圆周), 侧面积也用这个公式来
 S=2\pi\int_\alpha^\beta r\sin\theta\sqrt{r^2+r'^2}\,\dd\theta.
 \]
 \begin{example}\label{ex:c3-h10-6}
-\textnormal{(选自教材习题3.10第6题(1))} 求曲线 $y^2=x$ ($0\le x\le b$) 绕 $x$ 轴旋转一周所成的旋转体的侧面积.
+\textnormal{(指定作业: 习题3.10第6题(1))} 求曲线 $y^2=x$ ($0\le x\le b$) 绕 $x$ 轴旋转一周所成的旋转体的侧面积.
 \end{example}
 \begin{cnsolution}
 曲线的上半支 $y=\sqrt x$ 与下半支旋转得到同一个曲面, 所以只要让 $y=\sqrt x$ ($0\le x\le b$) 旋转. 当 $x>0$ 时 $\displaystyle y'=\frac1{2\sqrt x}$,
@@ -23035,6 +24043,54 @@ W=\rho g\pi\int_0^R\bigl(R^2x-x^3\bigr)\dd x=\rho g\pi\left(\frac{R^4}2-\frac{R^
 \]
 代入 $R=10$, $\rho=1.0\times10^3$, $g=9.8$, 得 $W=2500\pi\rho g\approx7.70\times10^7$ (J).
 \end{cnsolution}
+
+容器是倒圆锥形、液体没有盛满时, 做法相同. 只是截面的半径要由相似三角形求出, 积分区间从液面算起.
+\begin{example}\label{ex:c3-e20-31}
+\textnormal{(2020 年秋季期末试题)} 一个倒圆锥形容器高 $10$ m, 上底半径为 $4$ m, 盛有密度为 $\rho$ 的液体, 液面到锥顶的高度为 $8$ m. 求把液体全部从容器顶部抽出所做的功.
+\end{example}
+\begin{cnsolution}
+与例\ref{ex:c3-h10-10} 一样, 取 $x$ 轴竖直向下, 原点 $O$ 在容器口的圆心. 锥顶在 $x=10$ 处, 液面在 $x=10-8=2$ 处, 液体占据 $2\le x\le10$. 下图是过 $x$ 轴的截面.
+\begin{center}
+\begin{tikzpicture}[scale=0.3,font=\small]
+\fill[c310light] (-3.2,-2)--(3.2,-2)--(0,-10)--cycle;
+\fill[c310dark] (-2,-5)--(2,-5)--(1.84,-5.4)--(-1.84,-5.4)--cycle;
+\draw[thick] (-4,0)--(0,-10)--(4,0);
+\draw (-4,0)--(4,0);
+\draw (-3.2,-2)--(3.2,-2);
+\draw[->] (0,2)--(0,-12.5) node[below] {$x$};
+\node[above left] at (0,0) {$O$};
+\node[above] at (4,0) {$4$};
+\draw (0,-5)--(2,-5);
+\node[above] at (1,-5) {$r$};
+\node[left] at (-2,-5.2) {$x$};
+\node[right] at (3.3,-2) {$x=2$};
+\node[right] at (0.2,-10) {$x=10$};
+\end{tikzpicture}
+\end{center}
+
+深度为 $x$ 处, 液体的水平截面是圆. 设它的半径为 $r$. 由相似三角形, $r$ 与锥顶到截面的距离 $10-x$ 成正比, 而 $x=0$ 时 $r=4$, 所以
+\[
+\frac r{10-x}=\frac4{10},\qquad r=\frac25(10-x).
+\]
+取 $x$ 为积分变量, $x\in[2,10]$. 深度在 $x$ 与 $x+\dd x$ 之间的一层液体近似于半径为 $r$、高为 $\dd x$ 的圆柱, 体积约为 $\displaystyle\pi r^2\,\dd x=\frac4{25}\pi(10-x)^2\,\dd x$. 把它抽到容器顶部, 要提升的高度近似为 $x$, 所以
+\[
+\dd W=\frac4{25}\pi\rho gx(10-x)^2\,\dd x.
+\]
+把 $x(10-x)^2$ 展开成 $x^3-20x^2+100x$, 它的一个原函数是 $\displaystyle F(x)=\frac{x^4}4-\frac{20}3x^3+50x^2$. 因为
+\[
+F(10)=2500-\frac{20000}3+5000=\frac{2500}3,\qquad F(2)=4-\frac{160}3+200=\frac{452}3,
+\]
+所以 $\displaystyle\int_2^{10}x(10-x)^2\,\dd x=\frac{2500}3-\frac{452}3=\frac{2048}3$.
+于是
+\[
+W=\frac4{25}\pi\rho g\cdot\frac{2048}3=\frac{8192}{75}\pi\rho g\ (\text{J}).
+\]
+\end{cnsolution}
+2025 年秋季期末试题也是这类题. 容器深 $15$ m, 上底半径为 $10$ m, 盛满了水. 这时截面的半径 $\displaystyle r=\frac23(15-x)$, 水占据 $0\le x\le15$. $x(15-x)^2=x^3-30x^2+225x$, 它的一个原函数是 $\displaystyle\frac{x^4}4-10x^3+\frac{225}2x^2$, 在 $x=15$ 处的值是 $\displaystyle\frac{50625}4-33750+\frac{50625}2=\frac{16875}4$, 在 $x=0$ 处的值是 $0$. 于是
+\[
+W=\frac49\pi\rho g\int_0^{15}x(15-x)^2\,\dd x=\frac49\pi\rho g\cdot\frac{16875}4=1875\pi\rho g\ (\text{J}).
+\]
+
 3.6 节定义\ref{def:c3-6-mean} 把 $\displaystyle\frac1{b-a}\int_a^bf(x)\,\dd x$ 称为 $f$ 在 $[a,b]$ 上的平均值. 交流电的功率随时间变化, 平均功率就是功率在一个周期上的平均值.
 \begin{example}\label{ex:c3-10-22}
 \textnormal{(教材例10.22)} 计算正弦交流电的平均功率和电流的有效值.
@@ -23085,7 +24141,7 @@ I_{\text{有效}}=\sqrt{\frac1T\int_0^TI^2\,\dd t}.
 \[
 \sqrt{1+y'^2}\,\dd x,\qquad\sqrt{\bigl[\varphi'(t)\bigr]^2+\bigl[\psi'(t)\bigr]^2}\,\dd t,\qquad\sqrt{r^2+r'^2}\,\dd\theta.
 \]
-$y'$ 在某点趋于无穷时, 可以把 $x$ 看作 $y$ 的函数, 交换 $x$ 与 $y$ 的地位 (例\ref{ex:c3-10-10}).
+$y'$ 在某点趋于无穷时, 可以把 $x$ 看作 $y$ 的函数, 交换 $x$ 与 $y$ 的地位 (例\ref{ex:c3-10-10}). 导数是两项之差、并且两项之积为 $\displaystyle\frac14$ 时, $1+y'^2$ 是这两项之和的平方 (例\ref{ex:c3-e22-24}).
 
 (5) 体积的微元是截面面积乘以 $\dd x$. 绕 $x$ 轴旋转时截面是圆或圆环, 圆环的面积是两个圆的面积之差 (例\ref{ex:c3-h10-5}); 绕 $y$ 轴旋转时也可以用柱壳法, 微元是 $2\pi xf(x)\,\dd x$. 侧面积的微元是 $2\pi y\,\dd s$, 不能把 $\dd s$ 换成 $\dd x$.
 

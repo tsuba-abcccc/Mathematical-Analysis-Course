@@ -1,0 +1,21 @@
+%% ANCHOR: \begin{example}\label{ex:c3-2-2}
+%% MODE: before
+已知一个不定积分, 也可以反过来求被积函数. 由 3.1 节命题\ref{prop:c3-1-inv} (1), 对不定积分求导, 就得到被积函数.
+\begin{example}\label{ex:c3-e20-18}
+\textnormal{(2020 年秋季期末试题)} 设 $\displaystyle\int xf(x)\,\dd x=\arcsin x+C$, 求 $\displaystyle\int\frac{\dd x}{f(x)}$.
+\end{example}
+\begin{cnsolution}
+要求 $\displaystyle\int\frac{\dd x}{f(x)}$, 先要知道 $f(x)$. 已知等式的左边是 $xf(x)$ 的不定积分, 两边求导, 得
+\[
+xf(x)=(\arcsin x)'=\frac1{\sqrt{1-x^2}}.
+\]
+$x=0$ 时左边为 $0$, 右边为 $1$, 所以已知的等式只能在不含 $0$ 的区间上成立, 例如 $(0,1)$ 或 $(-1,0)$. 在这样的区间上 $x\ne0$, 两边除以 $x$, 得
+\[
+f(x)=\frac1{x\sqrt{1-x^2}},\qquad\text{即}\quad\frac1{f(x)}=x\sqrt{1-x^2}.
+\]
+根号里面 $1-x^2$ 的微分是 $-2x\,\dd x$, 外面有 $x\,\dd x$, 只差因子 $-2$. 与例\ref{ex:c3-h2-1b} (8) 一样凑微分, 得
+\[
+\int\frac{\dd x}{f(x)}=\int x\sqrt{1-x^2}\,\dd x=-\frac12\int(1-x^2)^{\frac12}\,\dd(1-x^2)=-\frac13(1-x^2)^{\frac32}+C.
+\]
+\end{cnsolution}
+

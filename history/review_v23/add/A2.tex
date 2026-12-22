@@ -1,0 +1,48 @@
+%% ANCHOR: \begin{example}\label{ex:c2-h6-7}
+%% MODE: before
+\begin{example}\label{ex:c2-e24-1}
+\textnormal{(2024 年秋季期末试题)} 设 $f\in C[0,1]$, 在 $(0,1)$ 内可导, $f(0)=0$, $f(1)=1$, 常数 $a>0$, $b>0$. 证明:
+
+(1) 存在 $\xi\in(0,1)$, 使 $\displaystyle f(\xi)=\frac a{a+b}$;
+
+(2) 存在 $\eta,\zeta\in(0,1)$, $\eta\ne\zeta$, 使 $\displaystyle\frac a{f'(\eta)}+\frac b{f'(\zeta)}=a+b$.
+\end{example}
+\par\indent\textbf{分析:} (1) 因为 $\displaystyle0<\frac a{a+b}<1$, 这个数介于 $f(0)=0$ 与 $f(1)=1$ 之间, 用介值定理.
+
+(2) 等式中有两点处的导数值 $f'(\eta)$ 与 $f'(\zeta)$, 已知的是函数值 $f(0)$ 与 $f(1)$, 所以想到拉格朗日中值定理. 与例\ref{ex:c2-6-5} 不同, 这里要求 $\eta\ne\zeta$. 在整个 $[0,1]$ 上用两次中值定理, 得到的两点可能相同. 所以取一个分点 $c\in(0,1)$, 在 $[0,c]$ 与 $[c,1]$ 上各用一次. 这时 $\eta<c<\zeta$, 两点一定不同.
+
+在两段上分别用中值定理, 得
+\[
+f(c)-f(0)=f'(\eta)c,\qquad f(1)-f(c)=f'(\zeta)(1-c),
+\]
+所以 $\displaystyle f'(\eta)=\frac{f(c)}c$, $\displaystyle f'(\zeta)=\frac{1-f(c)}{1-c}$. 代入要证等式的左端, 得
+\[
+\frac a{f'(\eta)}+\frac b{f'(\zeta)}=\frac a{f(c)}\cdot c+\frac b{1-f(c)}\cdot(1-c).
+\]
+
+分点 $c$ 取哪里, 要由这个式子来定. 两项中的 $c$ 与 $1-c$ 之和是 $1$. 如果它们前面的系数都等于 $a+b$, 右端就是 $(a+b)\bigl[c+(1-c)\bigr]=a+b$. 由 $\displaystyle\frac a{f(c)}=a+b$ 得 $\displaystyle f(c)=\frac a{a+b}$, 这时
+\[
+1-f(c)=\frac b{a+b},\qquad\frac b{1-f(c)}=a+b,
+\]
+第二个系数也等于 $a+b$. 所以分点就取 (1) 中的 $\xi$.
+\begin{cnproof}
+(1) 令 $\displaystyle\mu=\frac a{a+b}$. 由 $a>0$, $b>0$ 得 $0<\mu<1$, 即 $\mu$ 严格介于 $f(0)=0$ 与 $f(1)=1$ 之间. 由介值定理, 存在 $\xi\in(0,1)$, 使 $f(\xi)=\mu$.
+
+(2) 取 (1) 中的 $\xi$. $f$ 在 $[0,\xi]$ 与 $[\xi,1]$ 上都满足拉格朗日中值定理的条件, 所以存在 $\eta\in(0,\xi)$, $\zeta\in(\xi,1)$, 使
+\[
+f(\xi)-f(0)=f'(\eta)\xi,\qquad f(1)-f(\xi)=f'(\zeta)(1-\xi).
+\]
+由 $f(0)=0$, $f(1)=1$, $\displaystyle f(\xi)=\frac a{a+b}$, 得
+\[
+f(\xi)-f(0)=\frac a{a+b},\qquad f(1)-f(\xi)=1-\frac a{a+b}=\frac b{a+b},
+\]
+所以
+\[
+f'(\eta)=\frac a{(a+b)\xi},\qquad f'(\zeta)=\frac b{(a+b)(1-\xi)}.
+\]
+它们都不为零, 所以
+\[
+\frac a{f'(\eta)}+\frac b{f'(\zeta)}=(a+b)\xi+(a+b)(1-\xi)=a+b.
+\]
+又 $\eta<\xi<\zeta$, 所以 $\eta\ne\zeta$.
+\end{cnproof}

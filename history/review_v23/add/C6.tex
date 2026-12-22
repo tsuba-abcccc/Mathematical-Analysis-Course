@@ -1,0 +1,53 @@
+%% ANCHOR: 例\ref{ex:c3-8-10} 中积分限含有 $x$, 积分是 $x$ 的函数, 所以两边对 $x$ 求导. 如果积分的上限、下限都是常数, 积分就是一个数, 可以先把它记作一个字母.
+%% MODE: before
+用换元把 $x$ 从 $f$ 中移出以后, 也可以讨论这样的函数的奇偶性和单调性.
+\begin{example}\label{ex:c3-e20-24}
+\textnormal{(2020 年秋季期末试题)} 设 $f$ 在 $(-\infty,+\infty)$ 上连续,
+\[
+F(x)=\int_0^x(x-2t)f(x-t)\,\dd t.
+\]
+证明: (1) 如果 $f$ 是偶函数, 那么 $F$ 也是偶函数; (2) 如果 $f$ 单调增加, 那么 $F$ 也单调增加.
+\end{example}
+\par\indent\textbf{分析:} $x$ 在 $f$ 的里面, 先像例\ref{ex:c3-h8-4} 那样令 $u=x-t$, 把 $x$ 移到积分限上.
+
+(1) 要比较 $F(-x)$ 与 $F(x)$. $F(-x)$ 的积分限是 $0$ 和 $-x$. 再令 $u=-v$, 积分限就变回 $0$ 和 $x$, 同时出现 $f(-v)$, 可以用 $f$ 是偶函数.
+
+(2) 由 2.6 节定理\ref{thm:c2-6-mono}, 只要证明 $F'(x)\ge0$. 求导后会出现 $\displaystyle xf(x)-\int_0^xf(u)\,\dd u$. 用 3.6 节积分中值定理把积分写成 $xf(\xi)$, 就可以比较 $f(x)$ 与 $f(\xi)$ 的大小.
+\begin{cnproof}
+先换元. 积分变量是 $t$, $x$ 看作常数. 令 $u=x-t$, 则 $t=x-u$, $\dd t=-\dd u$, $x-2t=2u-x$. $t=0$ 时 $u=x$, $t=x$ 时 $u=0$. 于是
+\[
+F(x)=\int_x^0(2u-x)f(u)\,(-\dd u)=\int_0^x(2u-x)f(u)\,\dd u.
+\]
+
+(1) 把 $x$ 换成 $-x$, 得
+\[
+F(-x)=\int_0^{-x}(2u+x)f(u)\,\dd u.
+\]
+令 $u=-v$, 则 $\dd u=-\dd v$, $u=0$ 时 $v=0$, $u=-x$ 时 $v=x$. 又 $f(-v)=f(v)$, 所以
+\[
+F(-x)=\int_0^x(-2v+x)f(-v)\,(-\dd v)=\int_0^x(2v-x)f(v)\,\dd v=F(x).
+\]
+因此 $F$ 是偶函数.
+
+(2) 把被积函数拆成两项, $x$ 提到积分号外面:
+\[
+F(x)=2\int_0^xuf(u)\,\dd u-x\int_0^xf(u)\,\dd u.
+\]
+由原函数存在定理和乘积的求导法则,
+\[
+F'(x)=2xf(x)-\int_0^xf(u)\,\dd u-xf(x)=xf(x)-\int_0^xf(u)\,\dd u.
+\]
+下面分三种情形说明 $F'(x)\ge0$.
+
+当 $x>0$ 时, 由积分中值定理, 存在 $\xi\in[0,x]$, 使 $\displaystyle\int_0^xf(u)\,\dd u=xf(\xi)$, 于是
+\[
+F'(x)=x\bigl[f(x)-f(\xi)\bigr].
+\]
+$f$ 单调增加, $\xi\le x$, 所以 $f(\xi)\le f(x)$. 又 $x>0$, 所以 $F'(x)\ge0$.
+
+当 $x<0$ 时, 对区间 $[x,0]$ 用积分中值定理, 存在 $\xi\in[x,0]$, 使 $\displaystyle\int_x^0f(u)\,\dd u=f(\xi)(0-x)$, 所以 $\displaystyle\int_0^xf(u)\,\dd u=xf(\xi)$, 仍有 $F'(x)=x\bigl[f(x)-f(\xi)\bigr]$. 这时 $\xi\ge x$, 所以 $f(x)-f(\xi)\le0$. 又 $x<0$, 两者相乘, 得 $F'(x)\ge0$.
+
+当 $x=0$ 时, $F'(0)=0$.
+
+所以在 $(-\infty,+\infty)$ 上 $F'(x)\ge0$. 由 2.6 节定理\ref{thm:c2-6-mono}, $F$ 单调增加.
+\end{cnproof}

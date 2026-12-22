@@ -1,0 +1,24 @@
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{indentfirst}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xr-hyper}
+\usepackage{enumitem}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\linespread{1.25}
+\setlength{\lineskip}{4pt}
+\setlength{\lineskiplimit}{3pt}
+\newtheoremstyle{chinesetextbook}
+ {0pt}{0pt}{\normalfont}{\parindent}{\bfseries}{}{1em}
+ {\thmname{#1}\thmnumber{#2}\thmnote{ (#3)}}
+\theoremstyle{chinesetextbook}
+\newtheorem{example}{例}[section]
+\renewcommand{\theexample}{\arabic{example}}
+\newtheorem*{examplesingle}{例}
+\newenvironment{cnproof}{\par\indent\textbf{证明:} \ignorespaces}{\par}
+\newenvironment{cnsolution}{\par\indent\textbf{解:} \ignorespaces}{\par}
+\newcommand{\dd}{\mathrm d}

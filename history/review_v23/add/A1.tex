@@ -1,0 +1,48 @@
+%% ANCHOR: \section{无穷小和无穷大}
+%% MODE: before
+\begin{example}\label{ex:c1-e20-1}
+\textnormal{(据 2020 年秋季期末试题改编)} (1) 对固定的实数 $x$, 求 $\displaystyle\lim_{n\to\infty}\cos\frac x2\cos\frac x4\cdots\cos\frac x{2^n}$;
+
+(2) 设 $\displaystyle f(x)=\lim_{n\to\infty}x\cos x\cos\frac x2\cos\frac x4\cdots\cos\frac x{2^n}$ ($x>0$), 证明 $\displaystyle f(x)=\frac12\sin2x$.
+\end{example}
+\par\indent\textbf{分析:} 与本节求 $\displaystyle\left(1+\frac xn+\frac{x^2}{2n^2}\right)^{-n}$ 的极限的例题一样, 这里变化的是 $n$, $x$ 是固定的数. 记
+\[
+P_n=\cos\frac x2\cos\frac x4\cdots\cos\frac x{2^n}.
+\]
+$P_n$ 是 $n$ 个因子的积, 因子的个数随 $n$ 增加. 积的法则只用于个数固定的几个因子, 所以不能对每个因子分别求极限. 要先把 $P_n$ 化成只有几个因子的式子.
+
+各因子的角从左到右依次减半, 由此想到二倍角公式 $\sin2\alpha=2\sin\alpha\cos\alpha$, 即
+\[
+\sin\alpha\cos\alpha=\frac12\sin2\alpha.
+\]
+一个余弦乘以同角的正弦, 就合成角加倍的一个正弦. 先看 $n=2$. 乘以角最小的正弦 $\displaystyle\sin\frac x4$, 用两次二倍角公式, 得
+\[
+\cos\frac x2\cos\frac x4\sin\frac x4=\cos\frac x2\cdot\frac12\sin\frac x2=\frac14\sin x.
+\]
+每用一次公式, 就少一个余弦因子, 正弦的角加倍, 前面多一个因子 $\displaystyle\frac12$. 一般的 $n$ 也是这样. 乘以 $\displaystyle\sin\frac x{2^n}$ 后, 从最后一个因子起依次用 $n$ 次公式, 余弦因子全部消去, 得到 $\displaystyle\frac1{2^n}\sin x$. 再除以 $\displaystyle\sin\frac x{2^n}$, 分母 $\displaystyle2^n\sin\frac x{2^n}$ 中正弦的角是 $\displaystyle\frac x{2^n}$, 它趋于零, 可以用第一个重要极限.
+\begin{cnsolution}
+(1) 若 $x=0$, 每个因子都是 $1$, 极限为 $1$.
+
+设 $x\ne0$. 当 $2^n>|x|$ 时, $\displaystyle0<\left|\frac x{2^n}\right|<1<\pi$, 所以 $\displaystyle\sin\frac x{2^n}\ne0$. 从最后一个因子起依次用二倍角公式, 得
+\[
+\begin{aligned}
+P_n\sin\frac x{2^n}&=\cos\frac x2\cdots\cos\frac x{2^{n-1}}\cdot\frac12\sin\frac x{2^{n-1}}\\
+&=\cos\frac x2\cdots\cos\frac x{2^{n-2}}\cdot\frac14\sin\frac x{2^{n-2}}\\
+&=\cdots=\frac1{2^n}\sin x.
+\end{aligned}
+\]
+记 $\displaystyle u_n=\frac x{2^n}$, 则 $\displaystyle2^n=\frac x{u_n}$, $\sin u_n\ne0$. 两边除以 $\sin u_n$, 得
+\[
+P_n=\frac{\sin x}{2^n\sin u_n}=\frac{\sin x}x\cdot\frac{u_n}{\sin u_n}.
+\]
+因为 $\displaystyle u_n=x\left(\frac12\right)^n$, 由 1.2 节例\ref{ex:h12-4}, $\displaystyle\left(\frac12\right)^n\to0$, 所以 $u_n\to0$, 并且 $u_n\ne0$. 由第一个重要极限及海涅定理, $\displaystyle\frac{\sin u_n}{u_n}\to1$. 于是
+\[
+\lim_{n\to\infty}P_n=\frac{\sin x}x\cdot\frac1{\displaystyle\lim_{n\to\infty}\frac{\sin u_n}{u_n}}=\frac{\sin x}x.
+\]
+所以所求极限在 $x\ne0$ 时等于 $\displaystyle\frac{\sin x}x$, 在 $x=0$ 时等于 $1$.
+
+(2) $x\cos x$ 与 $n$ 无关. 当 $x>0$ 时, 由 (1) 及积的法则,
+\[
+f(x)=x\cos x\cdot\lim_{n\to\infty}P_n=x\cos x\cdot\frac{\sin x}x=\sin x\cos x=\frac12\sin2x.
+\]
+\end{cnsolution}

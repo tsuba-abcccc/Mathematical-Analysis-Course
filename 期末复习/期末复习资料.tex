@@ -1,0 +1,1417 @@
+\input{head}
+\usepackage{array}
+\usepackage{needspace}
+\externaldocument[J-]{main}
+\renewcommand{\theexample}{\thesection.\arabic{example}}
+\makeatletter
+\newcommand{\keepspace}[1]{\par\begingroup\setlength\dimen@{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\newpage\fi\fi\endgroup}
+\makeatother
+\newcommand{\tx}[1]{\par\medskip\keepspace{4\baselineskip}\noindent\textbf{#1}\par\nobreak}
+\newcommand{\lx}{\par\medskip\indent\textbf{讲义中的练习:} }
+\newcommand{\blank}{\underline{\hspace{2cm}}}
+\newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 高等数学 I-1\quad 期末复习资料}
+\end{center}
+
+\medskip
+这份资料配合讲义第一至三章使用, 供期末考试前一两周复习. 下面的表列出 2020--2025 年秋季期末试卷每道题考的内容. 第 1 至 13 节按讲义的章节顺序编排. 每节先列出要记住的定义、定理、公式和做题步骤, 再按题型说明怎样从题目的特征认出它、用什么方法、容易错在哪里, 配一两道历年试题作例题, 最后列出讲义中可以练习的例题. 第 14 节是讲义没有讲的空间解析几何, 每年考一道 3 分的小题. 第 15 节列出答题时容易丢分的地方.
+
+建议先看表, 找出考得多的内容, 再逐节复习. 读完一节的要点, 先遮住解答自己做例题, 做不出来再看解答, 然后做讲义中列出的例题. 历年试题中已经收入讲义的, 本资料只注明在讲义的哪一节, 不再重复解答. 例题的答案都重新算过; 参考答案有笔误的地方, 在解答中按正确的写.
+
+\section*{历年试题的内容分布}
+下表按本资料的节次排列, 每道题只按主要内容计一次. 题号照各年试卷, 例如“一3”是第一大题的第 3 小题. 2024、2025 年的一、二、三分别是选择题、填空题、综合题; 2020--2023 年的一是填空题, 二、三是综合题、证明题或应用题. 2021 年试卷的二称为计算题 (参考答案称为综合题), 本资料统称综合题.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|Y{3.3cm}|Y{1.65cm}|Y{1.65cm}|Y{1.65cm}|Y{1.65cm}|Y{1.65cm}|Y{1.65cm}|c|}
+\hline
+内容 & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 & 合计\\
+\hline
+1 极限的计算 & 一3, 二1 & & 一1 & 一2 & 三1 & & 5\\
+\hline
+2 连续与间断点 & & 二1 & & & & 一1 & 2\\
+\hline
+3 导数的定义 & 一1 & 一1 & 一2, 一9 & & 二1, 二2 & 一3, 二1 & 8\\
+\hline
+4 求导法则、隐函数与参数方程、相关变化率 & 一2, 一7, 二3 & 一2, 三2 & 一3, 三1 & 二2 & 三2, 三7 & 二2, 三3 & 12\\
+\hline
+5 高阶导数与泰勒公式 & 一5 & 一6 & 一4 & & 二3 & & 4\\
+\hline
+6 中值定理的证明 & 二2 & 三1 & & 二3 & 三5 & & 4\\
+\hline
+7 单调性、极值与最值 & & & & 二5 & 一1 & & 2\\
+\hline
+8 凸性、拐点、渐近线与曲率 & 一6 & 一4, 一7, 二2 & 一8, 二1 & 一5 & 二4 & 二3, 三4 & 10\\
+\hline
+9 不定积分 & 一8 & 一3, 一9 & 一5 & 一6 & 二5 & 一2 & 7\\
+\hline
+10 变限积分 & 一4, 二4 & 一5, 二3 & 一6, 二2 & 二1 & 三3 & 二4, 三1, 三5 & 11\\
+\hline
+11 定积分的计算 & 一9 & 一8 & 一10, 二6 & 一1, 一3, 一4, 二8 & 一2, 二6 & 二5 & 11\\
+\hline
+12 广义积分 & 二5 & 二4 & 二5 & 二4 & 三4 & 三2 & 6\\
+\hline
+13 定积分的应用 & 二6, 二7, 三1 & 二5, 二6 & 二3, 二4 & 二6, 二7 & 一3, 三6 & 一4, 三6, 三7 & 14\\
+\hline
+14 空间解析几何 & 一10 & 一10 & 一7 & 一7 & 一4 & 二6 & 6\\
+\hline
+\end{tabular}
+\end{center}
+
+六年共 102 道题. 按章计, 第一章 7 道, 第二章 40 道, 第三章 49 道, 空间解析几何 6 道. 第三章的题最多. 定积分的应用每年两三道; 变限积分和定积分的计算每年都有, 两项合计每年三到五道. 第二章中, 求导 (第 4 节) 和曲线的性质 (第 8 节) 每年都考, 导数的定义常以填空题出现. 中值定理的证明六年中有四年各考一道, 是综合题中较难的一道.
+
+\section{极限的计算}
+求极限除了单独出题, 还是间断点、导数的定义、渐近线、变限积分等题中的一步. 对应讲义 1.6--1.8 节、2.7 节和 2.8 节.
+
+\subsection*{要点}
+(1) 先判断类型. 看 $x\to x_0$ (或 $x\to\infty$) 时各部分的极限, 判断是 $\displaystyle\frac00$, $\displaystyle\frac\infty\infty$, $\infty-\infty$, $0\cdot\infty$, $1^\infty$, $0^0$, $\infty^0$ 中的哪一种. 各部分都有极限并且分母的极限不为零时, 直接用四则运算法则.
+
+(2) 当 $x\to0$ 时, 常用的等价无穷小是
+\[
+\begin{gathered}
+\sin x\sim x,\qquad\tan x\sim x,\qquad\arcsin x\sim x,\qquad\arctan x\sim x,\qquad1-\cos x\sim\frac12x^2,\\
+\ln(1+x)\sim x,\qquad e^x-1\sim x,\qquad a^x-1\sim x\ln a,\qquad(1+x)^\mu-1\sim\mu x.
+\end{gathered}
+\]
+把 $x$ 换成一个趋于零并且不等于零的式子 $u$ 也成立, 例如 $x\to0$ 时 $\ln(1+x^2)\sim x^2$, $x\to\infty$ 时 $\displaystyle\sin\frac2x\sim\frac2x$. 等价无穷小只能替换乘积或商中的因子. 和、差中的项, 要先看主部是否抵消, 抵消时不能分别替换 (讲义 1.7 节例\ref{J-ex:h17-6}).
+
+(3) $1^\infty$ 型. 把底数写成 $1+t$, $t\to0$, 指数 $v\to\infty$. 如果 $tv$ 的极限是 $c$, 那么 $(1+t)^v$ 的极限是 $e^c$.
+
+(4) 洛必达法则. $\displaystyle\frac00$ 型或 $\displaystyle\frac\infty\infty$ 型, 分子、分母分别求导后的比有极限时, 原来的极限等于它. 每用一次都要重新判断类型. $0\cdot\infty$ 型先化成商; $\infty-\infty$ 型先通分或有理化; $u^v$ 是 $0^0$ 或 $\infty^0$ 型时, 先写成 $e^{v\ln u}$. 洛必达法则和等价无穷小替换可以交替使用, 先替换能使求导简单得多.
+
+(5) 当 $x\to0$ 时, 常用的麦克劳林公式 (带皮埃诺型余项) 是
+\[
+\begin{aligned}
+e^x&=1+x+\frac{x^2}2+\frac{x^3}6+o(x^3), &\sin x&=x-\frac{x^3}6+o(x^3),\\
+\cos x&=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4), &\ln(1+x)&=x-\frac{x^2}2+\frac{x^3}3+o(x^3),\\
+(1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2), &\tan x&=x+\frac{x^3}3+o(x^3).
+\end{aligned}
+\]
+用泰勒公式求极限时, 先把分母换成等价的 $x^k$, 分子就展开到 $x^k$ 项.
+
+(6) 数列的极限. 通项是 $f(n)$, 并且 $\displaystyle\lim_{x\to+\infty}f(x)=A$ 时, $\displaystyle\lim_{n\to\infty}f(n)=A$. 所以可以先把 $n$ 换成 $x$, 求函数的极限 $\displaystyle\lim_{x\to+\infty}f(x)$, 这时能用等价无穷小和洛必达法则. 对 $n$ 不能直接求导.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 用等价无穷小和洛必达法则求极限}
+$\displaystyle\frac00$ 型最常见. 先把能替换的因子换成等价无穷小, 式子变简单后再看要不要用洛必达法则. 自变量趋于 $1$ 或 $\infty$ 时, 先找出趋于零的式子, 再替换.
+
+\begin{example}\label{r:lim1}
+\textnormal{(第 (1) 题为 2020 年、第 (2) 题为 2022 年秋季期末试题)} 求下列极限:
+\[
+\text{(1)}\ \lim_{x\to1}\frac{x^x-1}{x\ln x};\qquad\text{(2)}\ \lim_{x\to\infty}\frac{3x^2+5}{5x+3}\sin\frac2x.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 当 $x\to1$ 时分子、分母都趋于零, 是 $\displaystyle\frac00$ 型. 分子中的幂指函数先写成指数函数, $x^x-1=e^{x\ln x}-1$. 当 $x\to1$ 时 $u=x\ln x\to0$, 并且 $x\ne1$ 时 $u\ne0$, 所以 $e^u-1\sim u$. 于是
+\[
+\lim_{x\to1}\frac{x^x-1}{x\ln x}=\lim_{x\to1}\frac{e^{x\ln x}-1}{x\ln x}=\lim_{x\to1}\frac{x\ln x}{x\ln x}=1.
+\]
+
+(2) 当 $x\to\infty$ 时, 第一个因子趋于无穷, $\displaystyle\sin\frac2x$ 趋于零, 是 $0\cdot\infty$ 型. 因为 $\displaystyle\frac2x\to0$, 所以 $\displaystyle\sin\frac2x\sim\frac2x$. 把这个因子换掉, 再把分子、分母同除以 $x^2$:
+\[
+\lim_{x\to\infty}\frac{3x^2+5}{5x+3}\sin\frac2x=\lim_{x\to\infty}\frac{3x^2+5}{5x+3}\cdot\frac2x=\lim_{x\to\infty}\frac{6x^2+10}{5x^2+3x}=\frac65.
+\]
+\end{cnsolution}
+
+连乘积的极限要先化简. 2020 年综合题第 1 题 (1) 要证明当 $n\to\infty$ 时
+\[
+x\cos x\cos\frac x2\cos\frac x4\cdots\cos\frac x{2^n}\to\frac12\sin2x.
+\]
+因子的个数随 $n$ 增加, 不能对每个因子分别求极限再相乘. 做法是乘以 $\displaystyle\sin\frac x{2^n}$ 后反复用二倍角公式, 见讲义 1.6 节例\ref{J-ex:c1-e20-1}.
+
+\tx{题型 2\quad $1^\infty$ 型}
+底数趋于 $1$, 指数趋于无穷, 就是这一类. 按要点 (3) 求出 $tv$ 的极限. 这类极限还常和别的内容合在一起考, 例如 2021 年、2023 年的综合题把它与广义积分放在一个等式里 (见例\ref{r:imp1}).
+
+\begin{example}\label{r:lim2}
+\textnormal{(2023 年秋季期末试题)} 已知 $\displaystyle f(x)=\lim_{n\to\infty}\ln\left[1+\frac1{n(x+2)}\right]^n$, 求 $f'(x)$.
+\end{example}
+\begin{cnsolution}
+$f$ 是用数列的极限定义的. 先对固定的 $x$ ($x\ne-2$) 求出这个极限, 得到 $f(x)$ 的表达式, 再求导.
+
+$n$ 充分大时方括号里的底数为正, 对数有意义. 底数趋于 $1$, 指数 $n\to\infty$, 是 $1^\infty$ 型. 把底数写成 $1+t$, 其中 $\displaystyle t=\frac1{n(x+2)}\to0$, 并且
+\[
+tn=\frac1{x+2}.
+\]
+所以方括号的 $n$ 次幂趋于 $e^{\frac1{x+2}}$. 对数函数连续, 于是
+\[
+f(x)=\ln e^{\frac1{x+2}}=\frac1{x+2},\qquad f'(x)=-\frac1{(x+2)^2}.
+\]
+\end{cnsolution}
+
+\tx{题型 3\quad 用泰勒公式求极限}
+分子是几个函数的和或差, 换成等价无穷小后主部抵消, 或者要连用好几次洛必达法则, 就用泰勒公式. 分母先换成 $x^k$, 分子各项都展开到 $x^k$ 项.
+
+\begin{example}\label{r:lim3}
+\textnormal{(2024 年秋季期末试题)} 已知 $\displaystyle f(x)=\frac{\ln(1-2x+3x^2)+2x+x^2}{\sin^2x}$, 求 $\displaystyle\lim_{x\to0}f(x)$. (这道题的第 (2) 问见例\ref{r:disc2}.)
+\end{example}
+\begin{cnsolution}
+分母 $\sin^2x\sim x^2$, 所以分子展开到 $x^2$ 项. 令 $u=-2x+3x^2$, 则 $u\to0$, 并且
+\[
+\ln(1+u)=u-\frac{u^2}2+o(u^2).
+\]
+其中 $u^2=4x^2-12x^3+9x^4=4x^2+o(x^2)$. 又因为 $\displaystyle\frac{u^2}{x^2}\to4$, 所以 $o(u^2)$ 也是 $o(x^2)$. 代入得
+\[
+\ln(1-2x+3x^2)=(-2x+3x^2)-\frac12\cdot4x^2+o(x^2)=-2x+x^2+o(x^2).
+\]
+分子等于 $-2x+x^2+2x+x^2+o(x^2)=2x^2+o(x^2)$. 于是
+\[
+\lim_{x\to0}f(x)=\lim_{x\to0}\frac{2x^2+o(x^2)}{x^2}=2.
+\]
+也可以先把分母换成 $x^2$, 再用两次洛必达法则.
+\end{cnsolution}
+
+\lx 1.6 节例\mbox{14} 至例\ref{J-ex:c1-e20-1} (其中 $1^\infty$ 型是例\mbox{19} 至例\mbox{23}, 例\mbox{22} 与例\ref{r:lim2} 同类); 1.7 节例\ref{J-ex:7-3}、例\ref{J-ex:h17-6}; 1.8 节例\ref{J-ex:8-4}、例\ref{J-ex:8-5}、例\ref{J-ex:8-6}; 2.7 节例\ref{J-ex:c2-7-3}、例\ref{J-ex:c2-7-7}、例\ref{J-ex:c2-7-10}、例\ref{J-ex:c2-7-13}、例\ref{J-ex:c2-h7-1b}、例\ref{J-ex:c2-h7-1}; 2.8 节例\ref{J-ex:c2-8-6}、例\ref{J-ex:c2-h8-4}.
+
+\section{连续与间断点}
+单独出题不多, 但 2024 年综合题第 1 题第 (2) 问、2021 年综合题第 1 题都要判断间断点的类型. 对应讲义 1.8 节.
+
+\subsection*{要点}
+(1) $f$ 在 $x_0$ 处连续, 是指 $\displaystyle\lim_{x\to x_0}f(x)=f(x_0)$, 也就是左极限、右极限和函数值三者相等.
+
+(2) 间断点的分类如下.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 第一类间断点: 左、右极限都存在. 两者相等时是可去间断点, 补充或改变 $f(x_0)$ 的值就能使函数连续; 两者不等时是跳跃间断点.
+\item 第二类间断点: 左、右极限至少有一个不存在. 其中趋于无穷的称为无穷间断点, 如 $\displaystyle\frac1x$ 在 $0$ 处; 来回振荡的称为振荡间断点, 如 $\displaystyle\sin\frac1x$ 在 $0$ 处.
+\end{itemize}
+
+(3) 初等函数在它有定义的区间内连续. 所以间断点只可能是函数没有定义的点 (分母为零、对数的真数为零等) 和分段函数的分段点.
+
+(4) 做题时先列出可能的间断点, 再逐点求左、右极限, 最后按 (2) 判断类型. 式子中有 $e^{\frac1x}$, $\displaystyle\arctan\frac1x$, $\displaystyle\frac{|x|}x$ 时, 在 $x=0$ 两侧的极限一般不同, 要分开求.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 判断间断点的类型}
+先找出没有定义的点, 再求左、右极限. 不能只求一侧, 也不能只说“极限不存在”而不说明是哪一类.
+
+\begin{example}\label{r:disc1}
+\textnormal{(2025 年秋季期末试题)} $x=0$ 是函数 $f(x)=\bigl(1+e^{\frac1x}\bigr)^{-1}$ 的\blank.
+
+(A) 连续点\qquad (B) 可去间断点\qquad (C) 跳跃间断点\qquad (D) 第二类间断点
+\end{example}
+\begin{cnsolution}
+$f$ 在 $x=0$ 处没有定义, 所以 $0$ 是间断点. 当 $x\to0^+$ 时 $\displaystyle\frac1x\to+\infty$, $e^{\frac1x}\to+\infty$, 所以 $f(x)\to0$. 当 $x\to0^-$ 时 $\displaystyle\frac1x\to-\infty$, $e^{\frac1x}\to0$, 所以 $f(x)\to1$. 左、右极限都存在但不相等, $0$ 是跳跃间断点, 选 (C).
+\end{cnsolution}
+
+\begin{example}\label{r:disc2}
+\textnormal{(2024 年秋季期末试题)} 求例\ref{r:lim3} 中的函数 $f(x)$ 的间断点, 并指出间断点的类型.
+\end{example}
+\begin{cnsolution}
+先看分子. $\displaystyle1-2x+3x^2=3\left(x-\frac13\right)^2+\frac23>0$, 对数总有意义, 所以分子 $N(x)=\ln(1-2x+3x^2)+2x+x^2$ 在 $(-\infty,+\infty)$ 上连续. 分母 $\sin^2x$ 在 $x=k\pi$ ($k$ 是整数) 处为零, 其他点处 $f$ 连续. 所以间断点是 $x=k\pi$.
+
+$k=0$ 时, 由例\ref{r:lim3}, $\displaystyle\lim_{x\to0}f(x)=2$, 所以 $x=0$ 是可去间断点, 补充定义 $f(0)=2$ 后 $f$ 在 $0$ 处连续.
+
+$k\ne0$ 时, 分母趋于零, 要看分子在 $k\pi$ 处是否为零. $N(k\pi)$ 不好直接算, 改看 $N$ 的单调性. 对分子求导并通分,
+\[
+N'(x)=\frac{-2+6x}{1-2x+3x^2}+2+2x=\frac{4x+2x^2+6x^3}{1-2x+3x^2}=\frac{2x(3x^2+x+2)}{1-2x+3x^2}.
+\]
+$3x^2+x+2$ 的判别式小于零, 它恒为正, 所以 $N'(x)$ 与 $x$ 同号. $N$ 在 $(-\infty,0]$ 上单调减少, 在 $[0,+\infty)$ 上单调增加, 而 $N(0)=0$, 所以 $x\ne0$ 时 $N(x)>0$. 于是 $x\to k\pi$ ($k\ne0$) 时分子趋于正数 $N(k\pi)$, 分母从正的一侧趋于零, $f(x)\to+\infty$. 这些点是无穷间断点, 属于第二类间断点.
+\end{cnsolution}
+
+\tx{题型 2\quad 分段函数含参数, 由连续性或间断点的类型求参数}
+在分段点处按两侧各自的表达式求左、右极限 (含参数), 再按定义列方程. 连续要求左极限 $=$ 右极限 $=$ 函数值; 可去要求左极限 $=$ 右极限 $\ne$ 函数值; 跳跃要求左、右极限都存在但不相等.
+
+\begin{example}\label{r:disc3}
+\textnormal{(2021 年秋季期末试题)} 设
+\[
+f(x)=\begin{cases}\displaystyle\frac{\ln(1+ax^3)}{x-\arcsin x}, & x<0,\\[3mm] 6, & x=0,\\[1mm] \displaystyle\frac{e^{ax}+x^2-ax-1}{x\sin\frac x4}, & x>0.\end{cases}
+\]
+问 $a$ 为何值时, $f$ 在 $x=0$ 处: (1) 连续; (2) $x=0$ 为可去间断点; (3) $x=0$ 为跳跃间断点.
+\end{example}
+\begin{cnsolution}
+先分别求左、右极限. 当 $x\to0^-$ 时 $ax^3\to0$, 所以 $\ln(1+ax^3)\sim ax^3$ ($a=0$ 时分子恒为零, 下面的结果仍成立). 分母 $x-\arcsin x$ 与 $x^3$ 之比的极限用洛必达法则求:
+\[
+\lim_{x\to0}\frac{x-\arcsin x}{x^3}=\lim_{x\to0}\frac{1-\frac1{\sqrt{1-x^2}}}{3x^2}=\lim_{x\to0}\frac{\sqrt{1-x^2}-1}{3x^2\sqrt{1-x^2}}=\lim_{x\to0}\frac{-\frac12x^2}{3x^2}=-\frac16,
+\]
+其中用了 $\displaystyle\sqrt{1-x^2}-1\sim-\frac12x^2$, 并且分母中的 $\sqrt{1-x^2}\to1$. 所以 $\displaystyle x-\arcsin x\sim-\frac{x^3}6$, 左极限是
+\[
+\lim_{x\to0^-}f(x)=\lim_{x\to0^-}\frac{ax^3}{-\frac16x^3}=-6a.
+\]
+当 $x\to0^+$ 时, 分母 $\displaystyle x\sin\frac x4\sim\frac{x^2}4$, 所以分子展开到 $x^2$ 项. 由 $\displaystyle e^{ax}=1+ax+\frac{a^2x^2}2+o(x^2)$, 分子等于 $\displaystyle\left(\frac{a^2}2+1\right)x^2+o(x^2)$. 右极限是
+\[
+\lim_{x\to0^+}f(x)=\frac{\frac{a^2}2+1}{\frac14}=2a^2+4.
+\]
+对每个 $a$, 左、右极限都存在, 所以 $x=0$ 只可能是连续点或第一类间断点.
+
+(1) 连续要求 $-6a=2a^2+4=6$. 由 $-6a=6$ 得 $a=-1$, 这时 $2a^2+4=6$ 也成立. 所以 $a=-1$.
+
+(2) 可去要求 $-6a=2a^2+4$ 但不等于 $6$. 由 $2a^2+6a+4=0$ 得 $a=-1$ 或 $a=-2$, 去掉 (1) 中的 $a=-1$, 得 $a=-2$, 这时左、右极限都是 $12$.
+
+(3) 跳跃要求左、右极限不相等, 所以 $a\ne-1$ 且 $a\ne-2$.
+\end{cnsolution}
+
+\lx 1.8 节例\ref{J-ex:8-1}、例\mbox{8} 至例\mbox{11}; 2.7 节例\ref{J-ex:c2-h7-3}、例\ref{J-ex:c2-h7-8}.
+
+\section{导数的定义}
+几乎每年都有一两道填空题或选择题, 也常是综合题中的一步. 对应讲义 2.1 节.
+
+\subsection*{要点}
+(1) 导数的定义有两种常用的写法:
+\[
+f'(x_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}.
+\]
+
+(2) 增量可以换成别的式子. 设 $f'(x_0)$ 存在, $\square$ 是一个趋于零并且不等于零的式子, 那么
+\[
+\lim\frac{f(x_0+\square)-f(x_0)}{\square}=f'(x_0).
+\]
+分子中的增量与分母必须是同一个式子. 不一致时, 乘、除一个因子, 把分母凑成分子中的增量 (见例\ref{r:def1}). 分子中两个函数值的自变量都不是 $x_0$ 时, 中间减去再加上 $f(x_0)$, 拆成两个差商.
+
+(3) 左导数 $f'_-(x_0)$ 和右导数 $f'_+(x_0)$ 分别用 $x\to x_0^-$ 和 $x\to x_0^+$ 的极限定义. $f$ 在 $x_0$ 可导的充分必要条件是左、右导数都存在并且相等. 可导必连续, 连续不一定可导.
+
+(4) 曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处的切线方程和法线方程 (后者要求 $f'(x_0)\ne0$) 是
+\[
+y-f(x_0)=f'(x_0)(x-x_0),\qquad y-f(x_0)=-\frac1{f'(x_0)}(x-x_0).
+\]
+
+(5) 数列形式. 若 $f'(x_0)$ 存在, 则 $\displaystyle\lim_{n\to\infty}n\left[f\left(x_0+\frac1n\right)-f(x_0)\right]=f'(x_0)$. 这里 $\displaystyle\frac1n$ 就是 (2) 中的 $\square$.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 由导数求极限, 或由极限求导数}
+题目中出现 $f(x_0+\text{某个式子})-f(x_0)$ 这样的差, 又不知道 $f$ 的表达式, 就要凑成导数的定义. 例如 2022 年和 2025 年都考过这样的题, 已知 $\displaystyle\lim_{x\to0}\frac{f(1)-f(1-x)}{2x}=-1$, 求 $f'(1)$. 把它写成
+\[
+\frac{f(1)-f(1-x)}{2x}=\frac12\cdot\frac{f(1-x)-f(1)}{-x}\to\frac12f'(1),
+\]
+得 $f'(1)=-2$ (2022 年的分母是 $2\sin x$, 先换成 $2x$).
+
+2022 年填空题第 9 题也是这一类. 已知 $f(0)=0$, $f'(0)=b$, 函数 $F$ 在 $x\ne0$ 时等于 $\displaystyle\frac{f(x)+a\sin x}x$, 在 $x=0$ 处等于 $A$, 并且在 $0$ 处连续, 求 $A$. 连续要求
+\[
+A=\lim_{x\to0}F(x)=\lim_{x\to0}\frac{f(x)-f(0)}x+\lim_{x\to0}\frac{a\sin x}x=b+a.
+\]
+
+\begin{example}\label{r:def1}
+\textnormal{(2021 年秋季期末试题)} 设 $f(x)$ 在 $x_0$ 处可导且 $f'(x_0)=1$, 求
+\[
+\lim_{h\to0}\frac{f(x_0+3\sin h)-f(x_0-h)}h.
+\]
+\end{example}
+\begin{cnsolution}
+分子中两个函数值的自变量都不是 $x_0$. 中间减去再加上 $f(x_0)$, 拆成两个差商:
+\[
+\frac{f(x_0+3\sin h)-f(x_0-h)}h=\frac{f(x_0+3\sin h)-f(x_0)}h-\frac{f(x_0-h)-f(x_0)}h.
+\]
+第一个差商中的增量是 $3\sin h$. 当 $h\to0$ 时 $3\sin h\to0$, 并且 $0<|h|<\pi$ 时 $3\sin h\ne0$, 所以分母可以凑成 $3\sin h$:
+\[
+\lim_{h\to0}\frac{f(x_0+3\sin h)-f(x_0)}h=\lim_{h\to0}\frac{f(x_0+3\sin h)-f(x_0)}{3\sin h}\cdot\frac{3\sin h}h=f'(x_0)\cdot3=3.
+\]
+第二个差商中的增量是 $-h$:
+\[
+\lim_{h\to0}\frac{f(x_0-h)-f(x_0)}h=-\lim_{h\to0}\frac{f(x_0-h)-f(x_0)}{-h}=-f'(x_0)=-1.
+\]
+所以原极限等于 $3-(-1)=4$.
+\end{cnsolution}
+
+\begin{example}\label{r:def2}
+\textnormal{(2024 年秋季期末试题)} 设函数 $f(x)$ 在 $x=2$ 处连续, 并且 $\displaystyle\lim_{x\to0}\frac{f(2-x)-3}{2\sin x}=5$. 求曲线 $y=f(x)$ 在点 $(2,f(2))$ 处的切线方程.
+\end{example}
+\begin{cnsolution}
+题目没有说 $f$ 在 $2$ 处可导, 要由所给的极限推出 $f'(2)$ 存在. 先求 $f(2)$. 分母 $2\sin x\to0$, 而商的极限存在, 所以分子也趋于零:
+\[
+\lim_{x\to0}\bigl[f(2-x)-3\bigr]=\lim_{x\to0}\frac{f(2-x)-3}{2\sin x}\cdot2\sin x=5\cdot0=0.
+\]
+$f$ 在 $2$ 处连续, $\displaystyle\lim_{x\to0}f(2-x)=f(2)$, 所以 $f(2)=3$. 再凑导数的定义. 令 $h=-x$, 则
+\[
+\frac{f(2+h)-f(2)}h=\frac{f(2-x)-3}{2\sin x}\cdot\frac{2\sin x}{-x}.
+\]
+$h\to0$ 就是 $x\to0$, 这时右边趋于 $5\cdot(-2)=-10$. 所以 $f$ 在 $2$ 处可导, $f'(2)=-10$. 切线方程是 $y-3=-10(x-2)$, 即 $y=-10x+23$.
+\end{cnsolution}
+
+\tx{题型 2\quad 分段函数在分段点处可导, 求参数}
+分段点两侧的表达式不同, 要用左、右导数. 可导必连续, 所以先由连续列一个方程, 再由左导数等于右导数列一个方程. 左、右导数要按定义写, 其中的 $f(x_0)$ 是分段点处的函数值.
+
+\begin{example}\label{r:def3}
+\textnormal{(2024 年秋季期末试题)} 设
+\[
+f(x)=\begin{cases}\displaystyle\int_0^{3x}\frac{\sin t}t\,\dd t, & x>0,\\[3mm] e^{ax}-b, & x\le0\end{cases}
+\]
+在 $x=0$ 处可导, 求 $\displaystyle\frac ab$.
+\end{example}
+\begin{cnsolution}
+先由连续求 $b$. $f(0)=e^0-b=1-b$. 被积函数 $\displaystyle\frac{\sin t}t$ 在 $t=0$ 处补充定义为 $1$ 后连续, 所以积分上限 $3x\to0$ 时积分趋于零, 右极限是 $0$. 可导必连续, 所以 $1-b=0$, $b=1$, $f(0)=0$.
+
+左导数. 用 $e^{ax}-1\sim ax$,
+\[
+f'_-(0)=\lim_{x\to0^-}\frac{e^{ax}-1-0}x=\lim_{x\to0^-}\frac{ax}x=a.
+\]
+右导数是 $\displaystyle\frac00$ 型, 用洛必达法则. 由变限积分的求导公式, 分子的导数是 $\displaystyle\frac{\sin3x}{3x}\cdot3$:
+\[
+f'_+(0)=\lim_{x\to0^+}\frac1x\int_0^{3x}\frac{\sin t}t\,\dd t=\lim_{x\to0^+}\frac{\sin3x}{3x}\cdot3=3.
+\]
+可导要求 $a=3$, 所以 $\displaystyle\frac ab=3$.
+\end{cnsolution}
+
+2025 年填空题第 1 题是同一类题. $f(x)=ax+b$ ($x\ge1$), $f(x)=x^3+1$ ($x<1$) 在 $x=1$ 处可导. 由连续得 $a+b=2$. 这时 $f(1)=2$ 也等于 $x^3+1$ 在 $x=1$ 处的值, 所以左导数可以用 $(x^3+1)'=3x^2$ 在 $1$ 处的值, 为 $3$; 右导数是 $a$. 于是 $a=3$, $b=-1$, $\displaystyle\frac ab=-3$. 如果不先保证连续, 直接比较两段表达式的导数, 就可能出错.
+
+\tx{题型 3\quad 两条曲线相切, 再求数列的极限}
+两条曲线在一点相切, 是指它们都经过这一点, 并且在这一点的切线斜率相等. 由此得到 $f(x_0)$ 和 $f'(x_0)$, 再按要点 (5) 求数列的极限.
+
+\begin{example}\label{r:def4}
+\textnormal{(2020 年秋季期末试题)} 设曲线 $y=f(x)$ 与 $\displaystyle y=\int_0^{\arctan x}e^{-t^2}\,\dd t$ 在原点相切, 求 $\displaystyle\lim_{n\to\infty}\frac{n+1}{\sqrt{n+2}}\sqrt{f\left(\frac2n\right)}$.
+\end{example}
+\begin{cnsolution}
+记 $\displaystyle g(x)=\int_0^{\arctan x}e^{-t^2}\,\dd t$. 则 $g(0)=0$. 由变限积分的求导公式,
+\[
+g'(x)=e^{-\arctan^2x}\cdot\frac1{1+x^2},\qquad g'(0)=1.
+\]
+两条曲线在原点相切, 所以 $f(0)=0$, $f'(0)=1$.
+
+先把要求的式子都放进根号里, 再利用 $f(0)=0$ 凑出 $f$ 在 $0$ 处的差商:
+\[
+\frac{n+1}{\sqrt{n+2}}\sqrt{f\left(\frac2n\right)}=\sqrt{\frac{(n+1)^2}{n+2}\,f\left(\frac2n\right)}=\sqrt{\frac{(n+1)^2}{n(n+2)}\cdot2\cdot\frac{f\left(\frac2n\right)-f(0)}{\frac2n}}.
+\]
+当 $n\to\infty$ 时 $\displaystyle\frac{(n+1)^2}{n(n+2)}\to1$, 而 $\displaystyle\frac2n\to0$ 且不为零, 差商趋于 $f'(0)=1$. 所以根号里趋于 $2$, 原极限是 $\sqrt2$. ($f'(0)>0$ 保证了 $n$ 充分大时 $\displaystyle f\left(\frac2n\right)>0$, 根号有意义.)
+\end{cnsolution}
+
+\lx 2.1 节例\ref{J-ex:c2-1-3}、例\ref{J-ex:c2-h1-3}、例\ref{J-ex:c2-1-4}、例\ref{J-ex:c2-h1-6}、例\ref{J-ex:c2-h1-13}、例\ref{J-ex:c2-h1-14}、例\ref{J-ex:c2-h1-9}、例\ref{J-ex:c2-h1-12}; 2.2 节例\ref{J-ex:c2-h2-8}、例\ref{J-ex:c2-h1-15}.
+
+\section{求导法则、隐函数与参数方程、相关变化率}
+每年两道左右, 有求导数或微分的填空题, 也有参数方程的二阶导数、相关变化率的综合题. 对应讲义 2.2--2.5 节.
+
+\subsection*{要点}
+(1) 基本初等函数的导数公式:
+\[
+\begin{aligned}
+&(x^\mu)'=\mu x^{\mu-1}, &&(a^x)'=a^x\ln a, &&(e^x)'=e^x,\\
+&(\log_ax)'=\frac1{x\ln a}, &&(\ln x)'=\frac1x, &&(\sin x)'=\cos x,\\
+&(\cos x)'=-\sin x, &&(\tan x)'=\sec^2x, &&(\cot x)'=-\csc^2x,\\
+&(\sec x)'=\sec x\tan x, &&(\csc x)'=-\csc x\cot x, &&(\arcsin x)'=\frac1{\sqrt{1-x^2}},\\
+&(\arccos x)'=-\frac1{\sqrt{1-x^2}}, &&(\arctan x)'=\frac1{1+x^2}, &&(\operatorname{arccot}x)'=-\frac1{1+x^2}.
+\end{aligned}
+\]
+
+(2) 复合函数 $y=f(g(x))$ 的导数是 $f'(g(x))\,g'(x)$, 由外向内一层一层地求. 微分是 $\dd y=y'\,\dd x$. 例如 2020 年填空题 $y=f(e^{\tan x})$ 的微分是 $\dd y=f'(e^{\tan x})\,e^{\tan x}\sec^2x\,\dd x$.
+
+(3) 幂指函数 $u(x)^{v(x)}$ 的底数和指数都含 $x$, 既不是幂函数也不是指数函数. 先写成 $e^{v\ln u}$ 再求导, 或者两边取对数后求导. 几个因子的积、商、根式, 也可以取对数后求导.
+
+(4) 隐函数. 方程两边对 $x$ 求导, 把 $y$ 看作 $x$ 的函数, 例如 $y^2$ 的导数是 $2yy'$, $\ln y$ 的导数是 $\displaystyle\frac{y'}y$, 再解出 $y'$. 求某一点的导数, 先由方程求出这一点的 $y$ 值. 求二阶导数时, 对 $y'$ 的表达式再求导, 出现的 $y'$ 用已求出的式子代入.
+
+(5) 参数方程 $x=\varphi(t)$, $y=\psi(t)$ 确定的函数的导数是
+\[
+\frac{\dd y}{\dd x}=\frac{\psi'(t)}{\varphi'(t)},\qquad\frac{\dd^2y}{\dd x^2}=\frac{\dd}{\dd t}\left(\frac{\dd y}{\dd x}\right)\cdot\frac1{\varphi'(t)}.
+\]
+求二阶导数时, 一阶导数对 $t$ 求导以后, 还要再除以 $\varphi'(t)$.
+
+(6) 相关变化率. 先写出各个量之间的关系式, 两边对时间 $t$ 求导, 得到各个变化率之间的关系, 再代入这一时刻的数值. 要先求导, 后代入数值; 先代入就把变量变成了常数.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 幂指函数和复合函数的导数、微分, 切线}
+看到底数、指数都含 $x$, 就取对数. 求切线时先求出切点的坐标和这一点的导数. 例如 2025 年填空题要求曲线 $x^4-4x-4y=0$ 上切线与直线 $x+7y-2=0$ 垂直的点. 由 $\displaystyle y=\frac{x^4}4-x$ 得 $y'=x^3-1$, 已知直线的斜率是 $\displaystyle-\frac17$, 所以切线斜率 $x^3-1=7$, $x=2$, 点是 $(2,2)$.
+
+\begin{example}\label{r:der1}
+\textnormal{(2022 年秋季期末试题)} 设 $y=(1+\sin x)^x$, 求 $\dd y|_{x=\pi}$.
+\end{example}
+\begin{cnsolution}
+底数和指数都含 $x$, 是幂指函数. 在 $x=\pi$ 附近 $1+\sin x>0$, 两边取对数, 得 $\ln y=x\ln(1+\sin x)$. 两边对 $x$ 求导:
+\[
+\frac{y'}y=\ln(1+\sin x)+\frac{x\cos x}{1+\sin x}.
+\]
+$x=\pi$ 时 $y=(1+0)^\pi=1$, $\ln1=0$, $\cos\pi=-1$, 所以
+\[
+y'(\pi)=1\cdot\left[0+\frac{\pi\cdot(-1)}{1+0}\right]=-\pi,\qquad\dd y|_{x=\pi}=-\pi\,\dd x.
+\]
+\end{cnsolution}
+
+\tx{题型 2\quad 隐函数的导数}
+按要点 (4) 做. 题目还常接着问一个与导数有关的极限, 这时要想到导数的定义.
+
+\begin{example}\label{r:der2}
+\textnormal{(2023 年秋季期末试题)} 设函数 $y=f(x)$ 由方程 $\sin(xy)+\ln y-x=1$ 所确定, 求 $f'(0)$ 和 $\displaystyle\lim_{n\to\infty}n\left[f\left(\frac2n\right)-e\right]$.
+\end{example}
+\begin{cnsolution}
+先求 $f(0)$. 把 $x=0$ 代入方程, 得 $\ln y=1$, $y=e$, 所以 $f(0)=e$. 方程两边对 $x$ 求导, 把 $y$ 看作 $x$ 的函数:
+\[
+\cos(xy)\cdot(y+xy')+\frac{y'}y-1=0.
+\]
+代入 $x=0$, $y=e$, 得 $\displaystyle e+\frac{y'}e-1=0$, 所以 $f'(0)=e(1-e)$.
+
+题中的 $e$ 就是 $f(0)$, 所以第二问是数列形式的导数定义. $\displaystyle\frac2n\to0$ 且不为零, 于是
+\[
+\lim_{n\to\infty}n\left[f\left(\frac2n\right)-f(0)\right]=\lim_{n\to\infty}2\cdot\frac{f\left(\frac2n\right)-f(0)}{\frac2n}=2f'(0)=2e(1-e).
+\]
+\end{cnsolution}
+
+2020 年填空题求曲线 $e^y+xy=e$ 在 $x=0$ 处的切线, 做法相同. $x=0$ 时 $y=1$; 两边求导得 $e^yy'+y+xy'=0$, 代入得 $\displaystyle y'=-\frac1e$, 切线是 $\displaystyle y=-\frac xe+1$.
+
+\tx{题型 3\quad 参数方程的二阶导数}
+按要点 (5) 的公式做. 常见的错误是求出 $\displaystyle\frac{\dd y}{\dd x}$ 后只对 $t$ 求导, 忘了再除以 $\varphi'(t)$. $y$ 是变限积分时, $\psi'(t)$ 由变限积分的求导公式直接写出.
+
+2020 年综合题第 3 题是 $x=\ln(1+t^2)$, $\displaystyle y=\int_0^t\frac{u^2}{1+u^2}\,\dd u$, 其中 $\displaystyle\psi'(t)=\frac{t^2}{1+t^2}$. 这个积分等于 $t-\arctan t$, 所以这道题就是讲义 2.4 节例\ref{J-ex:c2-h4-3b}, 答案是 $\displaystyle\frac{\dd^2y}{\dd x^2}=\frac{1+t^2}{4t}$.
+
+2025 年综合题第 3 题是 $\displaystyle x=\ln\sqrt{1+t^2}$, $y=t-\arctan t$, 只是 $x$ 换成了原来的一半. 这时 $\displaystyle\varphi'(t)=\frac t{1+t^2}$, $\displaystyle\psi'(t)=1-\frac1{1+t^2}=\frac{t^2}{1+t^2}$. 当 $t\ne0$ 时
+\[
+\frac{\dd y}{\dd x}=\frac{t^2}{1+t^2}\cdot\frac{1+t^2}t=t,\qquad\frac{\dd^2y}{\dd x^2}=\frac{\dd}{\dd t}(t)\cdot\frac{1+t^2}t=\frac{1+t^2}t.
+\]
+2024 年综合题第 2 题 ($y$ 的积分上限是 $1+2\ln t$) 见讲义 3.7 节例\ref{J-ex:c3-e24-32}.
+
+\tx{题型 4\quad 相关变化率}
+题目问“某个量变化的速度 (速率)”, 并且给出另一些量的变化速度, 就是这一类. 按要点 (6) 做.
+
+2021 年的题是给气球充气, 体积每秒增加 $50$ cm$^3$, 求半径为 $5$ cm 时半径增加的速度. 由 $\displaystyle V=\frac43\pi r^3$ 两边对 $t$ 求导, 得
+\[
+\frac{\dd V}{\dd t}=4\pi r^2\frac{\dd r}{\dd t}.
+\]
+代入 $\displaystyle\frac{\dd V}{\dd t}=50$, $r=5$, 得 $\displaystyle\frac{\dd r}{\dd t}=\frac1{2\pi}$ (cm/s).
+
+2022 年的题是长方形的一条边 $x$ 以 $1$ m/s 的速度减少, 另一条边 $y$ 以 $2$ m/s 的速度增加, 求 $x=20$ m, $y=15$ m 时面积和对角线长度变化的速度. 面积 $S=xy$, 对角线 $l=\sqrt{x^2+y^2}$, 两边对 $t$ 求导, 得
+\[
+S'=x'y+xy',\qquad l'=\frac{xx'+yy'}l.
+\]
+代入 $x=20$, $y=15$, $l=25$, $x'=-1$, $y'=2$, 得 $S'=25$ (m$^2$/s), $\displaystyle l'=\frac25$ (m/s).
+
+\begin{example}\label{r:der4}
+\textnormal{(2024 年秋季期末试题)} 从一艘破裂的油轮中渗漏出去的油, 在海面上逐渐形成油层. 设在扩散的过程中, 油层的形状一直是一个厚度均匀的圆柱体, 体积始终保持不变. 已知厚度 $h$ 的减少率与 $h^3$ 成正比, 试证明半径 $r$ 的增加率与 $r^3$ 成反比.
+\end{example}
+\begin{cnproof}
+设时刻 $t$ 油层的半径为 $r$, 厚度为 $h$, 则体积 $V=\pi r^2h$ 是常数. 厚度在减少, 减少率与 $h^3$ 成正比, 所以 $\displaystyle\frac{\dd h}{\dd t}=-kh^3$, 其中 $k$ 是正的常数. 等式 $V=\pi r^2h$ 两边对 $t$ 求导, 得
+\[
+0=\pi\left(2rh\frac{\dd r}{\dd t}+r^2\frac{\dd h}{\dd t}\right).
+\]
+解出 $\displaystyle\frac{\dd r}{\dd t}$, 并代入 $\displaystyle\frac{\dd h}{\dd t}=-kh^3$:
+\[
+\frac{\dd r}{\dd t}=-\frac r{2h}\cdot\frac{\dd h}{\dd t}=\frac r{2h}\cdot kh^3=\frac k2rh^2.
+\]
+再由 $\displaystyle h=\frac V{\pi r^2}$ 消去 $h$:
+\[
+\frac{\dd r}{\dd t}=\frac k2r\cdot\frac{V^2}{\pi^2r^4}=\frac{kV^2}{2\pi^2}\cdot\frac1{r^3}.
+\]
+$\displaystyle\frac{kV^2}{2\pi^2}$ 是正的常数, 所以半径的增加率与 $r^3$ 成反比.
+\end{cnproof}
+
+\lx 2.2 节例\ref{J-ex:c2-2-13}、例\ref{J-ex:c2-2-14}、例\ref{J-ex:c2-h2-3}; 2.3 节例\ref{J-ex:c2-3-1}、例\ref{J-ex:c2-3-4}、例\ref{J-ex:c2-h3-2}、例\ref{J-ex:c2-3-7}、例\ref{J-ex:c2-h3-3}、例\ref{J-ex:c2-h3-8}、例\ref{J-ex:c2-3-9}; 2.4 节例\ref{J-ex:c2-4-3}、例\ref{J-ex:c2-h4-2b}、例\ref{J-ex:c2-4-4}、例\ref{J-ex:c2-h4-3b}、例\ref{J-ex:c2-h4-4}; 2.5 节例\ref{J-ex:c2-5-3}、例\ref{J-ex:c2-h5-3}.
+
+\section{高阶导数与泰勒公式}
+多为填空题, 求某一阶导数在一点的值, 或者麦克劳林公式的系数. 对应讲义 2.4 节和 2.8 节. 用泰勒公式求极限见第 1 节.
+
+\subsection*{要点}
+(1) 常用的 $n$ 阶导数公式:
+\[
+\begin{gathered}
+(e^{ax})^{(n)}=a^ne^{ax},\qquad(a^x)^{(n)}=a^x(\ln a)^n,\\
+(\sin x)^{(n)}=\sin\left(x+\frac{n\pi}2\right),\qquad(\cos x)^{(n)}=\cos\left(x+\frac{n\pi}2\right),\\
+\bigl[\ln(1+x)\bigr]^{(n)}=\frac{(-1)^{n-1}(n-1)!}{(1+x)^n},\qquad\left(\frac1{1+x}\right)^{(n)}=\frac{(-1)^nn!}{(1+x)^{n+1}}.
+\end{gathered}
+\]
+$\sin kx$ 的 $n$ 阶导数是 $\displaystyle k^n\sin\left(kx+\frac{n\pi}2\right)$. 例如 2020 年综合题中 $\displaystyle f(x)=\frac12\sin2x$, 所以 $\displaystyle f^{(20)}(x)=\frac12\cdot2^{20}\sin(2x+10\pi)=2^{19}\sin2x$.
+
+(2) $m$ 次多项式的 $m$ 阶导数是常数, 等于 $m!$ 乘最高次项的系数; 更高阶的导数都是零.
+
+(3) 两个函数之积的 $n$ 阶导数用莱布尼茨公式
+\[
+(uv)^{(n)}=u^{(n)}v+nu^{(n-1)}v'+\frac{n(n-1)}{2!}u^{(n-2)}v''+\cdots+uv^{(n)}.
+\]
+一个因子是低次多项式时, 只有前几项不为零.
+
+(4) 麦克劳林公式中 $x^n$ 的系数是 $\displaystyle\frac{f^{(n)}(0)}{n!}$. 反过来, 已经知道 $f$ 的展开式时,
+\[
+f^{(n)}(0)=n!\times(x^n\text{ 的系数}).
+\]
+复合函数的展开式, 可以把第 1 节要点 (5) 中的公式代入得到. 例如 2022 年填空题, $2^x=e^{x\ln2}$, 所以 $x^n$ 的系数是 $\displaystyle\frac{(\ln2)^n}{n!}$.
+
+(5) 反函数的导数. $x=g(y)$ 是 $y=f(x)$ 的反函数时, $\displaystyle g'(y)=\frac1{f'(x)}$. 二阶导数可以由 $g(f(x))=x$ 两边对 $x$ 求导两次得到, 不必记公式.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 求 $f^{(n)}(0)$}
+直接求 $n$ 阶导数很繁时, 先写出麦克劳林公式, 读出 $x^n$ 的系数. 函数是几项之和时, 逐项求.
+
+\begin{example}\label{r:high1}
+\textnormal{(第 (1) 题为 2020 年、第 (2) 题为 2021 年秋季期末试题)} (1) 已知 $f(x)=e^{x^2}$, 求 $f^{(6)}(0)$; (2) 设 $f(x)=x(x^3+2x+1)^2+e^{2x}$, 求 $f^{(7)}(0)$.
+\end{example}
+\begin{cnsolution}
+(1) 在 $\displaystyle e^u=1+u+\frac{u^2}{2!}+\frac{u^3}{3!}+o(u^3)$ 中令 $u=x^2$, 得
+\[
+e^{x^2}=1+x^2+\frac{x^4}2+\frac{x^6}6+o(x^6).
+\]
+$x^6$ 的系数是 $\displaystyle\frac16$, 所以 $\displaystyle f^{(6)}(0)=6!\cdot\frac16=120$.
+
+(2) 前一项展开后是 $7$ 次多项式, 最高次项是 $x\cdot(x^3)^2=x^7$, 系数为 $1$. 求 $7$ 阶导数时, 低于 $7$ 次的项都变成零, $x^7$ 变成 $7!$, 所以前一项的 $7$ 阶导数恒等于 $7!=5040$. $e^{2x}$ 的 $7$ 阶导数是 $2^7e^{2x}$, 在 $0$ 处等于 $2^7=128$. 所以 $f^{(7)}(0)=5040+128=5168$.
+\end{cnsolution}
+
+\tx{题型 2\quad 反函数的二阶导数}
+给出 $f$ 在一点的函数值和导数, 求反函数在对应点的导数. 先由函数值找出对应点, 再对恒等式 $g(f(x))=x$ 求导.
+
+\begin{example}\label{r:high2}
+\textnormal{(2024 年秋季期末试题)} 设 $y=g(x)$ 的反函数为 $y=f(x)$, $f(0)=1$, $g'(1)=2$, $f''(0)=8$, 求 $g''(1)$.
+\end{example}
+\begin{cnsolution}
+$f$ 与 $g$ 互为反函数, $f(0)=1$ 说明 $g(1)=0$, 并且对 $f$ 的定义域中的 $x$, 有 $g(f(x))=x$. 两边对 $x$ 求导, 得
+\[
+g'(f(x))\,f'(x)=1.
+\]
+令 $x=0$, 得 $g'(1)f'(0)=1$, 所以 $\displaystyle f'(0)=\frac12$. 等式 $g'(f(x))\,f'(x)=1$ 两边再对 $x$ 求导 (左边用乘积的求导法则, 第一个因子用复合函数的求导法则):
+\[
+g''(f(x))\bigl[f'(x)\bigr]^2+g'(f(x))\,f''(x)=0.
+\]
+令 $x=0$, 得 $\displaystyle g''(1)\cdot\frac14+2\cdot8=0$, 所以 $g''(1)=-64$.
+\end{cnsolution}
+
+\lx 2.4 节例\ref{J-ex:c2-4-1}、例\ref{J-ex:c2-h4-1}、例\ref{J-ex:c2-h4-1b}、例\ref{J-ex:c2-4-2}、例\ref{J-ex:c2-h4-6}、例\ref{J-ex:c2-h4-7}; 2.8 节例\ref{J-ex:c2-8-7}、例\ref{J-ex:c2-h8-2}、例\ref{J-ex:c2-8-5}、例\ref{J-ex:c2-h8-5}.
+
+\section{中值定理的证明}
+2020、2021、2023、2024 年各有一道证明题, 7 到 10 分. 对应讲义 1.9 节 (零点定理、介值定理)、2.6 节和 3.6 节 (积分中值定理).
+
+\subsection*{要点}
+\needspace{4\baselineskip}
+(1) 几个定理的条件和结论.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 零点定理: $f\in C[a,b]$, $f(a)f(b)<0$, 则存在 $\xi\in(a,b)$, 使 $f(\xi)=0$.
+\item 介值定理: $f\in C[a,b]$, 则 $f$ 取到它的最小值与最大值之间的每一个值.
+\item 罗尔定理: $f\in C[a,b]$, 在 $(a,b)$ 内可导, $f(a)=f(b)$, 则存在 $\xi\in(a,b)$, 使 $f'(\xi)=0$.
+\item 拉格朗日中值定理: $f\in C[a,b]$, 在 $(a,b)$ 内可导, 则存在 $\xi\in(a,b)$, 使 $f(b)-f(a)=f'(\xi)(b-a)$.
+\item 柯西中值定理: $f,g\in C[a,b]$, 在 $(a,b)$ 内可导, $g'(x)\ne0$, 则存在 $\xi\in(a,b)$, 使 $\displaystyle\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}$.
+\item 积分中值定理: $f\in C[a,b]$, 则存在 $\xi\in[a,b]$, 使 $\displaystyle\int_a^bf(x)\,\dd x=f(\xi)(b-a)$.
+\end{itemize}
+用定理时要写出条件已经满足, 例如“$F$ 在 $[c,1]$ 上连续, 在 $(c,1)$ 内可导, $F(c)=F(1)$”.
+
+(2) 证明“存在 $\xi$, 使含 $f(\xi)$, $f'(\xi)$ 的等式成立”, 一般用罗尔定理, 步骤如下.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 把等式中的 $\xi$ 换成 $x$, 移项使一边为零, 看另一边是哪个函数 $F$ 的导数, 或者乘上一个不为零的因子后是哪个函数的导数. 常用的有
+\[
+\bigl[e^{g(x)}f(x)\bigr]'=e^{g(x)}\bigl[f'(x)+g'(x)f(x)\bigr],\qquad\bigl[xf(x)\bigr]'=xf'(x)+f(x).
+\]
+例如要证 $f'(\xi)-2\xi f(\xi)=0$, 取 $g(x)=-x^2$, $F(x)=e^{-x^2}f(x)$. 又如要证 $f'(\xi)-\lambda\bigl(f(\xi)-\xi\bigr)=1$, 把它写成 $\bigl(f(x)-x\bigr)'-\lambda\bigl(f(x)-x\bigr)=0$, 取 $F(x)=e^{-\lambda x}\bigl(f(x)-x\bigr)$.
+\item 找两个点, 使 $F$ 在这两点的值相等. 这两个点来自题目给的端点值, 或者由积分中值定理、零点定理、介值定理得到.
+\item 在这两点之间对 $F$ 用罗尔定理.
+\end{itemize}
+
+(3) 要证存在两个不同的点 $\eta$, $\zeta$ 使某个等式成立时, 用一个分点把区间分成两段, 在两段上各用一次拉格朗日中值定理. 两段不重叠, 得到的两个点自然不同. 分点由要证的式子倒推出来, 常用介值定理找.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 构造辅助函数, 用罗尔定理}
+要证的等式中只有一个中值点, 并且同时出现 $f(\xi)$ 和 $f'(\xi)$, 就按要点 (2) 做. 条件中有积分时, 先用积分中值定理把积分化成一个函数值.
+
+\begin{example}\label{r:mvt1}
+\textnormal{(2023 年秋季期末试题)} 设函数 $f(x)$ 在 $[0,1]$ 上连续, 在 $(0,1)$ 内可导, 并且满足 $\displaystyle f(1)=3\int_0^{\frac13}e^{1-x^2}f(x)\,\dd x$. 证明至少存在一点 $\xi\in(0,1)$, 使得 $f'(\xi)=2\xi f(\xi)$.
+\end{example}
+\par\indent\textbf{分析:} 要证的等式写成 $f'(x)-2xf(x)=0$. $-2x$ 是 $-x^2$ 的导数, 按要点 (2) 取 $e^{-x^2}f(x)$. 条件中出现的是 $e^{1-x^2}f(x)$, 它与 $e^{-x^2}f(x)$ 只差常数因子 $e$, 导数为零的点相同, 所以取 $F(x)=e^{1-x^2}f(x)$. 条件就是 $\displaystyle F(1)=3\int_0^{\frac13}F(x)\,\dd x$, 用积分中值定理把右边化成 $F$ 的一个函数值.
+\begin{cnproof}
+令 $F(x)=e^{1-x^2}f(x)$. $F$ 在 $[0,1]$ 上连续, 在 $(0,1)$ 内可导, 并且
+\[
+F'(x)=e^{1-x^2}\bigl[f'(x)-2xf(x)\bigr].
+\]
+由积分中值定理, 存在 $\displaystyle c\in\left[0,\frac13\right]$, 使
+\[
+\int_0^{\frac13}F(x)\,\dd x=\frac13F(c).
+\]
+代入条件, 得 $f(1)=F(c)$. 而 $F(1)=e^0f(1)=f(1)$, 所以 $F(c)=F(1)$. 因为 $\displaystyle c\le\frac13<1$, $F$ 在 $[c,1]$ 上连续, 在 $(c,1)$ 内可导, 由罗尔定理, 存在 $\xi\in(c,1)\subset(0,1)$, 使 $F'(\xi)=0$, 即
+\[
+e^{1-\xi^2}\bigl[f'(\xi)-2\xi f(\xi)\bigr]=0.
+\]
+$e^{1-\xi^2}\ne0$, 所以 $f'(\xi)=2\xi f(\xi)$.
+\end{cnproof}
+
+2020 年综合题第 2 题已知 $f$ 在 $[0,1]$ 上连续, 在 $(0,1)$ 内可导, $f(0)=f(1)=0$, $\displaystyle\lim_{x\to\frac12}\frac{f(x)-1}{\left(x-\frac12\right)^2}=1$. 要证明三件事: $f$ 在 $[0,1]$ 上的最大值大于 $1$; 存在 $\eta\in(0,1)$ 使 $f(\eta)=\eta$; 对任意实数 $\lambda$, 存在 $\xi\in(0,\eta)$ 使 $f'(\xi)-\lambda\bigl(f(\xi)-\xi\bigr)=1$. 第一问由所给的极限和 $f$ 连续得 $\displaystyle f\left(\frac12\right)=1$, 再由极限的保号性得到 $\displaystyle\frac12$ 附近的函数值大于 $1$. 第二问对 $f(x)-x$ 在 $\displaystyle\left[\frac12,1\right]$ 上用零点定理. 第三问对 $e^{-\lambda x}\bigl(f(x)-x\bigr)$ 在 $[0,\eta]$ 上用罗尔定理, 这是要点 (2) 中的第二个例子. 完整的证明见讲义 2.6 节例\ref{J-ex:c2-e20-1}.
+
+\tx{题型 2\quad 两个不同的中值点}
+要证的等式中有两个中值点, 并且要求它们不同. 按要点 (3) 做. 2024 年综合题第 5 题已知 $f(0)=0$, $f(1)=1$, 先要证存在 $\xi$ 使 $\displaystyle f(\xi)=\frac a{a+b}$, 再证存在不同的 $\eta$, $\zeta$ 使 $\displaystyle\frac a{f'(\eta)}+\frac b{f'(\zeta)}=a+b$. 第一问由介值定理得到. 第二问以 $\xi$ 为分点, 在 $[0,\xi]$ 和 $[\xi,1]$ 上分别用拉格朗日中值定理:
+\[
+\frac a{a+b}=f(\xi)-f(0)=f'(\eta)\xi,\qquad\frac b{a+b}=f(1)-f(\xi)=f'(\zeta)(1-\xi).
+\]
+两式分别解出 $\xi$ 和 $1-\xi$, 相加得 $\displaystyle\frac1{a+b}\left[\frac a{f'(\eta)}+\frac b{f'(\zeta)}\right]=1$. 第一问的值 $\displaystyle\frac a{a+b}$ 正是为第二问准备的分点处的函数值. 完整的证明见讲义 2.6 节例\ref{J-ex:c2-e24-1}.
+
+\tx{题型 3\quad 用中值定理证明不等式}
+2021 年证明题已知 $f''(x)<0$, $f(0)=0$, 要证明 $0<x_1<x_2$ 时 $f(x_1+x_2)<f(x_1)+f(x_2)$. 把要证的式子写成 $f(x_1+x_2)-f(x_2)<f(x_1)-f(0)$, 两边是长度都等于 $x_1$ 的两段区间上的增量. 分别用拉格朗日中值定理, 得到 $f'(\xi_2)x_1$ 和 $f'(\xi_1)x_1$, 其中 $\xi_1<x_1<x_2<\xi_2$. 由 $f''<0$, $f'$ 单调减少, 所以 $f'(\xi_2)<f'(\xi_1)$. 这道题就是讲义 2.6 节例\ref{J-ex:c2-6-8}.
+
+\lx 2.6 节例\ref{J-ex:c2-6-1}、例\ref{J-ex:c2-h6-11}、例\ref{J-ex:c2-e20-1}、例\ref{J-ex:c2-6-5}、例\ref{J-ex:c2-e24-1}、例\ref{J-ex:c2-h6-9}、例\ref{J-ex:c2-h6-7}、例\ref{J-ex:c2-6-8}; 3.6 节例\ref{J-ex:c3-6-3}、例\ref{J-ex:c3-h6-6}.
+
+\section{单调性、极值与最值}
+单独出题不多, 但变限积分、参数方程的综合题常问单调区间、极值和最值 (2020、2021、2022、2024、2025 年). 对应讲义 2.6 节、2.9 节.
+
+\subsection*{要点}
+(1) 在区间内 $f'(x)>0$ 时 $f$ 严格单调增加, $f'(x)<0$ 时严格单调减少. 单调区间的分界点只可能是驻点 ($f'(x)=0$ 的点) 和不可导点.
+
+(2) 极值的判别.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 第一充分判别法: $f'$ 在 $x_0$ 左侧为正、右侧为负, $x_0$ 是极大点; 左负右正, 是极小点; 两侧同号, 不是极值点.
+\item 第二充分判别法: $f'(x_0)=0$, $f''(x_0)<0$ 时 $x_0$ 是极大点, $f''(x_0)>0$ 时是极小点. $f''(x_0)=0$ 时不能用.
+\item 推广: $f'(x_0)=\cdots=f^{(n-1)}(x_0)=0$, $f^{(n)}(x_0)\ne0$. $n$ 是偶数时 $x_0$ 是极值点 ($f^{(n)}(x_0)>0$ 为极小), $n$ 是奇数时不是极值点.
+\end{itemize}
+题目问极值时, 要写出极值 (函数值), 不能只写极值点.
+
+(3) 闭区间 $[a,b]$ 上连续函数的最值. 求出 $(a,b)$ 内的驻点和不可导点, 算出这些点和两个端点处的函数值, 其中最大的是最大值, 最小的是最小值. 函数在区间上单调时, 最值在端点处.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 用高阶导数判断极值点和拐点}
+2024 年选择题已知 $f(0)=0$, $f'(0)=f''(0)=0$, $f'''(0)\ne0$, 判断 $x=0$ 是不是极值点, $(0,0)$ 是不是拐点. 第一个不为零的导数是 $3$ 阶, $3$ 是奇数, 由要点 (2) 的推广, $x=0$ 不是极值点. 再看拐点. 由 $f''(0)=0$ 和导数的定义,
+\[
+\lim_{x\to0}\frac{f''(x)}x=\lim_{x\to0}\frac{f''(x)-f''(0)}{x-0}=f'''(0)\ne0.
+\]
+由极限的保号性, 在 $0$ 附近 $\displaystyle\frac{f''(x)}x$ 与 $f'''(0)$ 同号, 所以 $f''(x)$ 在 $0$ 的两侧异号, $(0,0)$ 是拐点. 答案是“$(0,0)$ 是拐点, $x=0$ 不是极值点”. 讲义 2.10 节例\ref{J-ex:c2-h10-5} 讨论的就是这个问题.
+
+\tx{题型 2\quad 求单调区间和极值}
+先求定义域和 $f'$, 把 $f'$ 化成因式的乘积, 找出驻点和不可导点, 再列出 $f'$ 在各区间的符号. 指数因子总是正的, 判断符号时可以去掉.
+
+\begin{example}\label{r:ext2}
+\textnormal{(2023 年秋季期末试题)} 求函数 $\displaystyle y=(x-1)e^{\frac\pi2+\arctan x}$ 的极值, 并求此函数所表示的曲线的渐近线.
+\end{example}
+\begin{cnsolution}
+函数在 $(-\infty,+\infty)$ 上可导. 由乘积的求导法则,
+\[
+y'=e^{\frac\pi2+\arctan x}+(x-1)e^{\frac\pi2+\arctan x}\cdot\frac1{1+x^2}=e^{\frac\pi2+\arctan x}\cdot\frac{x^2+x}{1+x^2}=e^{\frac\pi2+\arctan x}\cdot\frac{x(x+1)}{1+x^2}.
+\]
+驻点是 $x=-1$ 和 $x=0$. $e^{\frac\pi2+\arctan x}$ 和 $1+x^2$ 都是正的, 所以 $y'$ 与 $x(x+1)$ 同号. 当 $x<-1$ 时 $y'>0$, 当 $-1<x<0$ 时 $y'<0$, 当 $x>0$ 时 $y'>0$. 所以极大值是 $\displaystyle y(-1)=-2e^{\frac\pi2-\frac\pi4}=-2e^{\frac\pi4}$, 极小值是 $\displaystyle y(0)=-e^{\frac\pi2}$.
+
+再求渐近线. 函数处处连续, 没有垂直渐近线. $x\to\pm\infty$ 时 $|y|\to+\infty$, 没有水平渐近线. 下面按第 8 节要点 (3) 求斜渐近线, $x\to+\infty$ 与 $x\to-\infty$ 分开求.
+
+$x\to+\infty$ 时 $\displaystyle\arctan x\to\frac\pi2$, 所以
+\[
+k=\lim_{x\to+\infty}\frac{x-1}xe^{\frac\pi2+\arctan x}=e^\pi.
+\]
+求截距时, 把 $y-e^\pi x$ 写成
+\[
+y-e^\pi x=x\Bigl(e^{\frac\pi2+\arctan x}-e^\pi\Bigr)-e^{\frac\pi2+\arctan x}=e^\pi x\Bigl(e^{\arctan x-\frac\pi2}-1\Bigr)-e^{\frac\pi2+\arctan x}.
+\]
+当 $x\to+\infty$ 时, $\displaystyle\arctan x-\frac\pi2\to0$, 所以 $\displaystyle e^{\arctan x-\frac\pi2}-1\sim\arctan x-\frac\pi2$. 与讲义 2.7 节例\ref{J-ex:c2-7-2} 一样用洛必达法则,
+\[
+\lim_{x\to+\infty}x\left(\arctan x-\frac\pi2\right)=\lim_{x\to+\infty}\frac{\arctan x-\frac\pi2}{\frac1x}=\lim_{x\to+\infty}\frac{\frac1{1+x^2}}{-\frac1{x^2}}=-1.
+\]
+所以 $b=e^\pi\cdot(-1)-e^\pi=-2e^\pi$, 斜渐近线是 $y=e^\pi(x-2)$.
+
+$x\to-\infty$ 时 $\displaystyle\arctan x\to-\frac\pi2$, 指数趋于 $0$, 所以 $k=1$. 同样地,
+\[
+y-x=x\Bigl(e^{\frac\pi2+\arctan x}-1\Bigr)-e^{\frac\pi2+\arctan x},
+\]
+其中 $\displaystyle e^{\frac\pi2+\arctan x}-1\sim\frac\pi2+\arctan x$. 与上面一样用洛必达法则, 得
+\[
+\lim_{x\to-\infty}x\left(\frac\pi2+\arctan x\right)=-1.
+\]
+所以 $b=-1-1=-2$, 斜渐近线是 $y=x-2$.
+\end{cnsolution}
+
+\tx{题型 3\quad 变限积分所定义的函数的单调性、极值和最值}
+导数由变限积分的求导公式直接写出, 不必先求出积分; 最后要算函数值时才用牛顿-莱布尼茨公式. 下面几道历年试题都在讲义 3.7 节例\ref{J-ex:c3-e22-22} 中.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 2020 年填空题: 求 $\displaystyle\int_0^xt(t-1)\,\dd t$ 的极小值.
+\item 2022 年填空题: 求 $\displaystyle F(x)=\int_1^x\left(2-\frac1{\sqrt t}\right)\dd t$ 的单调减少区间.
+\item 2022、2024 年综合题: 求 $\displaystyle I(x)=\int_e^x\frac{\ln t}{t^2-2t+1}\,\dd t$ 在 $[e,e^2]$ 上的最大值.
+\end{itemize}
+2025 年由积分方程求出 $f$ 再求极值的题见例\ref{r:vl3}.
+
+\lx 2.6 节例\ref{J-ex:c2-6-7}、例\ref{J-ex:c2-h6-15}; 2.9 节例\ref{J-ex:c2-9-1}、例\ref{J-ex:c2-h9-1}、例\ref{J-ex:c2-h9-4}、例\ref{J-ex:c2-9-2}、例\ref{J-ex:c2-9-3}、例\ref{J-ex:c2-9-5}、例\ref{J-ex:c2-h9-5}、例\ref{J-ex:c2-9-6}; 2.10 节例\ref{J-ex:c2-h10-5}; 3.7 节例\ref{J-ex:c3-e22-22}.
+
+\section{凸性、拐点、渐近线与曲率}
+每年都有, 多为填空题, 也和极值一起出综合题. 对应讲义 2.10 节、2.11 节.
+
+\subsection*{要点}
+(1) 凸性. 在区间内 $y''>0$ 时曲线下凸 (向下凸出, 讲义 2.10 节称 $f$ 为凸函数), $y''<0$ 时曲线上凸. 本课程试卷的参考答案把 $y''<0$ 的情形称为“凸”, 与讲义的叫法相反. 答题时写“曲线上凸”或“曲线下凸”, 并写出 $y''$ 的符号.
+
+(2) 拐点. 曲线上凸与下凸的分界点称为拐点, 拐点是曲线上的点 $(x_0,f(x_0))$, 不是数 $x_0$. 可能的拐点的横坐标是 $f''(x_0)=0$ 的点和 $f''$ 不存在的点 ($f$ 在这里连续). 再看 $f''$ 在 $x_0$ 两侧是否异号, 异号时 $(x_0,f(x_0))$ 才是拐点. 例如 2021 年填空题, $y=xe^{-x}$, $y''=(x-2)e^{-x}$ 在 $x=2$ 两侧异号, 拐点是 $\displaystyle\left(2,\frac2{e^2}\right)$.
+
+(3) 渐近线.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 垂直渐近线: $x\to x_0^+$ 或 $x\to x_0^-$ 时 $f(x)\to\infty$, 则 $x=x_0$ 是垂直渐近线. 只在函数没有定义的点和分段点处找.
+\item 水平渐近线: $x\to+\infty$ (或 $x\to-\infty$) 时 $f(x)\to b$, 则 $y=b$ 是水平渐近线.
+\item 斜渐近线 $y=kx+b$:
+\[
+k=\lim_{x\to+\infty}\frac{f(x)}x,\qquad b=\lim_{x\to+\infty}\bigl[f(x)-kx\bigr],
+\]
+$k\ne0$ 并且两个极限都存在时, $y=kx+b$ 是 $x\to+\infty$ 一侧的斜渐近线. $x\to-\infty$ 一侧要另外求, 两侧可能不同.
+\end{itemize}
+求 $b$ 时常从 $f(x)-kx$ 中提出 $x$, 剩下形如 $e^u-1$ ($u\to0$) 的因子, 再用等价无穷小. 例如 $x\to\infty$ 时 $\displaystyle x\bigl(e^{\frac1x}-1\bigr)\to1$. 例\ref{r:ext2}、例\ref{r:asy1} 都是这样做的.
+
+(4) 曲率. 曲线 $y=f(x)$ 和参数方程 $x=\varphi(t)$, $y=\psi(t)$ 的曲率分别是
+\[
+k=\frac{|y''|}{(1+y'^2)^{\frac32}},\qquad k=\frac{|\varphi'(t)\psi''(t)-\varphi''(t)\psi'(t)|}{\bigl(\bigl[\varphi'(t)\bigr]^2+\bigl[\psi'(t)\bigr]^2\bigr)^{\frac32}}.
+\]
+曲率半径是 $\displaystyle\frac1k$. 隐函数先求出这一点的 $y'$ 和 $y''$, 再代入第一个公式.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 求渐近线}
+题目说“所有渐近线”时, 三种都要检查. 含 $e^{\frac1x}$ 的函数在 $x=0$ 处常有只在一侧的垂直渐近线. 含绝对值的函数, $x\to+\infty$ 与 $x\to-\infty$ 时去掉绝对值的结果不同. 下面是历年填空题的答案, 可以自己练习. 2022 年 $\displaystyle y=\frac{(1+x)^{\frac32}}{\sqrt x}$ 的斜渐近线是 $\displaystyle y=x+\frac32$; 2021 年 $y=(2x-1)e^{\frac1{x^2}}$ 的斜渐近线是 $y=2x-1$; 2020 年 $y=(2x-1)e^{\frac1x}$ 的渐近线是 $x=0$ 和 $y=2x+1$.
+
+\begin{example}\label{r:asy1}
+\textnormal{(2025 年秋季期末试题)} 设曲线 $f(x)=|x-2|e^{\frac1x}$, 求该曲线的所有渐近线.
+\end{example}
+\begin{cnsolution}
+$f$ 在 $x\ne0$ 处连续, 垂直渐近线只可能是 $x=0$. 当 $x\to0^+$ 时 $\displaystyle\frac1x\to+\infty$, $e^{\frac1x}\to+\infty$, 而 $|x-2|\to2$, 所以 $f(x)\to+\infty$, $x=0$ 是垂直渐近线. (当 $x\to0^-$ 时 $e^{\frac1x}\to0$, $f(x)\to0$, 这条渐近线只在右侧.)
+
+$x\to\pm\infty$ 时 $e^{\frac1x}\to1$, $|x-2|\to+\infty$, 没有水平渐近线.
+
+$x\to+\infty$ 时, $x>2$, $f(x)=(x-2)e^{\frac1x}$. 于是
+\[
+k=\lim_{x\to+\infty}\frac{x-2}xe^{\frac1x}=1,\qquad b=\lim_{x\to+\infty}\bigl[(x-2)e^{\frac1x}-x\bigr]=\lim_{x\to+\infty}\Bigl[x\bigl(e^{\frac1x}-1\bigr)-2e^{\frac1x}\Bigr]=1-2=-1.
+\]
+这里用了 $\displaystyle e^{\frac1x}-1\sim\frac1x$. 斜渐近线是 $y=x-1$.
+
+$x\to-\infty$ 时, $x<2$, $f(x)=(2-x)e^{\frac1x}$. 于是
+\[
+k=\lim_{x\to-\infty}\frac{2-x}xe^{\frac1x}=-1,\qquad b=\lim_{x\to-\infty}\bigl[(2-x)e^{\frac1x}+x\bigr]=\lim_{x\to-\infty}\Bigl[2e^{\frac1x}-x\bigl(e^{\frac1x}-1\bigr)\Bigr]=2-1=1.
+\]
+斜渐近线是 $y=-x+1$. 所以曲线的渐近线是 $x=0$, $y=x-1$ 和 $y=-x+1$.
+\end{cnsolution}
+
+\tx{题型 2\quad 求曲率, 判断凸性}
+先求 $y'$, $y''$ 在这一点的值, 再代入曲率公式; $y''$ 的符号同时给出凸性. 2024 年 ($y=x^2+x$ 在 $(-1,0)$ 处)、2025 年 ($y=x^2-x^3$ 在 $(1,0)$ 处) 的填空题答案分别是 $\displaystyle\frac{\sqrt2}2$ 和 $\sqrt2$.
+
+\begin{example}\label{r:cur1}
+\textnormal{(2022 年秋季期末试题)} 设函数 $y=y(x)$ 由方程 $y\ln y-x+y=0$ 确定, 并且具有二阶连续导数. (1) 求曲线 $y=y(x)$ 在点 $(1,1)$ 处的曲率; (2) 判断曲线 $y=y(x)$ 在点 $(1,1)$ 附近的凹凸性.
+\end{example}
+\begin{cnsolution}
+方程两边对 $x$ 求导, 得 $\displaystyle y'\ln y+y\cdot\frac{y'}y-1+y'=0$, 即 $(2+\ln y)y'=1$, 所以
+\[
+y'=\frac1{2+\ln y}.
+\]
+再对 $x$ 求导, 其中 $y$ 是 $x$ 的函数:
+\[
+y''=-\frac1{(2+\ln y)^2}\cdot\frac{y'}y=-\frac1{(2+\ln y)^2}\cdot\frac1y\cdot\frac1{2+\ln y}=-\frac1{y(2+\ln y)^3}.
+\]
+在点 $(1,1)$ 处, $\displaystyle y'=\frac12$, $\displaystyle y''=-\frac18$.
+
+(1) 曲率是
+\[
+k=\frac{|y''|}{(1+y'^2)^{\frac32}}=\frac{\frac18}{\left(\frac54\right)^{\frac32}}=\frac18\cdot\frac8{5\sqrt5}=\frac{\sqrt5}{25}.
+\]
+
+(2) $y''(1)<0$, 并且 $y''$ 连续, 所以在 $x=1$ 的某个邻域内 $y''<0$, 曲线在点 $(1,1)$ 附近上凸. (参考答案写作“函数为凸的, 曲线为上凸”.)
+\end{cnsolution}
+
+\begin{example}\label{r:cur2}
+\textnormal{(2023 年秋季期末试题)} 曲线 $y=2x^2+3x+1$ 上的点的最大曲率为\blank.
+\end{example}
+\begin{cnsolution}
+$y'=4x+3$, $y''=4$, 所以
+\[
+k=\frac4{\bigl[1+(4x+3)^2\bigr]^{\frac32}}.
+\]
+分母不小于 $1$, 在 $\displaystyle x=-\frac34$ 时等于 $1$, 所以最大曲率是 $4$, 在抛物线的顶点处取到.
+\end{cnsolution}
+
+2021 年综合题第 2 题由参数方程 $\displaystyle x=\frac14(t+1)^2$, $\displaystyle y=\frac14(t-1)^2$ ($t\ge0$) 求极值、极值点处的曲率和凸性. 求出 $\displaystyle\frac{\dd y}{\dd x}=\frac{t-1}{t+1}$, $\displaystyle\frac{\dd^2y}{\dd x^2}=\frac4{(t+1)^3}>0$, 得极小值 $0$ ($t=1$, 即 $x=1$ 处), 这一点的曲率是 $\displaystyle\frac12$, 曲线下凸. 极值部分就是讲义 2.9 节例\ref{J-ex:c2-9-3}. 参考答案把极小值写成了 $1$, 应为 $0$.
+
+\lx 2.10 节例\ref{J-ex:c2-10-1}、例\ref{J-ex:c2-h10-1}、例\ref{J-ex:c2-h10-3}、例\ref{J-ex:c2-h10-4}、例\ref{J-ex:c2-10-4}、例\ref{J-ex:c2-10-5}、例\ref{J-ex:c2-h10-6}、例\ref{J-ex:c2-10-6}; 2.11 节例\ref{J-ex:c2-11-3}、例\ref{J-ex:c2-h11-3}、例\ref{J-ex:c2-h11-1}、例\ref{J-ex:c2-11-4}、例\ref{J-ex:c2-11-5}.
+
+\section{不定积分}
+每年一两道填空题或选择题, 多数是被积函数含抽象函数 $f$ 的题. 求不定积分也是计算定积分、广义积分的第一步. 对应讲义 3.1--3.3 节.
+
+\subsection*{要点}
+(1) $F'(x)=f(x)$ 时, $\displaystyle\int f(x)\,\dd x=F(x)+C$. 由定义,
+\[
+\left(\int f(x)\,\dd x\right)'=f(x),\qquad\dd\int f(x)\,\dd x=f(x)\,\dd x,\qquad\int F'(x)\,\dd x=F(x)+C.
+\]
+
+(2) 基本积分表 (常数 $a>0$):
+{\allowdisplaybreaks
+\begin{align*}
+&\int x^\mu\,\dd x=\frac{x^{\mu+1}}{\mu+1}+C\ (\mu\ne-1), &&\int\frac{\dd x}x=\ln|x|+C,\\
+&\int a^x\,\dd x=\frac{a^x}{\ln a}+C, &&\int e^x\,\dd x=e^x+C,\\
+&\int\sin x\,\dd x=-\cos x+C, &&\int\cos x\,\dd x=\sin x+C,\\
+&\int\sec^2x\,\dd x=\tan x+C, &&\int\csc^2x\,\dd x=-\cot x+C,\\
+&\int\sec x\tan x\,\dd x=\sec x+C, &&\int\csc x\cot x\,\dd x=-\csc x+C,\\
+&\int\tan x\,\dd x=-\ln|\cos x|+C, &&\int\cot x\,\dd x=\ln|\sin x|+C,\\
+&\int\sec x\,\dd x=\ln|\sec x+\tan x|+C, &&\int\csc x\,\dd x=\ln|\csc x-\cot x|+C,\\
+&\int\frac{\dd x}{a^2+x^2}=\frac1a\arctan\frac xa+C, &&\int\frac{\dd x}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C,\\
+&\int\frac{\dd x}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C, &&\int\frac{\dd x}{\sqrt{x^2\pm a^2}}=\ln\bigl|x+\sqrt{x^2\pm a^2}\bigr|+C.
+\end{align*}}
+
+(3) 第一换元积分法 (凑微分). 被积函数是 $f(\varphi(x))\varphi'(x)$ 时, 把 $\varphi'(x)\,\dd x$ 写成 $\dd\varphi(x)$:
+\[
+\int f(\varphi(x))\varphi'(x)\,\dd x=\int f(\varphi(x))\,\dd\varphi(x)=F(\varphi(x))+C,
+\]
+其中 $F$ 是 $f$ 的原函数. 先找内层函数 (根号里、指数上、分母中、$f$ 的括号里的式子), 再看其余的因子是不是它的导数. 常用的有
+\[
+\begin{gathered}
+\dd x=\frac1a\dd(ax+b),\qquad x\,\dd x=\frac12\dd(x^2),\qquad\frac{\dd x}x=\dd\ln|x|,\\
+e^x\dd x=\dd e^x,\qquad\cos x\,\dd x=\dd\sin x,\qquad\frac{\dd x}{1+x^2}=\dd\arctan x.
+\end{gathered}
+\]
+
+(4) 第二换元积分法用来去根号. 根号里是一次式时令整个根式为 $t$; 根号里是 $a^2-x^2$, $x^2+a^2$, $x^2-a^2$ 时, 分别令 $x=a\sin t$, $x=a\tan t$, $x=a\sec t$. 二次式先配方.
+
+(5) 分部积分法 $\displaystyle\int u\,\dd v=uv-\int v\,\dd u$. 选求导后变简单的函数作 $u$. 多项式乘 $e^x$, $\sin x$, $\cos x$ 时取多项式为 $u$; 含 $\ln x$, $\arcsin x$, $\arctan x$ 时取它们为 $u$. 分部积分后又出现原来的积分时, 解方程求出它.
+
+(6) 有理函数. 分子次数不低于分母时先作除法; 再把分母分解因式, 拆成最简分式之和. 分母是不能分解的二次式时配方.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 被积函数含抽象函数}
+已知 $f$ 的原函数、$f$ 的某个不定积分, 或 $f'$ 在某个式子处的值, 求一个含 $f$ 的积分. 能凑微分就凑成 $\dd(\text{内层函数})$; 含 $f'$ 时用分部积分把 $f'$ 移走; 已知 $f'(\varphi(x))$ 时, 先令 $t=\varphi(x)$ 求出 $f'(t)$ 的表达式. 下面几道历年填空题、选择题都已收入讲义.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 2020 年: 已知 $\displaystyle\int xf(x)\,\dd x=\arcsin x+C$, 求 $\displaystyle\int\frac{\dd x}{f(x)}$. 见 3.2 节例\ref{J-ex:c3-e20-18}.
+\item 2021 年: 已知 $f$ 的一个原函数是 $\sin x$, 求 $\displaystyle\int xf'(x)\,\dd x$. 见 3.2 节例\ref{J-ex:c3-e21-19}.
+\item 2024 年: 已知 $f'(\ln x)=1+x^2\ln x$, $f(0)=1$, 求 $f$. 见 3.2 节例\ref{J-ex:c3-e24-25}.
+\item 2025 年: 已知 $f'(\cos^2x)=\sin^2x$, $f(0)=0$, 求 $f$. 见 3.1 节例\ref{J-ex:c3-e25-12}.
+\end{itemize}
+
+\begin{example}\label{r:ind1}
+\textnormal{(第 (1) 题为 2022 年、第 (2) 题为 2021 年秋季期末试题)} (1) 设 $F(x)$ 是 $f(x)$ 的一个原函数, 求 $\displaystyle\int f(e^{-x})e^{-x}\,\dd x$; (2) 设 $\displaystyle f(x)=\int xe^x\,\dd x$, 求 $\dd f(x)$.
+\end{example}
+\begin{cnsolution}
+(1) $f$ 的括号里是 $e^{-x}$, 其余的因子 $e^{-x}$ 与 $e^{-x}$ 的导数 $-e^{-x}$ 只差一个负号, 所以凑微分, $e^{-x}\dd x=-\dd(e^{-x})$:
+\[
+\int f(e^{-x})e^{-x}\,\dd x=-\int f(e^{-x})\,\dd(e^{-x})=-F(e^{-x})+C.
+\]
+求导可以检验, $\bigl[-F(e^{-x})\bigr]'=-f(e^{-x})\cdot(-e^{-x})=f(e^{-x})e^{-x}$.
+
+(2) $f(x)$ 是 $xe^x$ 的不定积分, 所以 $f'(x)=xe^x$, $\dd f(x)=xe^x\,\dd x$. 不必先求出 $f$.
+\end{cnsolution}
+
+\tx{题型 2\quad 拆项后用积分表}
+被积函数是分式, 把分子拆开后, 每一项都能直接用积分表. 例如 2023 年填空题求 $\displaystyle\int\frac{1+x+x^2}{x(1+x^2)}\,\dd x$, 把分子写成 $(1+x^2)+x$, 被积函数就拆成 $\displaystyle\frac1x+\frac1{1+x^2}$, 答案是 $\ln|x|+\arctan x+C$. 这道题是讲义 3.1 节例\ref{J-ex:c3-h1-3b} (9).
+
+\tx{题型 3\quad 分部积分}
+被积函数是两类不同函数的乘积 (多项式乘三角函数、指数函数或对数函数) 时用分部积分, 按要点 (5) 选 $u$.
+
+\begin{example}\label{r:ind2}
+\textnormal{(2020 年秋季期末试题)} 已知 $\displaystyle f(x)=\frac12\sin2x$ (这是这道题第 (1) 问的结论, 见讲义 1.6 节例\ref{J-ex:c1-e20-1}), 求 $\displaystyle\int xf(x)\,\dd x$.
+\end{example}
+\begin{cnsolution}
+被积函数是多项式 $x$ 乘三角函数, 取 $u=x$, $\displaystyle\dd v=\frac12\sin2x\,\dd x=\dd\left(-\frac14\cos2x\right)$. 由分部积分公式,
+\[
+\int\frac x2\sin2x\,\dd x=-\frac x4\cos2x+\frac14\int\cos2x\,\dd x=-\frac x4\cos2x+\frac18\sin2x+C.
+\]
+\end{cnsolution}
+
+\lx 3.1 节例\ref{J-ex:c3-1-5}、例\ref{J-ex:c3-e25-12}; 3.2 节例\ref{J-ex:c3-e20-18}、例\ref{J-ex:c3-2-2}、例\ref{J-ex:c3-2-3}、例\ref{J-ex:c3-2-5}、例\ref{J-ex:c3-2-7}、例\ref{J-ex:c3-2-9}、例\ref{J-ex:c3-2-10}、例\ref{J-ex:c3-2-13}、例\ref{J-ex:c3-h2-2a}、例\ref{J-ex:c3-e24-25}、例\ref{J-ex:c3-e21-19}、例\ref{J-ex:c3-2-14}; 3.3 节例\ref{J-ex:c3-3-s1}、例\ref{J-ex:c3-3-1}、例\ref{J-ex:c3-h3-1a}.
+
+\section{变限积分}
+每年都有, 2025 年有三道. 题目或者求含变限积分的极限, 或者把变限积分所定义的函数当作普通函数, 讨论连续、可导、单调、极值. 对应讲义 3.7 节、3.8 节.
+
+\subsection*{要点}
+(1) 设 $f$ 连续, 则积分上限函数 $\displaystyle\Phi(x)=\int_a^xf(t)\,\dd t$ 可导, 并且 $\Phi'(x)=f(x)$ (原函数存在定理). 上限、下限是 $x$ 的函数时,
+\[
+\left(\int_{\psi(x)}^{\varphi(x)}f(t)\,\dd t\right)'=f(\varphi(x))\varphi'(x)-f(\psi(x))\psi'(x).
+\]
+上限是复合函数时, 不要漏掉 $\varphi'(x)$.
+
+(2) 被积函数中含有 $x$ 时不能直接用 (1). $x$ 只是一个因子时, 先提到积分号外面, 例如
+\[
+\int_0^x(x-t)f(t)\,\dd t=x\int_0^xf(t)\,\dd t-\int_0^xtf(t)\,\dd t.
+\]
+$x$ 在 $f$ 的括号里时, 例如 $f(x-t)$, $f(x^2-t^2)$, 先换元 ($u=x-t$, $u=x^2-t^2$), 把 $x$ 移到积分限上. 换元时 $x$ 看作常数, 积分限要一起换.
+
+(3) 含变限积分的 $\displaystyle\frac00$ 型极限, 用洛必达法则, 变限积分的导数由 (1) 写出. 分母先换成等价无穷小. 洛必达法则用到出现 $f'$ 时, 如果题目没有说 $f'$ 连续, 最后一步改用导数的定义.
+
+(4) 分段函数 $f$ 的变上限积分 $\displaystyle F(x)=\int_a^xf(t)\,\dd t$ 要按 $x$ 所在的段分别写. $x$ 在后一段时, 积分拆成前面的整段和从分段点到 $x$ 的一段. 连续函数的积分上限函数可导; 但 $f$ 在分段点不连续时, $F$ 在这一点可能不可导, 要用左、右导数判断.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 求含变限积分的极限}
+分子或分母是变限积分, 代入后是 $\displaystyle\frac00$ 型. 先把分母换成等价的 $x^k$, 再用洛必达法则. 2021 年填空题要求 $\displaystyle\frac1{x^2}\int_0^{\sin x}tf(t)\,\dd t$ 在 $x\to0$ 时的极限 ($f$ 连续, $f(0)=1$), 分子的导数是 $\sin x\,f(\sin x)\cos x$, 答案是 $\displaystyle\frac12$.
+
+\begin{example}\label{r:vl1}
+\textnormal{(2025 年秋季期末试题)} 求 $\displaystyle\lim_{x\to0}\frac{\int_0^{2x}\ln(1+t^2)\,\dd t}{x^2\sin x}$.
+\end{example}
+\begin{cnsolution}
+分子、分母都趋于零, 是 $\displaystyle\frac00$ 型. 分母 $x^2\sin x\sim x^3$, 先换掉. 分子的上限是 $2x$, 由求导公式, 分子的导数是 $\ln(1+4x^2)\cdot2$. 用洛必达法则, 再用 $\ln(1+4x^2)\sim4x^2$:
+\[
+\lim_{x\to0}\frac{\int_0^{2x}\ln(1+t^2)\,\dd t}{x^3}=\lim_{x\to0}\frac{2\ln(1+4x^2)}{3x^2}=\lim_{x\to0}\frac{8x^2}{3x^2}=\frac83.
+\]
+\end{cnsolution}
+
+\begin{example}\label{r:vl2}
+\textnormal{(2023 年秋季期末试题)} 设 $f(x)$ 可导, 且 $f(0)=0$, $f'(0)=1$. 计算
+\[
+\lim_{x\to0}\frac{\int_0^xtf(x^2-t^2)\,\dd t}{x^2\ln(1+x^2)}.
+\]
+\end{example}
+\begin{cnsolution}
+被积函数中 $f$ 的括号里含有 $x$, 不能直接求导, 先换元. 令 $u=x^2-t^2$ ($x$ 看作常数), 则 $\dd u=-2t\,\dd t$; $t=0$ 时 $u=x^2$, $t=x$ 时 $u=0$. 所以
+\[
+\int_0^xtf(x^2-t^2)\,\dd t=-\frac12\int_{x^2}^0f(u)\,\dd u=\frac12\int_0^{x^2}f(u)\,\dd u.
+\]
+分母 $x^2\ln(1+x^2)\sim x^4$. $f$ 可导因而连续, 分子趋于零, 是 $\displaystyle\frac00$ 型. 用洛必达法则, 分子的导数是 $\displaystyle\frac12f(x^2)\cdot2x=xf(x^2)$:
+\[
+\lim_{x\to0}\frac{\frac12\int_0^{x^2}f(u)\,\dd u}{x^4}=\lim_{x\to0}\frac{xf(x^2)}{4x^3}=\frac14\lim_{x\to0}\frac{f(x^2)}{x^2}.
+\]
+题目只说 $f$ 可导, 没有说 $f'$ 连续, 不能再用洛必达法则. 用导数的定义, $x^2\to0$ 且 $x^2\ne0$, 所以
+\[
+\lim_{x\to0}\frac{f(x^2)}{x^2}=\lim_{x\to0}\frac{f(x^2)-f(0)}{x^2-0}=f'(0)=1.
+\]
+原极限等于 $\displaystyle\frac14$.
+\end{cnsolution}
+
+\tx{题型 2\quad 变限积分所定义的函数}
+求导数用要点 (1), 求函数值用牛顿-莱布尼茨公式, 其余与普通函数一样. 这类题历年考得多, 下面几道都已收入讲义.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 单调区间、极值、最值 (2020、2022、2024 年), 见 3.7 节例\ref{J-ex:c3-e22-22}.
+\item 分段函数的变上限积分及其连续性、可导性 (2025 年综合题第 1 题), 见 3.7 节例\ref{J-ex:c3-e25-31}.
+\item 分段函数的变上限积分, 下限是 $-\infty$ (2021 年综合题第 3 题), 见 3.9 节例\ref{J-ex:c3-e21-23}.
+\item 用换元判断奇偶性和单调性 (2020 年综合题第 4 题), 见 3.8 节例\ref{J-ex:c3-e20-24}.
+\item 参数方程中 $y$ 是变限积分 (2024 年综合题第 2 题), 见 3.7 节例\ref{J-ex:c3-e24-32}.
+\end{itemize}
+第 3 节的例\ref{r:def3}、例\ref{r:def4} 也用到变限积分的求导.
+
+\tx{题型 3\quad 含变限积分的等式, 求 $f$}
+等式中含有 $\displaystyle\int_0^x(\cdots)f(t)\,\dd t$, 要求 $f$. 按要点 (2) 拆开, 两边对 $x$ 求导, 直到积分消失. 求导会丢掉常数, 所以每次求导前都要令 $x=0$, 检查等式两边是否相等.
+
+\begin{example}\label{r:vl3}
+\textnormal{(据 2025 年秋季期末试题改编)} 设 $f(x)$ 在 $(-\infty,+\infty)$ 上连续, 且满足
+\[
+\int_0^x(x-t)f(t)\,\dd t=e^x(x^2-2x)+2x.
+\]
+(1) 求 $f(x)$ 的表达式; (2) 求 $f(x)$ 的极值.
+\end{example}
+\begin{cnsolution}
+(1) 被积函数中 $x$ 只是一个因子, 先拆开:
+\[
+x\int_0^xf(t)\,\dd t-\int_0^xtf(t)\,\dd t=e^x(x^2-2x)+2x.
+\]
+两边对 $x$ 求导, 左边第一项用乘积的求导法则, 得
+\[
+\int_0^xf(t)\,\dd t+xf(x)-xf(x)=e^x(x^2-2x)+e^x(2x-2)+2,
+\]
+即
+\[
+\int_0^xf(t)\,\dd t=e^x(x^2-2)+2.\tag{$*$}
+\]
+再求导, 得 $f(x)=e^x(x^2-2)+2xe^x=e^x(x^2+2x-2)$.
+
+反过来检查. 原等式和 ($*$) 中令 $x=0$, 两边都是 $0$. ($*$) 两边的导数相等, 在 $0$ 处的值也相等, 所以 ($*$) 成立; 同样原等式成立. 求出的 $f$ 满足题意.
+
+(2) 求导并分解因式:
+\[
+f'(x)=e^x(x^2+2x-2)+e^x(2x+2)=e^x(x^2+4x)=x(x+4)e^x.
+\]
+驻点是 $x=-4$ 和 $x=0$. 二阶导数容易求, 用第二充分判别法:
+\[
+f''(x)=e^x(x^2+4x)+e^x(2x+4)=e^x(x^2+6x+4).
+\]
+$f''(-4)=-4e^{-4}<0$, 极大值是 $f(-4)=e^{-4}(16-8-2)=6e^{-4}$; $f''(0)=4>0$, 极小值是 $f(0)=-2$.
+\end{cnsolution}
+
+原题右边是 $e^x(x^2-2x)$, 没有 $2x$ 一项. 这时第一次求导后得 $\displaystyle\int_0^xf(t)\,\dd t=e^x(x^2-2)$, 令 $x=0$, 左边是 $0$, 右边是 $-2$, 所以没有连续函数满足原题的等式. 参考答案直接求导两次, 没有发现这一点.
+
+\lx 3.7 节例\ref{J-ex:c3-7-1}、例\ref{J-ex:c3-7-2}、例\ref{J-ex:c3-h7-2}、例\ref{J-ex:c3-h7-4}、例\ref{J-ex:c3-h7-6}、例\ref{J-ex:c3-7-4}、例\ref{J-ex:c3-e24-32}、例\ref{J-ex:c3-e22-22}、例\ref{J-ex:c3-e25-31}、例\ref{J-ex:c3-7-10}; 3.8 节例\ref{J-ex:c3-h8-4}、例\ref{J-ex:c3-8-10}、例\ref{J-ex:c3-e20-24}; 3.9 节例\ref{J-ex:c3-e21-23}.
+
+\section{定积分的计算}
+每年一到四道, 多为填空题, 最常见的是对称区间上的积分和用定积分求和式的极限. 对应讲义 3.6--3.8 节.
+
+\subsection*{要点}
+(1) 牛顿-莱布尼茨公式. $f$ 在 $[a,b]$ 上连续, $F$ 是它的一个原函数, 则 $\displaystyle\int_a^bf(x)\,\dd x=F(b)-F(a)$. 使用前要检查被积函数在积分区间上连续, 有无界的点时按第 12 节处理.
+
+(2) 换元必换限. 令 $x=\varphi(t)$ 时, $\dd x$ 和积分限要一起换, 求出新变量的原函数后直接代入新的积分限. 只凑微分、不写出新变量时, 积分限不变.
+
+(3) 分部积分 $\displaystyle\int_a^bu\,\dd v=uv\Big|_a^b-\int_a^bv\,\dd u$.
+
+(4) 对称区间. $f$ 是奇函数时 $\displaystyle\int_{-a}^af(x)\,\dd x=0$; $f$ 是偶函数时
+\[
+\int_{-a}^af(x)\,\dd x=2\int_0^af(x)\,\dd x.
+\] 被积函数是几项之和时, 逐项判断奇偶性. 奇函数乘偶函数是奇函数.
+
+(5) 周期函数. $f$ 以 $T$ 为周期时, 在长为一个周期的任何区间上积分都相等, 所以 $\displaystyle\int_0^{nT}f(x)\,\dd x=n\int_0^Tf(x)\,\dd x$.
+
+(6) 沃利斯公式. 设 $n\ge2$ 是正整数, 则
+\[
+\int_0^{\frac\pi2}\sin^nx\,\dd x=\int_0^{\frac\pi2}\cos^nx\,\dd x=\begin{cases}\displaystyle\frac{n-1}n\cdot\frac{n-3}{n-2}\cdots\frac12\cdot\frac\pi2, & n\text{ 是偶数},\\[3mm] \displaystyle\frac{n-1}n\cdot\frac{n-3}{n-2}\cdots\frac23, & n\text{ 是奇数}.\end{cases}
+\]
+例如 $\displaystyle\int_0^{\frac\pi2}\sin^2x\,\dd x=\frac\pi4$, $\displaystyle\int_0^{\frac\pi2}\cos^3x\,\dd x=\frac23$.
+
+(7) 由几何意义, $\displaystyle\int_{-a}^a\sqrt{a^2-x^2}\,\dd x=\frac{\pi a^2}2$ (半圆的面积).
+
+(8) 被积函数含绝对值或是分段函数时, 在分段点和绝对值里的式子变号的点把区间分开. 开方时 $\sqrt{g^2}=|g|$, 例如 $\sqrt{1-\cos^2x}=|\sin x|$, $\displaystyle\sqrt{1+\cos x}=\sqrt2\left|\cos\frac x2\right|$.
+
+(9) 用定积分求和式的极限. 把和式写成 $\displaystyle\frac1n$ 乘 $n$ 项之和, 第 $k$ 项是 $\displaystyle f\left(\frac kn\right)$, 那么
+\[
+\lim_{n\to\infty}\frac1n\left[f\left(\frac1n\right)+f\left(\frac2n\right)+\cdots+f\left(\frac nn\right)\right]=\int_0^1f(x)\,\dd x.
+\]
+乘积的极限先取对数化成和式.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 对称区间、周期函数与沃利斯公式}
+积分区间是 $[-a,a]$ 时, 先把被积函数拆成几项, 逐项判断奇偶性, 奇函数的项直接去掉. 2021、2023、2025 年的填空题
+\[
+\begin{gathered}
+\int_{-\frac\pi2}^{\frac\pi2}(x^3\cos x+\sin^2x)\,\dd x=\frac\pi2,\qquad\int_{-1}^1(\sqrt{1-x^2}+x^3\cos x)\,\dd x=\frac\pi2,\\
+\int_{-2}^2(x\sin^2x+\sqrt{4-x^2})\,\dd x=2\pi
+\end{gathered}
+\]
+都是这样做的. 2023 年综合题第 8 题用到 $f(x)+f(-x)$ 为常数的情形, 见讲义 3.8 节例\ref{J-ex:c3-e23-28}.
+
+\begin{example}\label{r:def-int1}
+\textnormal{(第 (1) 题为 2020 年、第 (2) 题为 2024 年秋季期末试题)} 计算下列定积分:
+\[
+\text{(1)}\ \int_{-\frac\pi2}^{\frac\pi2}(\sin x+1)\cos^3x\,\dd x;\qquad\text{(2)}\ \int_{-4\pi}^{4\pi}(1+\sin^3x)\sqrt{1-\cos^2x}\,\dd x.
+\]
+\end{example}
+\begin{cnsolution}
+(1) 区间关于原点对称. 被积函数拆成 $\sin x\cos^3x$ 和 $\cos^3x$, 前者是奇函数, 后者是偶函数. 再用沃利斯公式,
+\[
+\int_{-\frac\pi2}^{\frac\pi2}(\sin x+1)\cos^3x\,\dd x=0+2\int_0^{\frac\pi2}\cos^3x\,\dd x=2\cdot\frac23=\frac43.
+\]
+
+(2) 先开方, $\sqrt{1-\cos^2x}=\sqrt{\sin^2x}=|\sin x|$. 被积函数是 $|\sin x|+\sin^3x\,|\sin x|$, 后一项是奇函数, 积分为零. $|\sin x|$ 以 $\pi$ 为周期, 积分区间长 $8\pi$, 是 $8$ 个周期, 所以
+\[
+\int_{-4\pi}^{4\pi}|\sin x|\,\dd x=8\int_0^\pi\sin x\,\dd x=8\cdot2=16.
+\]
+原积分等于 $16$. 开方时漏掉绝对值, 被积函数就成了 $\sin x+\sin^4x$, 会得到错误的结果 $3\pi$.
+\end{cnsolution}
+
+\tx{题型 2\quad 用定积分求和式的极限}
+$n\to\infty$ 时 $n$ 项之和的极限, 各项的形式相同, 只有 $k$ 在变, 就是这一类. 按要点 (9) 做. 2023 年填空题 $\displaystyle\lim_{n\to\infty}\left(\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}\right)=\ln2$ 是讲义 3.7 节例\ref{J-ex:c3-h7-11} (1); 2024 年选择题 (乘积先取对数) 见讲义 3.7 节例\ref{J-ex:c3-e24-12}.
+
+\begin{example}\label{r:def-int2}
+\textnormal{(2022 年秋季期末试题)} 求
+\[
+\lim_{n\to\infty}\frac1n\left(\sqrt{1+\cos\frac\pi n}+\sqrt{1+\cos\frac{2\pi}n}+\cdots+\sqrt{1+\cos\frac{n\pi}n}\right).
+\]
+\end{example}
+\begin{cnsolution}
+已经提出了因子 $\displaystyle\frac1n$, 第 $k$ 项是 $\displaystyle\sqrt{1+\cos\frac{k\pi}n}=f\left(\frac kn\right)$, 其中 $f(x)=\sqrt{1+\cos\pi x}$ 在 $[0,1]$ 上连续. 所以极限等于 $\displaystyle\int_0^1\sqrt{1+\cos\pi x}\,\dd x$. 由半角公式 $\displaystyle1+\cos\pi x=2\cos^2\frac{\pi x}2$, 而 $0\le x\le1$ 时 $\displaystyle0\le\frac{\pi x}2\le\frac\pi2$, 余弦不为负, 所以
+\[
+\int_0^1\sqrt{1+\cos\pi x}\,\dd x=\sqrt2\int_0^1\cos\frac{\pi x}2\,\dd x=\sqrt2\cdot\frac2\pi\sin\frac{\pi x}2\Big|_0^1=\frac{2\sqrt2}\pi.
+\]
+\end{cnsolution}
+
+\tx{题型 3\quad 比较积分的大小}
+积分区间相同时比较被积函数. 两个被积函数的大小在区间上不固定 (一段大、一段小) 时, 先按对区间的可加性分成两段, 再换元把两段变到同一个区间上比较. 2022 年综合题第 6 题 (比较 $\displaystyle\int_0^{\frac\pi2}\frac{\cos x}{1+x^\alpha}\,\dd x$ 与 $\displaystyle\int_0^{\frac\pi2}\frac{\sin x}{1+x^\alpha}\,\dd x$) 见讲义 3.8 节例\ref{J-ex:c3-e22-26}. 2023 年填空题用函数的单调性和凸性比较积分与矩形、梯形的面积, 见讲义 3.6 节例\ref{J-ex:c3-e23-13}.
+
+\lx 3.6 节例\ref{J-ex:c3-h6-1}、例\ref{J-ex:c3-e23-13}; 3.7 节例\ref{J-ex:c3-7-7}、例\ref{J-ex:c3-h7-8a}、例\ref{J-ex:c3-7-11}、例\ref{J-ex:c3-h7-11}、例\ref{J-ex:c3-e24-12}; 3.8 节例\ref{J-ex:c3-8-1}、例\ref{J-ex:c3-8-3}、例\ref{J-ex:c3-8-4}、例\ref{J-ex:c3-e22-26}、例\ref{J-ex:c3-8-7}、例\ref{J-ex:c3-e23-28}、例\ref{J-ex:c3-h8-9a}、例\ref{J-ex:c3-8-per}、例\ref{J-ex:c3-8-11}、例\ref{J-ex:c3-8-12}、例\ref{J-ex:c3-8-13}、例\ref{J-ex:c3-8-vl}.
+
+\section{广义积分}
+每年一道, 多数是 10 分的综合题. 对应讲义 3.9 节.
+
+\subsection*{要点}
+(1) 无穷区间上的广义积分定义为有限区间上积分的极限:
+\[
+\int_a^{+\infty}f(x)\,\dd x=\lim_{b\to+\infty}\int_a^bf(x)\,\dd x,\qquad\int_{-\infty}^bf(x)\,\dd x=\lim_{a\to-\infty}\int_a^bf(x)\,\dd x.
+\]
+极限存在时称为收敛. $\displaystyle\int_{-\infty}^{+\infty}$ 要在中间取一点分成两个, 两个都收敛才收敛.
+
+(2) 函数在某点附近无界, 这一点称为瑕点 (例如分母为零的点). 下限 $a$ 是瑕点时
+\[
+\int_a^bf(x)\,\dd x=\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^bf(x)\,\dd x,
+\]
+上限是瑕点时类似. 瑕点在区间内部时, 在瑕点处把区间分成两段, 两段都收敛才收敛. 这时不能直接用牛顿-莱布尼茨公式, 例如 $\displaystyle\int_{-1}^1\frac{\dd x}{x^2}$ 发散, 不等于 $-2$.
+
+(3) 计算时先求出原函数 $F$, 把 $F(+\infty)$ 理解为 $\displaystyle\lim_{x\to+\infty}F(x)$; 原函数在瑕点处连续时, 直接代入瑕点就是取极限. 换元、分部积分照常用, 但分部积分时 $uv$ 在取极限的端点处要有极限.
+
+(4) $p$ 积分. $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^p}$ 当且仅当 $p>1$ 时收敛; $\displaystyle\int_0^1\frac{\dd x}{x^p}$ ($p>0$) 当且仅当 $p<1$ 时收敛.
+
+(5) 几个常用的极限, 其中 $k>0$. $x\to+\infty$ 时 $x^ke^{-x}\to0$; $x\to-\infty$ 时 $x^ke^x\to0$; $x\to0^+$ 时 $x^k\ln x\to0$. 都可以用洛必达法则证明.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 无穷区间上的广义积分, 用分部积分}
+被积函数是多项式乘 $e^{\pm x}$ 或三角函数, 积分限有 $\pm\infty$. 先在有限区间上分部积分, 再取极限. 下面几道历年试题都已收入讲义.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 2025 年: 求 $\displaystyle\int_0^{+\infty}e^{-x}\sin x\,\dd x$, 答案是 $\displaystyle\frac12$. 见 3.9 节例\ref{J-ex:c3-h9-2} (5).
+\item 2022 年: 由 $\displaystyle\int_0^{+\infty}\frac{\sin x}x\,\dd x=\frac\pi2$ 求 $\displaystyle\int_0^{+\infty}\frac{\sin^2x}{x^2}\,\dd x$. 见 3.9 节例\ref{J-ex:c3-h9-4}.
+\item 2020 年: 已知 $f'(x)=e^{-x^2}$, 求 $\displaystyle\int_0^{+\infty}x^2f(x)\,\dd x$. 见 3.9 节例\ref{J-ex:c3-e20-25}.
+\end{itemize}
+
+\begin{example}\label{r:imp1}
+\textnormal{(2021 年秋季期末试题)} 已知 $\displaystyle\lim_{x\to+\infty}\left(\frac{x+c}{x-c}\right)^x=\int_{-\infty}^cxe^{2x}\,\dd x$, 求常数 $c$.
+\end{example}
+\begin{cnsolution}
+左边是 $1^\infty$ 型. 把底数写成 $\displaystyle1+\frac{2c}{x-c}$, 则
+\[
+\frac{2c}{x-c}\cdot x\to2c\quad(x\to+\infty),
+\]
+所以左边等于 $e^{2c}$.
+
+右边是无穷区间上的广义积分. 先在 $[b,c]$ ($b<c$) 上分部积分, 取 $u=x$, $\displaystyle\dd v=e^{2x}\dd x=\dd\left(\frac12e^{2x}\right)$:
+\[
+\int_b^cxe^{2x}\,\dd x=\frac x2e^{2x}\Big|_b^c-\frac12\int_b^ce^{2x}\,\dd x=\left(\frac x2-\frac14\right)e^{2x}\Big|_b^c=\left(\frac c2-\frac14\right)e^{2c}-\left(\frac b2-\frac14\right)e^{2b}.
+\]
+当 $b\to-\infty$ 时 $e^{2b}\to0$, $be^{2b}\to0$, 所以右边等于 $\displaystyle\left(\frac c2-\frac14\right)e^{2c}$.
+
+两边相等, $e^{2c}\ne0$, 所以 $\displaystyle\frac c2-\frac14=1$, $\displaystyle c=\frac52$.
+\end{cnsolution}
+
+2023 年综合题第 4 题把 $c$ 换成 $a$, 题目相同, 答案也是 $\displaystyle\frac52$.
+
+\tx{题型 2\quad 瑕点在积分区间内部}
+先找出被积函数在积分区间上无界的点, 包括区间内部的点. 有瑕点就在那里分段.
+
+\begin{example}\label{r:imp2}
+\textnormal{(2024 年秋季期末试题)} 计算 $\displaystyle\int_{\frac12}^{\frac32}\frac{\dd x}{\sqrt{|x-x^2|}}$.
+\end{example}
+\begin{cnsolution}
+$|x-x^2|=|x|\,|1-x|$ 在 $\displaystyle\left[\frac12,\frac32\right]$ 上只在 $x=1$ 处为零, 被积函数在 $1$ 附近无界, $1$ 是瑕点, 在区间内部. 所以分成两段, 并按 $x-x^2$ 的符号去掉绝对值:
+\[
+\int_{\frac12}^{\frac32}\frac{\dd x}{\sqrt{|x-x^2|}}=\int_{\frac12}^1\frac{\dd x}{\sqrt{x-x^2}}+\int_1^{\frac32}\frac{\dd x}{\sqrt{x^2-x}}.
+\]
+两个根号里的二次式都先配方. $\displaystyle x-x^2=\frac14-\left(x-\frac12\right)^2$. 在积分表的公式
+\[
+\int\frac{\dd x}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C
+\]
+中取 $\displaystyle a=\frac12$, 把 $x$ 换成 $\displaystyle x-\frac12$, 原函数是 $\displaystyle\arcsin\frac{x-\frac12}{\frac12}=\arcsin(2x-1)$, 它在 $x=1$ 处连续, 所以
+\[
+\int_{\frac12}^1\frac{\dd x}{\sqrt{x-x^2}}=\arcsin(2x-1)\Big|_{\frac12}^1=\arcsin1-\arcsin0=\frac\pi2.
+\]
+同样, $\displaystyle x^2-x=\left(x-\frac12\right)^2-\frac14$. 在积分表的公式
+\[
+\int\frac{\dd x}{\sqrt{x^2-a^2}}=\ln\bigl|x+\sqrt{x^2-a^2}\bigr|+C
+\]
+中取 $\displaystyle a=\frac12$, 把 $x$ 换成 $\displaystyle x-\frac12$, 原函数是 $\displaystyle\ln\left|x-\frac12+\sqrt{x^2-x}\right|$, 它在 $x=1$ 处也连续, 所以
+\[
+\int_1^{\frac32}\frac{\dd x}{\sqrt{x^2-x}}=\ln\left(1+\frac{\sqrt3}2\right)-\ln\frac12=\ln(2+\sqrt3).
+\]
+两段都收敛, 原积分等于 $\displaystyle\frac\pi2+\ln(2+\sqrt3)$.
+\end{cnsolution}
+
+\lx 3.9 节例\ref{J-ex:c3-9-1}、例\ref{J-ex:c3-9-2}、例\ref{J-ex:c3-h9-1}、例\ref{J-ex:c3-h9-2}、例\ref{J-ex:c3-e20-25}、例\ref{J-ex:c3-h9-4}、例\ref{J-ex:c3-9-7}、例\ref{J-ex:c3-9-8}、例\ref{J-ex:c3-h9-6}、例\ref{J-ex:c3-h9-8}、例\ref{J-ex:c3-e21-23}.
+
+\section{定积分的应用}
+六年共 14 道, 是考得最多的内容, 包括面积、旋转体的体积、弧长和抽水做功. 对应讲义 3.10 节.
+
+\subsection*{要点}
+(1) 微元法. 选定积分变量和它的变化区间, 在小区间 $[x,x+\dd x]$ 上把变化的量看作不变, 写出微元 $\dd I=f(x)\,\dd x$, 再在区间上积分. 做题前先画图, 求出边界的交点.
+
+(2) 面积.
+\[
+A=\int_a^b\bigl[f(x)-g(x)\bigr]\dd x\ \text{(上边减下边)},\qquad A=\int_c^d\bigl[\varphi(y)-\psi(y)\bigr]\dd y\ \text{(右边减左边)}.
+\]
+对 $x$ 积分时上边或下边由几条曲线拼成、要分段, 而对 $y$ 积分时右边和左边各是一条曲线, 就改用 $y$ 积分 (例\ref{r:app1}). 极坐标下 $\displaystyle A=\frac12\int_\alpha^\beta r^2(\theta)\,\dd\theta$. 参数方程表示的曲线, 把 $\displaystyle\int_a^b|y|\,\dd x$ 换元, 换元必换限.
+
+(3) 弧长. 弧微分 $\dd s$ 在直角坐标、参数方程、极坐标下分别是
+\[
+\sqrt{1+y'^2}\,\dd x,\qquad\sqrt{\bigl[\varphi'(t)\bigr]^2+\bigl[\psi'(t)\bigr]^2}\,\dd t,\qquad\sqrt{r^2+r'^2}\,\dd\theta.
+\]
+曲线写成 $x=g(y)$ 时用 $\sqrt{1+x'(y)^2}\,\dd y$. 考题中根号里常能配成完全平方, 例如 $1+\tan^2x=\sec^2x$, $\displaystyle1+\sin x=\left(\sin\frac x2+\cos\frac x2\right)^2$.
+
+(4) 旋转体的体积.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 绕 $x$ 轴: $\displaystyle V=\pi\int_a^bf^2(x)\,\dd x$. 图形夹在两条曲线之间 ($f\ge g\ge0$) 时,
+\[
+V=\pi\int_a^b\bigl[f^2(x)-g^2(x)\bigr]\dd x,
+\]
+不是 $\displaystyle\pi\int_a^b(f-g)^2\,\dd x$.
+\item 绕 $y$ 轴, 柱壳法: 图形在 $x$ 轴的 $[a,b]$ ($a\ge0$) 上方 (或下方), 竖直窄条的高是 $|f(x)|$, 则 $\displaystyle V=2\pi\int_a^bx|f(x)|\,\dd x$.
+\item 绕 $y$ 轴, 对 $y$ 积分: 截面是圆或圆环, $\displaystyle V=\pi\int_c^d\bigl[\varphi^2(y)-\psi^2(y)\bigr]\dd y$, 其中 $\varphi(y)$, $\psi(y)$ 是外、内半径.
+\item 截面面积 $S(x)$ 已知的立体: $\displaystyle V=\int_a^bS(x)\,\dd x$.
+\end{itemize}
+
+(5) 抽水做功. 取 $x$ 轴竖直向下, 原点在容器口. 深度为 $x$、厚为 $\dd x$ 的一层水, 截面积是 $S(x)$, 重力是 $\rho gS(x)\,\dd x$, 抽到容器口要上升的距离是 $x$, 所以
+\[
+\dd W=\rho g\,xS(x)\,\dd x,\qquad W=\int\rho g\,xS(x)\,\dd x,
+\]
+积分区间是水所在的深度范围. 容器不满时, 积分下限是液面的深度, 不是 $0$. 圆锥形容器的截面半径用相似三角形求出.
+
+\subsection*{常考题型与做法}
+\tx{题型 1\quad 面积和旋转体的体积}
+先画图, 求交点, 决定对 $x$ 还是对 $y$ 积分. 绕 $y$ 轴旋转时, 用柱壳法往往只要一个积分.
+
+\begin{example}\label{r:app1}
+\textnormal{(2020 年秋季期末试题)} 已知 $a>0$, 曲线 $y=a\sqrt x$ 和 $y=\ln\sqrt x$ 在点 $(x_0,y_0)$ 处有公共切线. 求: (1) 常数 $a$ 的值及切点坐标; (2) 两曲线与 $x$ 轴所围成的平面图形的面积; (3) 两曲线与 $x$ 轴所围成的平面图形绕 $x$ 轴旋转所得旋转体的体积.
+\end{example}
+\begin{cnsolution}
+(1) 有公共切线, 是指两条曲线在 $x_0$ 处的函数值相等, 导数也相等. $\displaystyle\ln\sqrt x=\frac12\ln x$, 所以
+\[
+a\sqrt{x_0}=\frac12\ln x_0,\qquad\frac a{2\sqrt{x_0}}=\frac1{2x_0}.
+\]
+由第二式得 $a\sqrt{x_0}=1$, 代入第一式得 $\ln x_0=2$, 所以 $x_0=e^2$, $\displaystyle a=\frac1e$, 切点是 $(e^2,1)$.
+
+(2) 图形如下图中的阴影部分. 上方的曲线 $\displaystyle y=\frac{\sqrt x}e$ 从原点出发, 下方的曲线 $\displaystyle y=\frac12\ln x$ 与 $x$ 轴交于 $(1,0)$, 两条曲线在 $(e^2,1)$ 相切.
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=2.4cm,font=\small]
+\fill[gray!25] (0,0)--plot[domain=0:7.389,samples=80] (\x,{sqrt(\x)/2.71828})--plot[domain=7.389:1,samples=80] (\x,{0.5*ln(\x)})--cycle;
+\draw[->] (-0.3,0)--(8.6,0) node[right] {$x$};
+\draw[->] (0,-0.3)--(0,1.45) node[above] {$y$};
+\draw[thick,domain=0:8.3,samples=100] plot (\x,{sqrt(\x)/2.71828});
+\draw[thick,domain=0.6:8.3,samples=100] plot (\x,{0.5*ln(\x)});
+\draw[densely dashed,domain=0:8.3] plot (\x,{\x/14.778+0.5});
+\fill (7.389,1) circle (1.2pt);
+\draw[dotted] (7.389,0)--(7.389,1);
+\node[below] at (7.389,0) {$e^2$};
+\node[below] at (1,0) {$1$};
+\node[above left] at (7.389,1) {$(e^2,1)$};
+\node[above] at (4.5,0.85) {$\displaystyle y=\frac{\sqrt x}e$};
+\node[below right] at (4.6,0.68) {$\displaystyle y=\frac12\ln x$};
+\end{tikzpicture}
+\end{center}
+对 $x$ 积分要分 $[0,1]$ 和 $[1,e^2]$ 两段, 所以对 $y$ 积分. 两条曲线分别写成 $x=e^2y^2$ 和 $x=e^{2y}$, $0\le y\le1$. 由 $e^u\ge1+u$ 得 $e^{y-1}\ge y$, 平方后两边乘 $e^2$, 得 $e^{2y}\ge e^2y^2$, 所以右边是 $x=e^{2y}$. 于是
+\[
+A=\int_0^1\bigl(e^{2y}-e^2y^2\bigr)\dd y=\left(\frac12e^{2y}-\frac{e^2}3y^3\right)\Big|_0^1=\frac{e^2}2-\frac{e^2}3-\frac12=\frac{e^2}6-\frac12.
+\]
+
+(3) 绕 $x$ 轴旋转时, 所得立体是 $\displaystyle y=\frac{\sqrt x}e$ ($0\le x\le e^2$) 下方的图形旋转所得的立体, 挖去 $\displaystyle y=\frac12\ln x$ ($1\le x\le e^2$) 下方的图形旋转所得的立体. 所以
+\[
+V=\pi\int_0^{e^2}\frac x{e^2}\,\dd x-\pi\int_1^{e^2}\frac14\ln^2x\,\dd x.
+\]
+第一个积分等于 $\displaystyle\frac\pi{e^2}\cdot\frac{e^4}2=\frac{\pi e^2}2$. 第二个积分用两次分部积分, $\displaystyle\int\ln^2x\,\dd x=x\ln^2x-2x\ln x+2x+C$, 所以
+\[
+\int_1^{e^2}\ln^2x\,\dd x=(4e^2-4e^2+2e^2)-2=2e^2-2.
+\]
+于是 $\displaystyle V=\frac{\pi e^2}2-\frac\pi4(2e^2-2)=\frac\pi2$.
+\end{cnsolution}
+
+\begin{example}\label{r:app2}
+\textnormal{(2023 年秋季期末试题)} 设 $A>0$, $D$ 是由曲线 $\displaystyle y=A\sin x\ \left(0\le x\le\frac\pi2\right)$ 与 $y=0$ 和 $\displaystyle x=\frac\pi2$ 所围成的平面区域, $V_1$ 和 $V_2$ 分别表示 $D$ 绕 $x$ 轴和 $y$ 轴旋转所形成的旋转体的体积. 若 $V_1=V_2$, 求 $A$ 的值.
+\end{example}
+\begin{cnsolution}
+绕 $x$ 轴. 由沃利斯公式,
+\[
+V_1=\pi\int_0^{\frac\pi2}A^2\sin^2x\,\dd x=\pi A^2\cdot\frac\pi4=\frac{\pi^2A^2}4.
+\]
+绕 $y$ 轴用柱壳法. 在 $x$ 处的竖直窄条高 $A\sin x$, 到 $y$ 轴的距离是 $x$. 再用分部积分 ($u=x$):
+\[
+V_2=2\pi\int_0^{\frac\pi2}x\cdot A\sin x\,\dd x=2\pi A(-x\cos x+\sin x)\Big|_0^{\frac\pi2}=2\pi A.
+\]
+由 $V_1=V_2$ 得 $\displaystyle\frac{\pi^2A^2}4=2\pi A$, 又 $A>0$, 所以 $\displaystyle A=\frac8\pi$.
+
+如果绕 $y$ 轴时对 $y$ 积分, 要从 $y=A\sin x$ 解出 $\displaystyle x=\arcsin\frac yA$, 截面是外半径 $\displaystyle\frac\pi2$、内半径 $\displaystyle\arcsin\frac yA$ 的圆环, 积分 $\displaystyle\int_0^A\arcsin^2\frac yA\,\dd y$ 要分部积分两次, 繁得多.
+\end{cnsolution}
+
+2025 年综合题第 6 题是同一类题. $y=\sin x$ ($0\le x\le\pi$) 与 $x$ 轴围成的区域, 绕 $x$ 轴的体积是 $\displaystyle\pi\int_0^\pi\sin^2x\,\dd x=\frac{\pi^2}2$, 绕 $y$ 轴的体积是 $\displaystyle2\pi\int_0^\pi x\sin x\,\dd x=2\pi^2$. 2024 年选择题 $y=\sin^{\frac32}x$ ($0\le x\le\pi$) 绕 $x$ 轴, 体积是 $\displaystyle\pi\int_0^\pi\sin^3x\,\dd x=\frac43\pi$. 绕 $y$ 轴、图形跨在 $x$ 轴两侧 (2022 年) 和截面是圆环 (2021 年) 的两道综合题见讲义 3.10 节例\ref{J-ex:c3-e22-23}.
+
+\tx{题型 2\quad 弧长}
+按曲线的给法选要点 (3) 中的公式, 把根号里化成完全平方后开方, 注意开方后的符号. 下面几道历年综合题都已收入讲义 3.10 节.
+\begin{itemize}[leftmargin=4em,itemsep=2pt]
+\item 2021 年: $\displaystyle y=\int_0^x\tan t\,\dd t$ $\left(0\le x\le\frac\pi4\right)$ 的弧长. 见例\ref{J-ex:c3-e21-25}.
+\item 2022 年: $\displaystyle x=\frac14y^2-\frac12\ln y$ ($1\le y\le e$) 的弧长, 曲线写成 $x=g(y)$. 见例\ref{J-ex:c3-e22-24}.
+\item 2023 年: $\displaystyle y=\int_0^x\sqrt{\sin t}\,\dd t$ ($0\le x\le\pi$) 的弧长. 见例\ref{J-ex:c3-e23-26}.
+\item 2024 年: 摆线一拱的弧长和面积. 见例\ref{J-ex:c3-10-11}、例\ref{J-ex:c3-10-8}.
+\item 2025 年: 极坐标曲线 $r=\theta^2$ 的弧长. 见例\ref{J-ex:c3-10-12}.
+\end{itemize}
+
+\begin{example}\label{r:app3}
+\textnormal{(2020 年秋季期末试题)} 已知 $a>0$, 求曲线 $r=a(1+\cos\theta)$ 对应于 $\displaystyle0\le\theta\le\frac\pi2$ 一段的长度.
+\end{example}
+\begin{cnsolution}
+曲线用极坐标给出, 弧微分是 $\sqrt{r^2+r'^2}\,\dd\theta$. $r'=-a\sin\theta$, 所以
+\[
+r^2+r'^2=a^2(1+2\cos\theta+\cos^2\theta+\sin^2\theta)=2a^2(1+\cos\theta)=4a^2\cos^2\frac\theta2.
+\]
+$\displaystyle0\le\theta\le\frac\pi2$ 时 $\displaystyle\cos\frac\theta2>0$, 开方得 $\displaystyle2a\cos\frac\theta2$. 于是
+\[
+s=\int_0^{\frac\pi2}2a\cos\frac\theta2\,\dd\theta=4a\sin\frac\theta2\Big|_0^{\frac\pi2}=4a\cdot\frac{\sqrt2}2=2\sqrt2a.
+\]
+\end{cnsolution}
+
+\tx{题型 3\quad 抽水做功}
+2020 年和 2025 年都考了倒圆锥形容器, 按要点 (5) 做. 2020 年的题 (高 $10$ m, 上底半径 $4$ m, 液面到锥顶 $8$ m, 容器不满) 见讲义 3.10 节例\ref{J-ex:c3-e20-31}, 那里也算了 2025 年的题 (深 $15$ m, 上底半径 $10$ m, 盛满水, 答案 $1875\pi\rho g$). 有两点容易错. 一是截面半径. 原点在容器口时, 深度 $x$ 处的半径与 $x$ 到锥顶的距离成正比, 例如 2025 年是 $\displaystyle r=\frac23(15-x)$, 不是 $\displaystyle\frac23x$. 二是容器不满时积分下限是液面的深度. 2025 年的题盛满水, 积分是
+\[
+W=\int_0^{15}\rho g\,x\cdot\pi\left[\frac23(15-x)\right]^2\dd x=1875\pi\rho g.
+\]
+
+\lx 3.10 节例\ref{J-ex:c3-10-1}、例\ref{J-ex:c3-h10-2}、例\ref{J-ex:c3-10-2}、例\ref{J-ex:c3-h10-1a}、例\ref{J-ex:c3-10-8}、例\ref{J-ex:c3-10-9}、例\ref{J-ex:c3-e21-25}、例\ref{J-ex:c3-e23-26}、例\ref{J-ex:c3-e22-24}、例\ref{J-ex:c3-10-11}、例\ref{J-ex:c3-10-12}、例\ref{J-ex:c3-h10-5a}、例\ref{J-ex:c3-h10-5}、例\ref{J-ex:c3-10-16}、例\ref{J-ex:c3-e22-23}、例\ref{J-ex:c3-10-21}、例\ref{J-ex:c3-h10-10}、例\ref{J-ex:c3-e20-31}.
+
+\section{空间解析几何}
+讲义第一至三章没有这部分内容, 但 2020--2025 年每年都有一道 3 分的小题, 求两条直线的夹角、直线与平面的夹角, 或者求平面的方程. 下面只写做这些题要用的知识. 记号与高中的空间向量相同.
+
+\subsection*{要点}
+(1) 向量的坐标. 在空间直角坐标系中, 向量 $\boldsymbol a=(a_1,a_2,a_3)$, 也写成 $a_1\boldsymbol i+a_2\boldsymbol j+a_3\boldsymbol k$, 其中 $\boldsymbol i$, $\boldsymbol j$, $\boldsymbol k$ 是三条坐标轴正方向的单位向量. 起点为 $A(x_1,y_1,z_1)$、终点为 $B(x_2,y_2,z_2)$ 的向量是 $\overrightarrow{AB}=(x_2-x_1,y_2-y_1,z_2-z_1)$. 加法、数乘按坐标进行, 长度是 $|\boldsymbol a|=\sqrt{a_1^2+a_2^2+a_3^2}$.
+
+(2) 数量积. 设 $\theta$ ($0\le\theta\le\pi$) 是 $\boldsymbol a$ 与 $\boldsymbol b$ 的夹角, 则
+\[
+\boldsymbol a\cdot\boldsymbol b=|\boldsymbol a|\,|\boldsymbol b|\cos\theta=a_1b_1+a_2b_2+a_3b_3,\qquad\cos\theta=\frac{\boldsymbol a\cdot\boldsymbol b}{|\boldsymbol a|\,|\boldsymbol b|}.
+\]
+$\boldsymbol a\perp\boldsymbol b$ 的充分必要条件是 $\boldsymbol a\cdot\boldsymbol b=0$. 这些与高中的平面向量相同, 只多了一个坐标.
+
+(3) 向量积. $\boldsymbol a$ 与 $\boldsymbol b$ 的向量积 $\boldsymbol a\times\boldsymbol b$ 是一个向量, 它同时垂直于 $\boldsymbol a$ 和 $\boldsymbol b$, 长度是 $|\boldsymbol a|\,|\boldsymbol b|\sin\theta$, 方向按右手法则确定. 做题时用的是它的坐标公式, 常写成行列式:
+\[
+\boldsymbol a\times\boldsymbol b=\begin{vmatrix}\boldsymbol i&\boldsymbol j&\boldsymbol k\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}
+=\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}\boldsymbol i-\begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\boldsymbol j+\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\boldsymbol k,
+\]
+其中二阶行列式 $\begin{vmatrix}p&q\\r&s\end{vmatrix}=ps-qr$. 展开时, $\boldsymbol i$ 的系数, 是划去 $\boldsymbol i$ 所在的行和列后剩下的二阶行列式; $\boldsymbol j$ 的系数, 是划去 $\boldsymbol j$ 所在的行和列后剩下的二阶行列式, 再取相反数; $\boldsymbol k$ 的系数, 是划去 $\boldsymbol k$ 所在的行和列后剩下的二阶行列式. 写成坐标就是
+\[
+\boldsymbol a\times\boldsymbol b=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1).
+\]
+中间一项的负号最容易漏掉. 算完以后, 用数量积检验 $(\boldsymbol a\times\boldsymbol b)\cdot\boldsymbol a=0$ 和 $(\boldsymbol a\times\boldsymbol b)\cdot\boldsymbol b=0$. 向量积用来求同时垂直于两个已知向量的向量. $\boldsymbol a\times\boldsymbol b=\boldsymbol 0$ 的充分必要条件是 $\boldsymbol a\parallel\boldsymbol b$, 即坐标成比例.
+
+(4) 平面. 垂直于平面的非零向量称为平面的法向量. 过点 $M_0(x_0,y_0,z_0)$、法向量为 $\boldsymbol n=(A,B,C)$ 的平面方程 (点法式) 是
+\[
+A(x-x_0)+B(y-y_0)+C(z-z_0)=0.
+\]
+这是因为点 $M(x,y,z)$ 在平面上的充分必要条件是 $\overrightarrow{M_0M}\perp\boldsymbol n$, 即 $\boldsymbol n\cdot\overrightarrow{M_0M}=0$. 展开后得一般式 $Ax+By+Cz+D=0$, 其中 $x$, $y$, $z$ 的系数就是法向量 $(A,B,C)$. 求平面方程, 主要是求法向量. 已知平面内 (或与平面平行) 的两个不平行的向量 $\boldsymbol a$, $\boldsymbol b$ 时, 取 $\boldsymbol n=\boldsymbol a\times\boldsymbol b$.
+
+(5) 直线. 与直线平行的非零向量称为直线的方向向量. 过点 $(x_0,y_0,z_0)$、方向向量为 $\boldsymbol s=(m,n,p)$ 的直线方程 (对称式, 也称点向式) 是
+\[
+\frac{x-x_0}m=\frac{y-y_0}n=\frac{z-z_0}p.
+\]
+从对称式可以直接读出方向向量, 它就是三个分母. 分母为零时理解为分子为零, 例如 $m=0$ 表示 $x=x_0$. 直线也可以写成两个平面的交线 (一般式)
+\[
+\begin{cases}A_1x+B_1y+C_1z+D_1=0,\\A_2x+B_2y+C_2z+D_2=0.\end{cases}
+\]
+这时方向向量同时垂直于两个平面的法向量 $\boldsymbol n_1$, $\boldsymbol n_2$, 取 $\boldsymbol s=\boldsymbol n_1\times\boldsymbol n_2$.
+
+(6) 夹角. 下面的夹角都在 $\displaystyle\left[0,\frac\pi2\right]$ 内.
+\[
+\begin{aligned}
+&\text{两条直线:} &&\cos\varphi=\frac{|\boldsymbol s_1\cdot\boldsymbol s_2|}{|\boldsymbol s_1|\,|\boldsymbol s_2|};\\
+&\text{两个平面:} &&\cos\theta=\frac{|\boldsymbol n_1\cdot\boldsymbol n_2|}{|\boldsymbol n_1|\,|\boldsymbol n_2|};\\
+&\text{直线与平面:} &&\sin\varphi=\frac{|\boldsymbol s\cdot\boldsymbol n|}{|\boldsymbol s|\,|\boldsymbol n|}.
+\end{aligned}
+\]
+取绝对值的原因如下. 直线的方向向量取 $\boldsymbol s$ 或 $-\boldsymbol s$ 都可以, 两个方向向量的夹角 $\psi$ 可能是钝角. 两条直线的夹角规定为 $\psi$ 与 $\pi-\psi$ 中不超过 $\displaystyle\frac\pi2$ 的那一个, 它的余弦等于 $|\cos\psi|$, 所以分子取绝对值. 两个平面的夹角用法向量, 道理相同. 直线与平面的夹角 $\varphi$ 是直线与它在平面上的投影所成的角; 直线与法线所成的角是 $\displaystyle\frac\pi2-\varphi$, 所以用 $\boldsymbol s$ 与 $\boldsymbol n$ 算出的是 $\sin\varphi$, 不是 $\cos\varphi$. 特别地, $\boldsymbol s\parallel\boldsymbol n$ 时直线垂直于平面, $\displaystyle\varphi=\frac\pi2$; $\boldsymbol s\perp\boldsymbol n$ 时直线与平面平行或在平面内, $\varphi=0$.
+
+\subsection*{历年试题}
+\begin{example}\label{r:geo1}
+\textnormal{(2021 年、2022 年秋季期末试题)} 求直线 $\displaystyle L_1\colon\frac{x-1}1=\frac{y-5}{-2}=\frac{z+8}1$ 与直线 $L_2\colon\begin{cases}x-y=6,\\2y+z=3\end{cases}$ 的夹角.
+\end{example}
+\begin{cnsolution}
+$L_1$ 是对称式, 方向向量是 $\boldsymbol s_1=(1,-2,1)$. $L_2$ 是两个平面的交线, 法向量是 $\boldsymbol n_1=(1,-1,0)$, $\boldsymbol n_2=(0,2,1)$, 所以方向向量取
+\[
+\boldsymbol s_2=\begin{vmatrix}\boldsymbol i&\boldsymbol j&\boldsymbol k\\1&-1&0\\0&2&1\end{vmatrix}=\bigl((-1)\cdot1-0\cdot2\bigr)\boldsymbol i-(1\cdot1-0\cdot0)\boldsymbol j+\bigl(1\cdot2-(-1)\cdot0\bigr)\boldsymbol k=(-1,-1,2).
+\]
+于是
+\[
+\cos\varphi=\frac{|\boldsymbol s_1\cdot\boldsymbol s_2|}{|\boldsymbol s_1|\,|\boldsymbol s_2|}=\frac{|-1+2+2|}{\sqrt6\cdot\sqrt6}=\frac12,
+\]
+夹角是 $\displaystyle\frac\pi3$.
+\end{cnsolution}
+
+\begin{example}\label{r:geo2}
+\textnormal{(2020 年秋季期末试题)} 求过点 $(1,2,1)$ 且垂直于平面 $x+y=0$ 和平面 $5y+z=0$ 的平面方程.
+\end{example}
+\begin{cnsolution}
+所求平面垂直于已知的两个平面, 所以它的法向量同时垂直于这两个平面的法向量 $(1,1,0)$ 和 $(0,5,1)$, 取它们的向量积
+\[
+\boldsymbol n=\begin{vmatrix}\boldsymbol i&\boldsymbol j&\boldsymbol k\\1&1&0\\0&5&1\end{vmatrix}=(1\cdot1-0\cdot5)\boldsymbol i-(1\cdot1-0\cdot0)\boldsymbol j+(1\cdot5-1\cdot0)\boldsymbol k=(1,-1,5).
+\]
+由点法式, 平面方程是 $(x-1)-(y-2)+5(z-1)=0$, 即 $x-y+5z-4=0$.
+\end{cnsolution}
+
+\begin{example}\label{r:geo3}
+\textnormal{(2023 年秋季期末试题)} 求过原点及点 $(6,-3,2)$ 且与平面 $4x-y+2z=8$ 垂直的平面方程.
+\end{example}
+\begin{cnsolution}
+所求平面过原点 $O$ 和点 $P(6,-3,2)$, 所以 $\overrightarrow{OP}=(6,-3,2)$ 在平面内. 所求平面垂直于已知平面, 所以已知平面的法向量 $(4,-1,2)$ 与所求平面平行. 法向量取这两个向量的向量积
+\[
+\begin{vmatrix}\boldsymbol i&\boldsymbol j&\boldsymbol k\\6&-3&2\\4&-1&2\end{vmatrix}=\bigl((-3)\cdot2-2\cdot(-1)\bigr)\boldsymbol i-(6\cdot2-2\cdot4)\boldsymbol j+\bigl(6\cdot(-1)-(-3)\cdot4\bigr)\boldsymbol k=(-4,-4,6).
+\]
+约去公因子 $-2$, 取 $\boldsymbol n=(2,2,-3)$. 平面过原点, 方程是 $2x+2y-3z=0$. 把 $(6,-3,2)$ 代入, $12-6-6=0$, 检验无误.
+\end{cnsolution}
+
+\begin{example}\label{r:geo4}
+\textnormal{(2024 年秋季期末试题)} 直线 $\displaystyle\frac{x-1}2=\frac y1=\frac{z-3}1$ 与平面 $x-y+2z=3$ 的夹角为\blank.
+
+(A) $\displaystyle\frac\pi6$\qquad (B) $\displaystyle\frac\pi4$\qquad (C) $\displaystyle\frac\pi3$\qquad (D) $\displaystyle\frac\pi2$
+\end{example}
+\begin{cnsolution}
+方向向量 $\boldsymbol s=(2,1,1)$, 法向量 $\boldsymbol n=(1,-1,2)$. 直线与平面的夹角用正弦:
+\[
+\sin\varphi=\frac{|\boldsymbol s\cdot\boldsymbol n|}{|\boldsymbol s|\,|\boldsymbol n|}=\frac{|2-1+2|}{\sqrt6\cdot\sqrt6}=\frac12,
+\]
+所以 $\displaystyle\varphi=\frac\pi6$, 选 (A). 误用余弦会选 (C).
+\end{cnsolution}
+
+\begin{example}\label{r:geo5}
+\textnormal{(2025 年秋季期末试题)} 求直线 $\displaystyle\frac x3=\frac y{-2}=\frac z7$ 与平面 $3x-2y+7z=8$ 的夹角.
+\end{example}
+\begin{cnsolution}
+方向向量 $\boldsymbol s=(3,-2,7)$ 与法向量 $\boldsymbol n=(3,-2,7)$ 相同, $\boldsymbol s\parallel\boldsymbol n$, 直线垂直于平面, 夹角是 $\displaystyle\frac\pi2$. 用公式算也一样, $\displaystyle\sin\varphi=\frac{9+4+49}{62}=1$.
+\end{cnsolution}
+
+\section{答题时容易丢分的地方}
+下面各条从历年参考答案和讲义各节的方法小结中整理出来, 每条末尾注明在本资料的哪一节.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=3em,itemsep=2pt]
+\item 等价无穷小只能替换乘积或商中的因子. 和、差中的项不能随便替换, 例如不能把 $\tan x-\sin x$ 换成 $x-x$ (第~1~节).
+\item 每用一次洛必达法则都要先看是不是 $\displaystyle\frac00$ 或 $\displaystyle\frac\infty\infty$ 型. 只知道 $f$ 可导时, 洛必达法则不能用到出现 $f'$ 的极限, 最后一步用导数的定义 (第~1、10~节).
+\item 判断间断点的类型要写出左、右极限. 无穷间断点属于第二类间断点, 不要写成跳跃间断点 (第~2~节).
+\item 由“分母趋于零而极限存在”推出“分子趋于零”以后, 还要用连续性才能得到函数值, 例如由 $\displaystyle\lim_{x\to0}f(2-x)=3$ 和 $f$ 在 $2$ 处连续得 $f(2)=3$ (第~3~节).
+\item 凑导数的定义时, 分子中的增量和分母必须是同一个式子, 并且趋于零、不等于零 (第~3~节).
+\item 分段函数在分段点处的可导性用左、右导数判断. 先保证连续, 再比较左、右导数 (第~3~节).
+\item 求隐函数在某点的导数, 先由方程求出这一点的 $y$ 值 (第~4~节).
+\item 参数方程的二阶导数是 $\displaystyle\frac{\dd}{\dd t}\left(\frac{\dd y}{\dd x}\right)\cdot\frac1{\varphi'(t)}$, 不要漏掉后一个因子 (第~4~节).
+\item 相关变化率题先对 $t$ 求导, 再代入数值. 量在减少时, 它的变化率是负的, 例如 2024 年的油层题, 厚度的变化率要写成 $\displaystyle\frac{\dd h}{\dd t}=-kh^3$, $k>0$ (第~4~节).
+\item 用中值定理时写清条件, 即在闭区间上连续, 在开区间内可导; 罗尔定理还要两端函数值相等. 写明中值点所在的区间 (第~6~节).
+\item 极值题要写出极值, 不能只写极值点. 找可能的极值点时, 除了驻点还要看不可导点 (第~7~节).
+\item 凸性写“上凸”“下凸”并写出 $y''$ 的符号, 不单写“凸”“凹”, 因为讲义与试卷答案的叫法相反. 拐点要写成点的坐标 $(x_0,f(x_0))$ (第~8~节).
+\item 斜渐近线要分别求 $x\to+\infty$ 和 $x\to-\infty$ 两侧. 垂直渐近线可能只在一侧 (第~8~节).
+\item 不定积分不要漏写 $+C$. $\displaystyle\int\frac{\dd x}x=\ln|x|+C$ 中的绝对值不能丢 (第~9~节).
+\item 变限积分求导时, 上限是 $\varphi(x)$ 要乘 $\varphi'(x)$; 被积函数含 $x$ 时先提出或换元 (第~10~节).
+\item 由含变限积分的等式求 $f$ 时, 求导会丢掉常数, 所以每次求导前都要令 $x=0$ 检查等式 (第~10~节).
+\item 定积分换元必换限 (第~11~节).
+\item 开方要加绝对值, $\sqrt{\sin^2x}=|\sin x|$, $\displaystyle\sqrt{1+\cos x}=\sqrt2\left|\cos\frac x2\right|$. 被积函数含绝对值时, 在变号的点分段 (第~11、13~节).
+\item 对称区间上先拆项, 逐项判断奇偶性, 奇函数部分为零 (第~11~节).
+\item 广义积分先找出所有的瑕点, 包括区间内部的点, 在瑕点处分段; 不能对含瑕点的区间直接用牛顿-莱布尼茨公式 (第~12~节).
+\item 旋转体看清绕哪条轴. 绕 $x$ 轴时两曲线之间的图形用 $\displaystyle\pi\int_a^b(f^2-g^2)\,\dd x$; 绕 $y$ 轴时常用柱壳法 $\displaystyle2\pi\int_a^bx|f(x)|\,\dd x$, 图形跨在 $x$ 轴两侧时高要取绝对值 (第~13~节).
+\item 抽水做功要说明坐标轴的方向和原点, 写对截面半径和水被提升的距离; 容器不满时积分下限是液面的深度 (第~13~节).
+\item 线面夹角用正弦, 线线夹角和面面夹角用余弦, 分子都取绝对值. 向量积中间一项的负号不要漏 (第~14~节).
+\item 算出结果后代回检验, 例如求出的平面是否过已知点, 求出的 $f$ 是否满足原等式 (第~10、14~节).
+\end{enumerate}
+
+\end{document}

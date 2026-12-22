@@ -1,0 +1,71 @@
+%% ANCHOR: \begin{example}\label{ex:c3-10-10}
+%% MODE: before
+\begin{example}\label{ex:c3-e21-25}
+\textnormal{(2021 年秋季期末试题)} 求曲线 $\displaystyle y=\int_0^x\tan t\,\dd t$ $\displaystyle\left(0\le x\le\frac\pi4\right)$ 的弧长.
+\end{example}
+\begin{cnsolution}
+曲线由变限积分给出. 弧长公式中只用到 $y'$, 所以不必先求出 $y$. $\tan t$ 在 $\displaystyle\left[0,\frac\pi4\right]$ 上连续, 由 3.7 节定理\ref{thm:c3-7-deriv}, $y'=\tan x$, 它在这个区间上连续. 于是
+\[
+1+y'^2=1+\tan^2x=\frac{\cos^2x+\sin^2x}{\cos^2x}=\sec^2x.
+\]
+开方得 $|\sec x|$. 在 $\displaystyle\left[0,\frac\pi4\right]$ 上 $\cos x>0$, 所以 $|\sec x|=\sec x$. 由 3.2 节例\ref{ex:c3-2-7}(2) 的 $\displaystyle\int\sec x\,\dd x=\ln|\sec x+\tan x|+C$,
+\[
+s=\int_0^{\frac\pi4}\sec x\,\dd x=\ln|\sec x+\tan x|\Big|_0^{\frac\pi4}=\ln\bigl(\sqrt2+1\bigr)-\ln1=\ln\bigl(1+\sqrt2\bigr).
+\]
+\end{cnsolution}
+下面一题的曲线也由变限积分给出, 根号下的式子要先化成完全平方.
+\begin{example}\label{ex:c3-e23-26}
+\textnormal{(2023 年秋季期末试题)} 已知曲线 $\displaystyle y=\int_0^x\sqrt{\sin t}\,\dd t$ ($0\le x\le\pi$).
+
+(1) 求这段曲线的弧长;
+
+(2) 证明这段曲线与直线 $y=0$ 和 $x=\pi$ 所围成的图形的面积不小于 $\pi$.
+\end{example}
+\begin{cnsolution}
+(1) 在 $[0,\pi]$ 上 $\sin t\ge0$, 所以 $\sqrt{\sin t}$ 有意义, 并且连续. 与例\ref{ex:c3-e21-25} 一样, $y'=\sqrt{\sin x}$, 所以
+\[
+s=\int_0^\pi\sqrt{1+\sin x}\,\dd x.
+\]
+要去掉根号, 就要把 $1+\sin x$ 写成完全平方. 由 $\displaystyle1=\sin^2\frac x2+\cos^2\frac x2$ 和二倍角公式 $\displaystyle\sin x=2\sin\frac x2\cos\frac x2$, 得
+\[
+1+\sin x=\sin^2\frac x2+2\sin\frac x2\cos\frac x2+\cos^2\frac x2=\left(\sin\frac x2+\cos\frac x2\right)^2.
+\]
+开方得 $\displaystyle\left|\sin\frac x2+\cos\frac x2\right|$. 当 $0\le x\le\pi$ 时 $\displaystyle0\le\frac x2\le\frac\pi2$, 这时 $\displaystyle\sin\frac x2\ge0$, $\displaystyle\cos\frac x2\ge0$, 所以绝对值可以直接去掉. 于是
+\[
+s=\int_0^\pi\left(\sin\frac x2+\cos\frac x2\right)\dd x=\left(-2\cos\frac x2+2\sin\frac x2\right)\Big|_0^\pi=(0+2)-(-2+0)=4.
+\]
+
+(2) 被积函数 $\sqrt{\sin t}\ge0$, 所以在 $[0,\pi]$ 上 $y\ge0$, 曲线在 $x$ 轴上方, 从原点出发. 图形就是曲线 $y=y(x)$, 直线 $x=\pi$ 和 $x$ 轴围成的曲边梯形 (下图中的浅色部分), 它的面积
+\[
+A=\int_0^\pi y\,\dd x=\int_0^\pi\left(\int_0^x\sqrt{\sin t}\,\dd t\right)\dd x.
+\]
+$\displaystyle\int\sqrt{\sin t}\,\dd t$ 积不出, 求不出 $y$ 的表达式, 也就求不出 $A$ 的值. 要证明的是 $A\ge\pi$, 所以把 $\sqrt{\sin t}$ 换成比它小、又积得出的函数. 因为 $0\le\sin t\le1$, 所以
+\[
+\sin t=\sqrt{\sin t}\cdot\sqrt{\sin t}\le\sqrt{\sin t}.
+\]
+对 $[0,\pi]$ 中的每个 $x$, 在 $[0,x]$ 上用 3.6 节的保序性 (定理\ref{thm:c3-6-order}), 得
+\[
+y=\int_0^x\sqrt{\sin t}\,\dd t\ge\int_0^x\sin t\,\dd t=1-\cos x.
+\]
+下图中的虚线是 $y=1-\cos x$, 它在曲线的下方. 在 $[0,\pi]$ 上再用一次保序性, 得
+\[
+A=\int_0^\pi y\,\dd x\ge\int_0^\pi(1-\cos x)\,\dd x=(x-\sin x)\Big|_0^\pi=\pi.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,font=\small]
+\fill[c310light] plot coordinates {(0.0000,0.0000) (0.0982,0.0205) (0.1963,0.0579) (0.2945,0.1062) (0.3927,0.1632) (0.4909,0.2273) (0.5890,0.2977) (0.6872,0.3734) (0.7854,0.4538) (0.8836,0.5383) (0.9817,0.6263) (1.0799,0.7172) (1.1781,0.8105) (1.2763,0.9057) (1.3744,1.0024) (1.4726,1.1000) (1.5708,1.1981) (1.6690,1.2962) (1.7671,1.3939) (1.8653,1.4905) (1.9635,1.5858) (2.0617,1.6791) (2.1598,1.7700) (2.2580,1.8580) (2.3562,1.9424) (2.4544,2.0229) (2.5525,2.0986) (2.6507,2.1690) (2.7489,2.2331) (2.8471,2.2901) (2.9452,2.3384) (3.0434,2.3758) (3.1416,2.3963)}--(3.1416,0)--cycle;
+\draw[thick] plot[smooth] coordinates {(0.0000,0.0000) (0.0982,0.0205) (0.1963,0.0579) (0.2945,0.1062) (0.3927,0.1632) (0.4909,0.2273) (0.5890,0.2977) (0.6872,0.3734) (0.7854,0.4538) (0.8836,0.5383) (0.9817,0.6263) (1.0799,0.7172) (1.1781,0.8105) (1.2763,0.9057) (1.3744,1.0024) (1.4726,1.1000) (1.5708,1.1981) (1.6690,1.2962) (1.7671,1.3939) (1.8653,1.4905) (1.9635,1.5858) (2.0617,1.6791) (2.1598,1.7700) (2.2580,1.8580) (2.3562,1.9424) (2.4544,2.0229) (2.5525,2.0986) (2.6507,2.1690) (2.7489,2.2331) (2.8471,2.2901) (2.9452,2.3384) (3.0434,2.3758) (3.1416,2.3963)};
+\draw[densely dashed,domain=0:3.1416,samples=60] plot (\x,{1-cos(deg(\x))});
+\draw (3.1416,0)--(3.1416,2.3963);
+\draw[->] (-0.3,0)--(3.7,0) node[right] {$x$};
+\draw[->] (0,-0.3)--(0,2.8) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (3.1416,0) {$\pi$};
+\node[right] at (3.2,2.4) {$\displaystyle y=\int_0^x\sqrt{\sin t}\,\dd t$};
+\draw (2.8,1.942)--(3.5,1.4) node[right] {$y=1-\cos x$};
+\end{tikzpicture}
+\end{center}
+
+\end{cnsolution}
+实际上 $A\approx3.76$. 证明不等式时, 被积函数积不出, 常把它换成比它大或比它小、又积得出的函数, 再用保序性.
+

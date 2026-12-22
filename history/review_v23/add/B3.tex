@@ -1,0 +1,19 @@
+%% ANCHOR: 有些积分用分部积分以后, 右边又出现原来的积分. 例如记 $\displaystyle I=\int e^x\sin x\,\dd x$. 取 $u=\sin x$, $\dd v=e^x\,\dd x$, 得
+%% MODE: before
+被积函数中含有没有给出表达式的函数时, 也常用分部积分法.
+\begin{example}\label{ex:c3-e21-19}
+\textnormal{(2021 年秋季期末试题)} 设 $f(x)$ 的一个原函数是 $\sin x$, 求 $\displaystyle\int xf'(x)\,\dd x$.
+\end{example}
+\begin{cnsolution}
+被积函数是 $x$ 与 $f'(x)$ 的乘积. 因为 $f'(x)\,\dd x=\dd f(x)$, 所以取 $u=x$, $v=f(x)$, 用分部积分公式:
+\[
+\int xf'(x)\,\dd x=\int x\,\dd f(x)=xf(x)-\int f(x)\,\dd x.
+\]
+右边只剩下 $f(x)$ 和 $f(x)$ 的不定积分, 都能由已知条件得到. $\sin x$ 是 $f(x)$ 的一个原函数, 所以 $f(x)=(\sin x)'=\cos x$, 并且 $\displaystyle\int f(x)\,\dd x=\sin x+C$. 代入得
+\[
+\int xf'(x)\,\dd x=x\cos x-\sin x+C.
+\]
+\end{cnsolution}
+本题也可以先求出 $f'(x)=-\sin x$. 由本小节前面求出的 $\displaystyle\int x\sin x\,\dd x=-x\cos x+\sin x+C$, 也得到同样的结果. 但如果只知道 $F(x)$ 是 $f(x)$ 的一个原函数, 不知道 $F$ 的表达式, 就只能用上面的做法, 结果是 $xf(x)-F(x)+C$.
+
+%

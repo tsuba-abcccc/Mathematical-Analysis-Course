@@ -1,0 +1,120 @@
+\input{head}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{array}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{高等数学 I-1 期末模拟试卷\qquad 第 \thepage\ 页\ 共 \pageref{LastPage} 页}
+\newcommand{\blank}{\underline{\hspace{3.2cm}}}
+\newcommand{\sect}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2em,itemsep=4pt}
+\newcommand{\two}[4]{\par\noindent\makebox[.5\linewidth][l]{(A) #1}\makebox[.5\linewidth][l]{(B) #2}\par\noindent\makebox[.5\linewidth][l]{(C) #3}\makebox[.5\linewidth][l]{(D) #4}\par}
+\newcommand{\four}[4]{\par\noindent\makebox[.25\linewidth][l]{(A) #1}\makebox[.25\linewidth][l]{(B) #2}\makebox[.25\linewidth][l]{(C) #3}\makebox[.25\linewidth][l]{(D) #4}\par}
+
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\Large\bfseries 高等数学 I-1\quad 期末模拟试卷}
+\end{center}
+
+\medskip
+\noindent\textbf{考试说明:} 本课程为闭卷考试, 考试时间 120 分钟, 满分 100 分, 共 \pageref{LastPage} 页. 除考场规定的必需用品外, 不可携带其他任何与考试无关的物品进入考场; 所有题目都在答题纸上作答.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|>{\centering\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{2.4cm}|}
+\hline
+题号 & 一 & 二 & 三 & 总分\\
+\hline
+得分 & & & & \\
+\hline
+\end{tabular}
+\end{center}
+
+\sect{一、选择题 (共 4 题, 每题 3 分, 共 12 分)}
+\begin{enumerate}
+\item 设 $\displaystyle f(x)=\frac{x^2-x}{|x|(x^2-1)}$, 则下列结论中正确的是\blank
+
+\smallskip
+(A) $x=0$ 与 $x=1$ 都是 $f(x)$ 的可去间断点
+
+(B) $x=0$ 是 $f(x)$ 的跳跃间断点, $x=-1$ 是 $f(x)$ 的可去间断点
+
+(C) $x=0$ 是 $f(x)$ 的跳跃间断点, $x=1$ 是 $f(x)$ 的可去间断点
+
+(D) $x=1$ 是 $f(x)$ 的可去间断点, $x=-1$ 是 $f(x)$ 的跳跃间断点
+
+\item 设 $f(x)$ 在 $x=0$ 处连续, 且 $\displaystyle\lim_{x\to0}\frac{f(x)}{1-\cos x}=2$, 则 $f(x)$ 在 $x=0$ 处\blank
+
+\smallskip
+\two{不可导}{可导, 且 $f'(0)\ne0$}{取得极大值}{取得极小值}
+
+\item 一个正圆锥形容器顶点朝下, 深 $6$ m, 上口半径 $3$ m, 容器中盛满了水. 把水全部从上口抽出需做的功为 (水的密度记为 $\rho$, 重力加速度记为 $g$)\blank
+
+\smallskip
+\four{$27\pi\rho g$}{$54\pi\rho g$}{$81\pi\rho g$}{$108\pi\rho g$}
+
+\item 直线 $\begin{cases}x-z=1,\\2x+y=3\end{cases}$ 与平面 $2x-y-z=5$ 的夹角为\blank
+
+\smallskip
+\four{$0$}{$\displaystyle\frac\pi6$}{$\displaystyle\frac\pi3$}{$\displaystyle\frac\pi2$}
+\end{enumerate}
+
+\sect{二、填空题 (共 6 题, 每题 3 分, 共 18 分)}
+\begin{enumerate}
+\item 设 $f(x)=\begin{cases}\displaystyle\int_0^{\sin2x}e^{t^2}\,\dd t, & x>0,\\ e^{ax}-b, & x\le0\end{cases}$ 在 $x=0$ 处可导, 则 $a+b=$\blank
+
+\item 曲线 $\displaystyle y=\frac{x^2}8-\ln x$ 从 $x=1$ 到 $x=e$ 的一段弧长为\blank
+
+\item 曲线 $xy+\ln y=1$ 在点 $(1,1)$ 处的曲率为\blank
+
+\item $\displaystyle\lim_{n\to\infty}\frac1{n^2}\left(e^{\frac1n}+2e^{\frac2n}+3e^{\frac3n}+\cdots+ne^{\frac nn}\right)=$\blank
+
+\item $\displaystyle\int_{-2}^2\frac{x^5\cos x+|x|}{1+x^2}\,\dd x=$\blank
+
+\item 设 $f'(e^x)=1+x$, 且 $f(1)=0$, 则 $f(x)=$\blank
+\end{enumerate}
+
+\sect{三、综合题 (共 7 题, 每题 10 分, 共 70 分, 要求写清楚计算过程)}
+\begin{enumerate}
+\item 设 $\displaystyle f(x)=\frac{e^x-1-x-\frac{x^2}2}{x(1-\cos x)}$, 求:
+
+(1) $\displaystyle\lim_{x\to0}f(x)$;\qquad (2) $f(x)$ 的间断点, 并指出间断点的类型.
+
+\item 设函数 $y=y(x)$ 由参数方程 $x=\arctan t$, $\displaystyle y=\int_0^t\ln(1+u^2)\,\dd u$ 所确定, 求:
+
+(1) 曲线上对应于 $t=1$ 的点处的切线方程;\qquad (2) $\displaystyle\frac{\dd^2y}{\dd x^2}\Big|_{t=1}$.
+
+\item 设 $f(x)=xe^{\frac2x}$, 求:
+
+(1) $f(x)$ 的单调区间和极值;\qquad (2) 曲线 $y=f(x)$ 的上凸、下凸区间和拐点;
+
+(3) 曲线 $y=f(x)$ 的全部渐近线.
+
+\item 设 $f(x)$ 在 $[0,1]$ 上连续, 在 $(0,1)$ 内可导, 且 $f(0)=0$, $f(1)=1$. 证明:
+
+(1) 存在 $\eta\in(0,1)$, 使 $f(\eta)=1-\eta$;
+
+(2) 存在两个不同的点 $\xi_1,\xi_2\in(0,1)$, 使 $f'(\xi_1)f'(\xi_2)=1$.
+
+\item 设
+\[
+f(x)=\begin{cases}2x+1, & -1\le x<0,\\ xe^x, & 0\le x\le1,\end{cases}\qquad F(x)=\int_{-1}^xf(t)\,\dd t\quad(-1\le x\le1).
+\]
+(1) 求 $F(x)$ 在 $[-1,1]$ 上的表达式;\qquad (2) 讨论 $F(x)$ 在 $x=0$ 处的连续性和可导性;
+
+(3) 求 $F(x)$ 在 $[-1,1]$ 上的最大值和最小值.
+
+\item 计算下列广义积分:
+
+(1) $\displaystyle\int_1^{+\infty}\frac{\ln x}{(1+x)^2}\,\dd x$;\qquad (2) $\displaystyle\int_0^2\frac{\dd x}{\sqrt[3]{(x-1)^2}}$.
+
+\item 过原点作曲线 $y=\sqrt{x-1}$ 的切线, 切线与该曲线及 $x$ 轴围成平面图形 $D$. 求:
+
+(1) 切线方程;\qquad (2) $D$ 的面积;\qquad (3) $D$ 绕 $x$ 轴旋转一周所得旋转体的体积;
+
+(4) $D$ 绕 $y$ 轴旋转一周所得旋转体的体积.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,55 @@
+%% ANCHOR: 罗尔定理要求 $f(a)=f(b)$. 下面看两端的函数值不相等时的情形. 以后把连接曲线上两点的线段称为曲线的\textbf{弦}.
+%% MODE: before
+\begin{example}\label{ex:c2-e20-1}
+\textnormal{(2020 年秋季期末试题)} 设 $f\in C[0,1]$, 在 $(0,1)$ 内可导, $f(0)=f(1)=0$, 并且 $\displaystyle\lim_{x\to\frac12}\frac{f(x)-1}{\left(x-\frac12\right)^2}=1$. 证明:
+
+(1) $f$ 在 $[0,1]$ 上的最大值大于 $1$;
+
+(2) 存在 $\eta\in(0,1)$, 使 $f(\eta)=\eta$;
+
+(3) 对任意实数 $\lambda$, 存在 $\xi\in(0,\eta)$, 使 $f'(\xi)-\lambda\bigl(f(\xi)-\xi\bigr)=1$.
+\end{example}
+\par\indent\textbf{分析:} (1) 条件只有一个极限. 分母 $\displaystyle\left(x-\frac12\right)^2$ 趋于零, 而商有极限, 所以分子 $f(x)-1$ 也趋于零. 由 $f$ 连续得 $\displaystyle f\left(\frac12\right)=1$. 这只说明最大值不小于 $1$. 要找函数值大于 $1$ 的点, 再用极限值 $1$ 是正数. 由保号性, 在 $\displaystyle\frac12$ 附近 (不含 $\displaystyle\frac12$) 商为正, 而分母为正, 所以 $f(x)>1$.
+
+(2) $f(\eta)=\eta$ 就是 $f(\eta)-\eta=0$, 所以找函数 $\varphi(x)=f(x)-x$ 的零点. $\varphi(1)=-1<0$. 由 (1) 中的 $\displaystyle f\left(\frac12\right)=1$, $\displaystyle\varphi\left(\frac12\right)=\frac12>0$. 在 $\displaystyle\left[\frac12,1\right]$ 上用零点定理.
+
+(3) 要证存在一点使含导数的等式成立, 想到罗尔定理. 把要证的等式写成
+\[
+\bigl(f'(\xi)-1\bigr)-\lambda\bigl(f(\xi)-\xi\bigr)=0.
+\]
+用 (2) 中的 $\varphi$, 有 $\varphi'(x)=f'(x)-1$, 所以等式就是 $\varphi'(\xi)-\lambda\varphi(\xi)=0$.
+
+这与例\ref{ex:c2-h6-11} 中的方程 $f'(x)+g'(x)f(x)=0$ 形式相同, 其中 $f$ 换成 $\varphi$, $g'(x)=-\lambda$. 按那里的做法, 取 $g(x)=-\lambda x$, 令
+\[
+F(x)=e^{-\lambda x}\varphi(x),\qquad F'(x)=e^{-\lambda x}\bigl(\varphi'(x)-\lambda\varphi(x)\bigr).
+\]
+罗尔定理还要两点处 $F$ 的值相等. $\varphi$ 有两个零点, 即 $\varphi(0)=f(0)-0=0$ 与 (2) 中的 $\varphi(\eta)=0$, 所以在 $[0,\eta]$ 上用罗尔定理.
+\begin{cnproof}
+(1) 当 $\displaystyle x\ne\frac12$ 时,
+\[
+f(x)-1=\frac{f(x)-1}{\left(x-\frac12\right)^2}\cdot\left(x-\frac12\right)^2.
+\]
+令 $\displaystyle x\to\frac12$, 由积的法则, 右端趋于 $1\cdot0=0$, 所以 $\displaystyle\lim_{x\to\frac12}f(x)=1$. 又 $f$ 在 $\displaystyle\frac12$ 连续, 所以 $\displaystyle f\left(\frac12\right)=1$.
+
+已知的极限 $1$ 是正数. 由保号性, 存在 $\delta>0$, 使 $\displaystyle0<\left|x-\frac12\right|<\delta$ 时
+\[
+\frac{f(x)-1}{\left(x-\frac12\right)^2}>0.
+\]
+取 $\displaystyle x_0\in\left(\frac12,1\right)$, 使 $\displaystyle x_0-\frac12<\delta$. 这时分母为正, 所以 $f(x_0)>1$. 由最值定理, $f$ 在 $[0,1]$ 上有最大值 $M$, 并且 $M\ge f(x_0)>1$.
+
+(2) 令 $\varphi(x)=f(x)-x$, 则 $\varphi\in C[0,1]$. 由 (1),
+\[
+\varphi\left(\frac12\right)=1-\frac12=\frac12>0,\qquad\varphi(1)=0-1=-1<0.
+\]
+由零点定理, 存在 $\displaystyle\eta\in\left(\frac12,1\right)\subseteq(0,1)$, 使 $\varphi(\eta)=0$, 即 $f(\eta)=\eta$.
+
+(3) 设 $\lambda$ 是任意实数. 令 $F(x)=e^{-\lambda x}\varphi(x)=e^{-\lambda x}\bigl(f(x)-x\bigr)$. 则 $F$ 在 $[0,\eta]$ 上连续, 在 $(0,\eta)$ 内可导, 并且
+\[
+F(0)=f(0)-0=0,\qquad F(\eta)=e^{-\lambda\eta}\bigl(f(\eta)-\eta\bigr)=0.
+\]
+由罗尔定理, 存在 $\xi\in(0,\eta)$, 使
+\[
+F'(\xi)=-\lambda e^{-\lambda\xi}\bigl(f(\xi)-\xi\bigr)+e^{-\lambda\xi}\bigl(f'(\xi)-1\bigr)=e^{-\lambda\xi}\Bigl[f'(\xi)-1-\lambda\bigl(f(\xi)-\xi\bigr)\Bigr]=0.
+\]
+由 $e^{-\lambda\xi}>0$ 得 $f'(\xi)-1-\lambda\bigl(f(\xi)-\xi\bigr)=0$, 即 $f'(\xi)-\lambda\bigl(f(\xi)-\xi\bigr)=1$.
+\end{cnproof}

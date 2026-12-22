@@ -1,0 +1,39 @@
+%% ANCHOR: \subsection{对称区间上奇函数和偶函数的积分}
+%% MODE: before
+例\ref{ex:c3-8-2} 用换元 $\displaystyle x=\frac\pi2-u$ 把 $\sin x$ 与 $\cos x$ 互换. 这个换元也能用来比较两个积分的大小.
+\begin{example}\label{ex:c3-e22-26}
+\textnormal{(2022 年秋季期末试题)} 设常数 $\alpha>0$,
+\[
+I_1=\int_0^{\frac\pi2}\frac{\cos x}{1+x^\alpha}\,\dd x,\qquad I_2=\int_0^{\frac\pi2}\frac{\sin x}{1+x^\alpha}\,\dd x.
+\]
+比较 $I_1$ 与 $I_2$ 的大小, 并说明结论是否与 $\alpha$ 有关.
+\end{example}
+\par\indent\textbf{分析:} 两个积分的区间相同, 先看被积函数之差
+\[
+\frac{\cos x-\sin x}{1+x^\alpha}.
+\]
+在 $\displaystyle\left[0,\frac\pi4\right)$ 上 $\cos x>\sin x$, 在 $\displaystyle\left(\frac\pi4,\frac\pi2\right]$ 上 $\cos x<\sin x$. 差有正有负, 不能直接用 3.6 节推论\ref{cor:c3-6-strict}.
+
+在 $\displaystyle\frac\pi4$ 处把积分区间分开. 令 $\displaystyle x=\frac\pi2-u$, 后一段 $\displaystyle\left[\frac\pi4,\frac\pi2\right]$ 就换到前一段 $\displaystyle\left[0,\frac\pi4\right]$ 上, 分子 $\cos x-\sin x$ 换成 $\sin u-\cos u$, 恰好是前一段分子的相反数. 这样两段可以合并成一个积分, 再看合并后的被积函数的符号.
+\begin{cnsolution}
+由 3.6 节的线性性质和定理\ref{thm:c3-6-add} (3),
+\[
+I_1-I_2=\int_0^{\frac\pi2}\frac{\cos x-\sin x}{1+x^\alpha}\,\dd x=\int_0^{\frac\pi4}\frac{\cos x-\sin x}{1+x^\alpha}\,\dd x+\int_{\frac\pi4}^{\frac\pi2}\frac{\cos x-\sin x}{1+x^\alpha}\,\dd x.
+\]
+对后一个积分令 $\displaystyle x=\frac\pi2-u$, 则 $\displaystyle x=\frac\pi4$ 时 $\displaystyle u=\frac\pi4$, $\displaystyle x=\frac\pi2$ 时 $u=0$, $\dd x=-\dd u$. 由诱导公式, $\cos x=\sin u$, $\sin x=\cos u$, 所以
+\[
+\int_{\frac\pi4}^{\frac\pi2}\frac{\cos x-\sin x}{1+x^\alpha}\,\dd x=\int_{\frac\pi4}^0\frac{\sin u-\cos u}{1+\left(\frac\pi2-u\right)^\alpha}\,(-\dd u)=-\int_0^{\frac\pi4}\frac{\cos u-\sin u}{1+\left(\frac\pi2-u\right)^\alpha}\,\dd u.
+\]
+把积分变量 $u$ 写成 $x$, 与前一个积分合并, 得
+\[
+I_1-I_2=\int_0^{\frac\pi4}(\cos x-\sin x)\left[\frac1{1+x^\alpha}-\frac1{1+\left(\frac\pi2-x\right)^\alpha}\right]\dd x.
+\]
+
+再看被积函数的符号. 在 $\displaystyle\left[0,\frac\pi4\right]$ 上 $\cos x-\sin x\ge0$. 又 $\displaystyle0\le x\le\frac\pi2-x$, 而 $\alpha>0$ 时 $x^\alpha$ 在 $[0,+\infty)$ 上单调增加, 所以 $\displaystyle x^\alpha\le\left(\frac\pi2-x\right)^\alpha$, 方括号中的差不小于 $0$. 于是被积函数在 $\displaystyle\left[0,\frac\pi4\right]$ 上连续, 并且不小于 $0$. 在 $x=0$ 处它等于
+\[
+1-\frac1{1+\left(\frac\pi2\right)^\alpha}>0.
+\]
+由 3.6 节例\ref{ex:c3-6-4}, $I_1-I_2>0$. 所以对每个 $\alpha>0$ 都有 $I_1>I_2$, 结论与 $\alpha$ 无关.
+\end{cnsolution}
+被积函数之差在积分区间上变号时, 可以像本题这样, 用换元把变号的两段换到同一个区间上, 合并以后再看符号.
+

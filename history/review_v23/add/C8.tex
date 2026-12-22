@@ -1,0 +1,30 @@
+%% ANCHOR: 含有变限积分的分式求极限时, 常常是 $\displaystyle\frac00$ 型或 $\displaystyle\frac\infty\infty$ 型. 变限积分的导数可以由原函数存在定理直接写出, 所以可以用 2.7 节的洛必达法则.
+%% MODE: before
+参数方程中含有变限积分时, 先由变限积分的求导公式求出 $x$, $y$ 对参数的导数, 再用 2.3 节、2.4 节参数方程的求导法则.
+\begin{example}\label{ex:c3-e24-32}
+\textnormal{(2024 年秋季期末试题)} 设函数 $y=y(x)$ 由参数方程
+\[
+x=1+2t^2,\qquad y=\int_1^{1+2\ln t}\frac{e^u}u\,\dd u\qquad(t>1)
+\]
+确定, 求 $\displaystyle\frac{\dd^2y}{\dd x^2}\bigg|_{x=9}$.
+\end{example}
+\begin{cnsolution}
+$y$ 的积分上限 $1+2\ln t$ 是 $t$ 的函数. 当 $t>1$ 时 $1+2\ln t>1$, 积分区间在 $(0,+\infty)$ 中, 被积函数 $\displaystyle\frac{e^u}u$ 在 $(0,+\infty)$ 上连续. 由变限积分的求导公式, 把上限代入被积函数, 再乘以上限的导数 $\displaystyle\frac2t$:
+\[
+\frac{\dd y}{\dd t}=\frac{e^{1+2\ln t}}{1+2\ln t}\cdot\frac2t.
+\]
+因为 $e^{1+2\ln t}=e\cdot e^{2\ln t}=et^2$, 所以 $\displaystyle\frac{\dd y}{\dd t}=\frac{2et}{1+2\ln t}$.
+
+又 $\displaystyle\frac{\dd x}{\dd t}=4t$, 当 $t>1$ 时不为零, $x=1+2t^2$ 严格增加. 由参数方程的求导法则,
+\[
+\frac{\dd y}{\dd x}=\frac{2et}{1+2\ln t}\cdot\frac1{4t}=\frac e{2(1+2\ln t)}.
+\]
+与 2.4 节例\ref{ex:c2-4-4} 一样, 把它对 $t$ 求导, 再除以 $\displaystyle\frac{\dd x}{\dd t}=4t$. 因为 $\displaystyle\frac{\dd}{\dd t}\left(\frac e{2(1+2\ln t)}\right)=-\frac e{2(1+2\ln t)^2}\cdot\frac2t=-\frac e{t(1+2\ln t)^2}$, 所以
+\[
+\frac{\dd^2y}{\dd x^2}=-\frac e{t(1+2\ln t)^2}\cdot\frac1{4t}=-\frac e{4t^2(1+2\ln t)^2}.
+\]
+$x=9$ 时 $1+2t^2=9$, $t^2=4$. 由 $t>1$ 得 $t=2$. 所以
+\[
+\frac{\dd^2y}{\dd x^2}\bigg|_{x=9}=-\frac e{16(1+2\ln2)^2}.
+\]
+\end{cnsolution}

@@ -1,0 +1,49 @@
+%% ANCHOR: 3.6 节定义\ref{def:c3-6-mean} 把 $\displaystyle\frac1{b-a}\int_a^bf(x)\,\dd x$ 称为 $f$ 在 $[a,b]$ 上的平均值. 交流电的功率随时间变化, 平均功率就是功率在一个周期上的平均值.
+%% MODE: before
+容器是倒圆锥形、液体没有盛满时, 做法相同. 只是截面的半径要由相似三角形求出, 积分区间从液面算起.
+\begin{example}\label{ex:c3-e20-31}
+\textnormal{(2020 年秋季期末试题)} 一个倒圆锥形容器高 $10$ m, 上底半径为 $4$ m, 盛有密度为 $\rho$ 的液体, 液面到锥顶的高度为 $8$ m. 求把液体全部从容器顶部抽出所做的功.
+\end{example}
+\begin{cnsolution}
+与例\ref{ex:c3-h10-10} 一样, 取 $x$ 轴竖直向下, 原点 $O$ 在容器口的圆心. 锥顶在 $x=10$ 处, 液面在 $x=10-8=2$ 处, 液体占据 $2\le x\le10$. 下图是过 $x$ 轴的截面.
+\begin{center}
+\begin{tikzpicture}[scale=0.3,font=\small]
+\fill[c310light] (-3.2,-2)--(3.2,-2)--(0,-10)--cycle;
+\fill[c310dark] (-2,-5)--(2,-5)--(1.84,-5.4)--(-1.84,-5.4)--cycle;
+\draw[thick] (-4,0)--(0,-10)--(4,0);
+\draw (-4,0)--(4,0);
+\draw (-3.2,-2)--(3.2,-2);
+\draw[->] (0,2)--(0,-12.5) node[below] {$x$};
+\node[above left] at (0,0) {$O$};
+\node[above] at (4,0) {$4$};
+\draw (0,-5)--(2,-5);
+\node[above] at (1,-5) {$r$};
+\node[left] at (-2,-5.2) {$x$};
+\node[right] at (3.3,-2) {$2$};
+\node[right] at (0.2,-10) {$10$};
+\end{tikzpicture}
+\end{center}
+
+深度为 $x$ 处, 液体的水平截面是圆. 设它的半径为 $r$. 由相似三角形, $r$ 与锥顶到截面的距离 $10-x$ 成正比, 而 $x=0$ 时 $r=4$, 所以
+\[
+\frac r{10-x}=\frac4{10},\qquad r=\frac25(10-x).
+\]
+取 $x$ 为积分变量, $x\in[2,10]$. 深度在 $x$ 与 $x+\dd x$ 之间的一层液体近似于半径为 $r$、高为 $\dd x$ 的圆柱, 体积约为 $\displaystyle\pi r^2\,\dd x=\frac4{25}\pi(10-x)^2\,\dd x$. 把它抽到容器顶部, 要提升的高度近似为 $x$, 所以
+\[
+\dd W=\frac4{25}\pi\rho gx(10-x)^2\,\dd x.
+\]
+把 $x(10-x)^2$ 展开成 $x^3-20x^2+100x$, 它的一个原函数是 $\displaystyle F(x)=\frac{x^4}4-\frac{20}3x^3+50x^2$. 因为
+\[
+F(10)=2500-\frac{20000}3+5000=\frac{2500}3,\qquad F(2)=4-\frac{160}3+200=\frac{452}3,
+\]
+所以 $\displaystyle\int_2^{10}x(10-x)^2\,\dd x=\frac{2500}3-\frac{452}3=\frac{2048}3$.
+于是
+\[
+W=\frac4{25}\pi\rho g\cdot\frac{2048}3=\frac{8192}{75}\pi\rho g\ (\text{J}).
+\]
+
+2025 年秋季期末试题也是这类题. 容器深 $15$ m, 上底半径为 $10$ m, 盛满了水. 这时 $\displaystyle r=\frac23(15-x)$, 水占据 $0\le x\le15$. 同样展开后积分, 得到
+\[
+W=\frac49\pi\rho g\int_0^{15}x(15-x)^2\,\dd x=\frac49\pi\rho g\cdot\frac{16875}4=1875\pi\rho g\ (\text{J}).
+\]
+\end{cnsolution}

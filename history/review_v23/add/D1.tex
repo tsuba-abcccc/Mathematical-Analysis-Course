@@ -1,0 +1,23 @@
+%% ANCHOR: 曲线由参数方程 $x=\varphi(t)$, $y=\psi(t)$ ($\alpha\le t\le\beta$) 给出时, 在 $[\alpha,\beta]$ 中取分点 $\alpha=t_0<t_1<\cdots<t_n=\beta$, 依次连接曲线上对应的点, 得到内接折线. 与 2.11 节一样, 把所有内接折线长度的上确界规定为这段曲线的弧长.
+%% MODE: before
+\begin{example}\label{ex:c3-e22-24}
+\textnormal{(2022 年秋季期末试题)} 求曲线 $\displaystyle x=\frac14y^2-\frac12\ln y$ ($1\le y\le e$) 的弧长.
+\end{example}
+\begin{cnsolution}
+方程把 $x$ 写成了 $y$ 的函数, 所以与例\ref{ex:c3-10-10} 一样, 用公式 $\displaystyle s=\int_c^d\sqrt{1+x'^2}\,\dd y$, 这里 $x'$ 表示 $x$ 对 $y$ 的导数.
+
+$\displaystyle x'=\frac y2-\frac1{2y}$. 平方时, 两项的乘积 $\displaystyle\frac y2\cdot\frac1{2y}=\frac14$ 是常数, 所以
+\[
+x'^2=\frac{y^2}4-2\cdot\frac14+\frac1{4y^2}=\frac{y^2}4-\frac12+\frac1{4y^2}.
+\]
+加上 $1$ 以后, 中间一项由 $\displaystyle-\frac12$ 变成 $\displaystyle+\frac12$, 正好是两项之和的平方:
+\[
+1+x'^2=\frac{y^2}4+\frac12+\frac1{4y^2}=\left(\frac y2+\frac1{2y}\right)^2.
+\]
+因为 $y>0$, 所以 $\displaystyle\frac y2+\frac1{2y}>0$, 开方得 $\displaystyle\sqrt{1+x'^2}=\frac y2+\frac1{2y}$. 于是
+\[
+s=\int_1^e\left(\frac y2+\frac1{2y}\right)\dd y=\left(\frac{y^2}4+\frac12\ln y\right)\Big|_1^e=\frac{e^2}4+\frac12-\frac14=\frac{e^2+1}4.
+\]
+
+$1+x'^2$ 能化成完全平方, 是因为 $(a-b)^2+4ab=(a+b)^2$. 当 $\displaystyle ab=\frac14$ 时 $4ab=1$, 所以 $1+(a-b)^2=(a+b)^2$. 求弧长时, 如果导数是两项之差, 可以先看这两项的乘积是不是 $\displaystyle\frac14$.
+\end{cnsolution}
